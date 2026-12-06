@@ -464,3 +464,90 @@
     color: var(--foreground);
   }
 }
+
+/* A link written alone on its line, drawn as a card: the linked page's title,
+   description and site on the left, and its share image on the right. The
+   card is a box of its own edge on the page's background, and its surface
+   shifts a step under a pointer. Three classes and the element outweigh the
+   rule that underlines the links in a post. */
+.blog .post-body.void-md a.link-card {
+  --link-card-height: 128px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: var(--link-card-height);
+  margin: var(--space-4) 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog .post-body.void-md a.link-card:hover {
+    background: var(--surface);
+  }
+}
+
+.link-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+}
+
+/* The title takes up to two lines and the description one, which fits the
+   card's fixed height. */
+.link-card-title,
+.link-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.link-card-description {
+  -webkit-line-clamp: 1;
+}
+
+.link-card-title {
+  font-weight: var(--font-weight-blog-heading);
+  line-height: 1.5;
+}
+
+.link-card-description {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.link-card-site {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* A share image is 1.91 to 1, so at the card's height it shows whole beside
+   the words. A narrow screen has no width to spare beside them, so the card
+   stacks the whole image above the words instead. */
+.blog .post-body.void-md .link-card-image {
+  width: calc(var(--link-card-height) * 1.91);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 559px) {
+  .blog .post-body.void-md a.link-card {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .blog .post-body.void-md .link-card-image {
+    order: -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.91;
+  }
+}
