@@ -215,3 +215,88 @@ h6 {
   font-weight: var(--font-weight-heading);
   letter-spacing: 0;
 }
+
+/* A navigation between this site's pages is a view transition: the pages
+   cross-fade, and an element that both pages name the same, such as the
+   menu's blog label and the blog's heading, moves into its new place. Both
+   documents must opt in, so the rule sits in this stylesheet every page loads.
+   A browser without cross-document view transitions navigates as before. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* An element carried between pages (view-transition-class: carried) shows
+   its old snapshot for most of the move and switches to the new one at the
+   end. The two differ in size, and the default cross-fade would show the new,
+   smaller snapshot blown up to the old size from the first frame, so the start
+   swells and blurs; the old snapshot only shrinks, so it stays sharp. */
+::view-transition-old(*.carried) {
+  animation: carried-out 320ms var(--ease-in-out) both;
+}
+
+::view-transition-new(*.carried) {
+  animation: carried-in 320ms var(--ease-in-out) both;
+}
+
+/* An element that only one of the two pages has, such as a post title the
+   menu does not show, fades over the whole move instead. */
+::view-transition-old(*.carried):only-child {
+  animation: carried-leave 320ms var(--ease-out) both;
+}
+
+::view-transition-new(*.carried):only-child {
+  animation: carried-arrive 320ms var(--ease-out) both;
+}
+
+@keyframes carried-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes carried-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes carried-out {
+  0%,
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes carried-in {
+  0%,
+  65% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Under reduced motion a named element takes its new place at once and only
+   cross-fades there, with the page. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}

@@ -30,10 +30,37 @@
   }
 }
 
+/* A title that a view transition carries between pages takes the width of its
+   text. The transition stretches the old snapshot to the new box's width, so a
+   full-width box would blow a short title up as it arrives. */
+.blog-title-text,
+.post-title,
+.post-link-title {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.blog-title-icon,
+.blog-title-text,
+.post-title,
+.post-link-title {
+  view-transition-class: carried;
+}
+
 .blog-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: var(--space-5) 0 var(--space-4);
   font-size: 1.5rem;
   line-height: 1.5;
+}
+
+/* The icon the menu opened from stays beside the title, at the title's size. */
+.blog-title-icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
 }
 
 .blog-empty {

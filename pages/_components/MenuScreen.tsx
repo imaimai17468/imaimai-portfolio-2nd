@@ -11,9 +11,12 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
+import type { RouteUrl } from "void/routes";
 import { bgm } from "../../src/lib/bgm/player";
+import { isPlainClick } from "../../src/lib/navigation/link-click";
 import { piano } from "../../src/lib/piano/player";
 import type { PianoSound } from "../../src/lib/piano/sprite";
+import { pageTransitionName } from "../../src/lib/view-transition/names";
 import { EdgeBlur } from "./EdgeBlur";
 import { MENU, type SubItem } from "./menu-content";
 import {
@@ -33,12 +36,13 @@ import {
   type MenuFrame,
   type MenuScroller,
 } from "./menu-scroller";
+import { prerenderRules } from "./prerender";
 import { detectArrival, type ArrivalState } from "./scene/arrival";
 import type { BoardView } from "./scene/placement";
+import "./menu.css";
 import type { SceneState, TabletopScene } from "./scene/scene";
 import { listModelUrls, readSlotOrigins } from "./scene/slots";
 import { readTranslate } from "./scene/translate";
-import "./menu.css";
 
 type DetailSub = SubItem & {
   readonly action: Extract<SubItem["action"], { kind: "detail" }>;
@@ -154,6 +158,9 @@ export default function MenuScreen() {
   const backButtonRef = useRef<HTMLButtonElement>(null);
   const detailRef = useRef<HTMLElement>(null);
   const heroItemRef = useRef<HTMLElement | null>(null);
+  // The timer that follows a page item's link once its opening has reached
+  // the point where the icon would start to fly.
+  const pageTimerRef = useRef<number | null>(null);
   const closeTimers = useRef<number[]>([]);
   const scrollerRef = useRef<MenuScroller | null>(null);
   const tapCount = useRef(0);
@@ -620,7 +627,46 @@ export default function MenuScreen() {
     ];
   }
 
+  // A page item opens as a detail does: its piece crosses into its icon, the
+  // rest of the menu leaves, and the icon grows in place. Where a detail's icon
+  // then flies to the heading, the menu follows the link instead, and the view
+  // transition carries the icon and the title into the page.
+  function openPage(sub: SubItem, href: RouteUrl, index: number) {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const rules = document.createElement("script");
+    rules.type = "speculationrules";
+    rules.textContent = prerenderRules(href);
+    document.head.appendChild(rules);
+    openDetail({ ...sub, action: { kind: "detail", paragraphs: [] } }, index);
+    // The icon and the title grow where they stand and never set off for the
+    // detail's heading, so nothing has started moving when the page takes over.
+    for (const offset of [
+      "--hero-dx",
+      "--hero-dy",
+      "--label-dx",
+      "--label-dy",
+    ]) {
+      heroItemRef.current?.style.setProperty(offset, "0px");
+    }
+    const isMotionReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    // menu.css holds when the icon starts to fly, and the link is followed then.
+    const travelDelay = Number.parseFloat(
+      getComputedStyle(stage).getPropertyValue("--hero-travel-delay")
+    );
+    pageTimerRef.current = window.setTimeout(
+      () => window.location.assign(href),
+      isMotionReduced ? 0 : travelDelay
+    );
+  }
+
   function closeDetail() {
+    if (pageTimerRef.current !== null) {
+      window.clearTimeout(pageTimerRef.current);
+      pageTimerRef.current = null;
+    }
     returnHeroFromScroll();
     flushSync(() => {
       setIsDetailOpen(false);
@@ -657,8 +703,10 @@ export default function MenuScreen() {
         }
         return;
       case "link":
-      case "page":
         cue("button");
+        return;
+      case "page":
+        openPage(sub, sub.action.href, index);
         return;
       case "detail":
         openDetail({ ...sub, action: sub.action }, index);
@@ -721,6 +769,41 @@ export default function MenuScreen() {
     return () => window.removeEventListener("keydown", listen);
   }, []);
 
+  // Back from the page a sub item opened restores this document from the
+  // back/forward cache as it was left, opened onto that page. The view
+  // transition first carries the page's icon and title back onto the opened
+  // item, and the menu then closes as it does for any item: the icon returns
+  // to its place and becomes its piece again.
+  const onRestoredFromCache = useEffectEvent(() => {
+    if (isDetailOpen) closeDetail();
+  });
+
+  useEffect(() => {
+    function closeAfterReveal(event: Event) {
+      const transition = (event as Event & { viewTransition?: ViewTransition })
+        .viewTransition;
+      if (!transition) {
+        onRestoredFromCache();
+        return;
+      }
+      void transition.finished.then(() => onRestoredFromCache());
+    }
+    function listen(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      // A browser without pagereveal has no view transition to wait for.
+      if (!("onpagereveal" in window)) {
+        onRestoredFromCache();
+        return;
+      }
+      window.addEventListener("pagereveal", closeAfterReveal, { once: true });
+    }
+    window.addEventListener("pageshow", listen);
+    return () => {
+      window.removeEventListener("pageshow", listen);
+      window.removeEventListener("pagereveal", closeAfterReveal);
+    };
+  }, []);
+
   function renderSub(sub: SubItem, index: number, isCurrentRow: boolean) {
     const exit = isCurrentRow ? findSubExit(index, anchorSubIndex) : null;
     const shared = {
@@ -770,15 +853,42 @@ export default function MenuScreen() {
             </span>
           </a>
         );
-      case "page":
+      case "page": {
+        // The grown icon and the heading-sized copy of the label are what the
+        // view transition carries into the page, so they take its names.
+        const name = pageTransitionName(sub.action.href);
         return (
-          <a key={sub.id} href={sub.action.href} {...shared}>
-            <span className="menu-sub-icon">
+          // The link keeps its href, so it works without script and a
+          // modified click still opens a new tab; only a plain click waits for
+          // the opening before the menu follows it.
+          // react-doctor-disable-next-line react-doctor/no-prevent-default
+          <a
+            key={sub.id}
+            href={sub.action.href}
+            {...shared}
+            onClick={(event) => {
+              if (!isPlainClick(event)) return;
+              event.preventDefault();
+              activateSub(sub, index);
+            }}
+          >
+            <span
+              className="menu-sub-icon"
+              style={{ viewTransitionName: `${name}-icon` }}
+            >
               <sub.icon aria-hidden="true" />
             </span>
             <span className="menu-sub-label">{renderLabel(sub)}</span>
+            <span
+              className="menu-sub-heading"
+              aria-hidden="true"
+              style={{ viewTransitionName: name }}
+            >
+              {sub.label}
+            </span>
           </a>
         );
+      }
       case "detail":
         return (
           <button key={sub.id} type="button" {...shared}>
