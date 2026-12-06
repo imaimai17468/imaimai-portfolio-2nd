@@ -769,6 +769,41 @@ export default function MenuScreen() {
     return () => window.removeEventListener("keydown", listen);
   }, []);
 
+  // Back from the page a sub item opened restores this document from the
+  // back/forward cache as it was left, opened onto that page. The view
+  // transition first carries the page's icon and title back onto the opened
+  // item, and the menu then closes as it does for any item: the icon returns
+  // to its place and becomes its piece again.
+  const onRestoredFromCache = useEffectEvent(() => {
+    if (isDetailOpen) closeDetail();
+  });
+
+  useEffect(() => {
+    function closeAfterReveal(event: Event) {
+      const transition = (event as Event & { viewTransition?: ViewTransition })
+        .viewTransition;
+      if (!transition) {
+        onRestoredFromCache();
+        return;
+      }
+      void transition.finished.then(() => onRestoredFromCache());
+    }
+    function listen(event: PageTransitionEvent) {
+      if (!event.persisted) return;
+      // A browser without pagereveal has no view transition to wait for.
+      if (!("onpagereveal" in window)) {
+        onRestoredFromCache();
+        return;
+      }
+      window.addEventListener("pagereveal", closeAfterReveal, { once: true });
+    }
+    window.addEventListener("pageshow", listen);
+    return () => {
+      window.removeEventListener("pageshow", listen);
+      window.removeEventListener("pagereveal", closeAfterReveal);
+    };
+  }, []);
+
   function renderSub(sub: SubItem, index: number, isCurrentRow: boolean) {
     const exit = isCurrentRow ? findSubExit(index, anchorSubIndex) : null;
     const shared = {
