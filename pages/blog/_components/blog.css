@@ -1,0 +1,45 @@
+.blog {
+  min-height: 100svh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--space-5) + env(safe-area-inset-top)) max(var(--space-4), env(safe-area-inset-right))
+    calc(var(--space-5) + env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left));
+}
+
+.blog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.blog-back svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-back:hover {
+    color: var(--foreground);
+  }
+}
+
+.blog-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: 2.5rem;
+  line-height: 1.3;
+}
+
+.blog-title svg {
+  width: 1em;
+  height: 1em;
+}
+
+.blog-empty {
+  margin: 0;
+  color: var(--muted-foreground);
+}

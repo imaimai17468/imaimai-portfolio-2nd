@@ -13,6 +13,7 @@ import {
   GraduationCap,
   HandHeart,
   Heart,
+  Keyboard,
   Layers,
   Link,
   Mail,
@@ -28,11 +29,13 @@ import {
   Scale,
   School,
   Shapes,
+  Toolbox,
   TrainFront,
   UserRound,
   Volume2,
   type LucideIcon,
 } from "lucide-react";
+import type { RouteUrl } from "void/routes";
 
 export interface DetailEntry {
   readonly label: string;
@@ -53,6 +56,8 @@ export type SubAction =
       readonly href?: string;
     }
   | { readonly kind: "link"; readonly href: string }
+  /** A page of this site, opened in the same tab. */
+  | { readonly kind: "page"; readonly href: RouteUrl }
   | { readonly kind: "soundSwitch" };
 
 export interface SubItem {
@@ -81,6 +86,12 @@ export const MENU: readonly MainItem[] = [
     label: "サウンド",
     icon: Volume2,
     subs: [{ id: "switch", label: "サウンド", icon: Volume2, action: { kind: "soundSwitch" } }],
+  },
+  {
+    id: "features",
+    label: "機能",
+    icon: Toolbox,
+    subs: [{ id: "blog", label: "ブログ", icon: Keyboard, action: { kind: "page", href: "/blog" } }],
   },
   {
     id: "profile",

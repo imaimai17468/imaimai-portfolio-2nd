@@ -548,6 +548,7 @@ export default function MenuScreen() {
         }
         return;
       case "link":
+      case "page":
         cue("button");
         return;
       case "detail":
@@ -591,7 +592,9 @@ export default function MenuScreen() {
     const isOnSelectedMain =
       event.target instanceof Element && event.target.closest('.menu-main-item[aria-current="true"]') !== null;
     const isOnPage = event.target === document.body || isOnSelectedMain;
-    if (event.key === "Enter" && sub && sub.action.kind !== "link" && isOnPage) {
+    // A link's own Enter follows it, so the page leaves it alone.
+    const isLink = sub?.action.kind === "link" || sub?.action.kind === "page";
+    if (event.key === "Enter" && sub && !isLink && isOnPage) {
       event.preventDefault();
       activateSub(sub, subIndex);
     }
@@ -637,6 +640,15 @@ export default function MenuScreen() {
               {renderLabel(sub)}
               <ExternalLink className="menu-sub-external" aria-hidden="true" />
             </span>
+          </a>
+        );
+      case "page":
+        return (
+          <a key={sub.id} href={sub.action.href} {...shared}>
+            <span className="menu-sub-icon">
+              <sub.icon aria-hidden="true" />
+            </span>
+            <span className="menu-sub-label">{renderLabel(sub)}</span>
           </a>
         );
       case "detail":

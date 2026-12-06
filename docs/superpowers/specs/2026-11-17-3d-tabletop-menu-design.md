@@ -82,6 +82,7 @@ The owner revised this on 2026-11-18, after the mock-up: every menu item gets it
 | Item | Object | Item | Object |
 |---|---|---|---|
 | sound | speaker | sound / switch | toggle switch |
+| features | toolbox | blog | typewriter with a sheet of paper |
 | profile | peg doll | intro | name card on a stand |
 | | | likes | heart |
 | career | briefcase | kosen | school building with a clock |
