@@ -19,24 +19,29 @@ import "@/shared/fonts/mplus3/mplus3.css";
 import "@/features/blog/blog.css";
 
 // The blog's pages share this frame, rendered on the server; only its
-// islands run in the browser. A post, the one page with a title and a date in
-// its frontmatter, takes its header here, leads back to the list, and draws
-// its formulas and diagrams; the list leads back to the menu.
+// islands run in the browser. A bar along the top keeps the way back in reach
+// however far the page scrolls: to the menu from the list, and to the list
+// from a post. A post, the one page with a title and a date in its
+// frontmatter, takes its header here, and draws its formulas and diagrams.
 export default function BlogLayout({ children }: { children: ReactNode }) {
   const post = readPostMeta(useFrontmatter());
   if (!post) {
     return (
       <main className="blog">
-        <MenuBackLink />
+        <div className="blog-bar">
+          <MenuBackLink />
+        </div>
         {children}
       </main>
     );
   }
   return (
     <main className="blog">
-      <a className="blog-back" href="/blog">
-        ← 記事の一覧
-      </a>
+      <div className="blog-bar">
+        <a className="blog-back" href="/blog">
+          ← 記事の一覧
+        </a>
+      </div>
       <article>
         <PostHeader {...post} />
         <div className="void-md post-body">{children}</div>

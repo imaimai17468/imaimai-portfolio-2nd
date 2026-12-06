@@ -1,11 +1,14 @@
 /* The blog keeps to one family at two light weights, one tone of text and
    one muted tone, and no marks beside them, so the words carry the page. */
 .blog {
+  /* The bar's own height, which the sticky side column and a heading reached
+     from the table of contents keep clear of. */
+  --blog-bar-height: 48px;
+  --blog-bar-offset: calc(var(--blog-bar-height) + env(safe-area-inset-top));
   min-height: 100svh;
   max-width: 640px;
   margin: 0 auto;
-  padding: calc(var(--space-5) + env(safe-area-inset-top))
-    max(var(--space-4), env(safe-area-inset-right))
+  padding: 0 max(var(--space-4), env(safe-area-inset-right))
     calc(var(--space-5) + env(safe-area-inset-bottom))
     max(var(--space-4), env(safe-area-inset-left));
   font-family: var(--font-blog);
@@ -16,6 +19,19 @@
 
 .blog :is(h1, h2, h3, h4, strong, th) {
   font-weight: var(--font-weight-blog-heading);
+}
+
+/* The way back stays at the top of the screen however far the page scrolls,
+   on an opaque strip of the page's own background. */
+.blog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: var(--blog-bar-offset);
+  padding-top: env(safe-area-inset-top);
+  background: var(--background);
 }
 
 .blog-back {
@@ -51,7 +67,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin: var(--space-5) 0 var(--space-4);
+  margin: var(--space-4) 0;
   font-size: 1.5rem;
   line-height: 1.5;
 }
@@ -118,7 +134,7 @@
 }
 
 .post-header {
-  margin: var(--space-5) 0 var(--space-4);
+  margin: var(--space-4) 0;
 }
 
 .post-title {
