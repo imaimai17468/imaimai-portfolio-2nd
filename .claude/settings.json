@@ -202,6 +202,12 @@
             "command": "jq -j '.tool_input.command // empty' | node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-bash-guard/pre-bash-guard.entry.ts\"",
             "timeout": 30,
             "statusMessage": "Bash guard: protected env files named outside git and gh prose..."
+          },
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-bash-guard/pre-bash-guard.sh",
+            "timeout": 30,
+            "statusMessage": "Bash guard (shell): env-file protection + find gate + unnamed-changes gate..."
           }
         ]
       },
