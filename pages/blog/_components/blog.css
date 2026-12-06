@@ -175,3 +175,11 @@
   margin: var(--space-4) 0;
   overflow-x: auto;
 }
+
+/* A formula sits centred in the column where its code block was, and a wide
+   one scrolls inside the column rather than widening the page. */
+.blog .math {
+  margin: var(--space-4) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
