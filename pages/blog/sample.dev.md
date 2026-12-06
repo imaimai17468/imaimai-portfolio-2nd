@@ -1,0 +1,29 @@
+---
+title: 記事の見た目を確かめるための見本
+date: 2026-12-06
+description: 開発中だけ表示される見本の記事です。本番には出ません。
+tags:
+  - void
+  - markdown
+---
+
+この記事は `pages/blog/sample.dev.md` にあり、`pnpm run dev` のときだけ `/blog/sample` に出ます。ファイル名の `.dev` が、本番のビルドから外す印です。
+
+## 見出し
+
+本文の段落です。**太字**と[リンク](https://imaim.ai)と `インラインのコード` を確かめます。
+
+- 箇条書きの 1 つ目
+- 箇条書きの 2 つ目
+
+> 引用のブロックです。
+
+```ts
+export function greet(name: string): string {
+  return `こんにちは、${name}`;
+}
+```
+
+::: tip
+補足のコンテナです。
+:::

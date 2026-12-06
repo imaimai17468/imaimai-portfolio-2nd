@@ -1,24 +1,27 @@
+/* The blog keeps to one family at two light weights, one tone of text and
+   one muted tone, and no marks beside them, so the words carry the page. */
 .blog {
   min-height: 100svh;
-  max-width: 720px;
+  max-width: 640px;
   margin: 0 auto;
   padding: calc(var(--space-5) + env(safe-area-inset-top))
     max(var(--space-4), env(safe-area-inset-right))
     calc(var(--space-5) + env(safe-area-inset-bottom))
     max(var(--space-4), env(safe-area-inset-left));
+  font-family: var(--font-blog);
+  font-weight: var(--font-weight-blog-body);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+.blog :is(h1, h2, h3, h4, strong, th) {
+  font-weight: var(--font-weight-blog-heading);
 }
 
 .blog-back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
+  font-size: 0.875rem;
   color: var(--muted-foreground);
   text-decoration: none;
-}
-
-.blog-back svg {
-  width: 1.1em;
-  height: 1.1em;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -28,20 +31,112 @@
 }
 
 .blog-title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-5) 0 var(--space-3);
-  font-size: 2.5rem;
-  line-height: 1.3;
-}
-
-.blog-title svg {
-  width: 1em;
-  height: 1em;
+  margin: var(--space-5) 0 var(--space-4);
+  font-size: 1.5rem;
+  line-height: 1.5;
 }
 
 .blog-empty {
   margin: 0;
   color: var(--muted-foreground);
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-link {
+  display: flex;
+  flex-direction: column;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.post-link-title {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-blog-heading);
+  line-height: 1.6;
+}
+
+.post-link-description {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-link:hover .post-link-title {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: var(--space-1) 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+
+.post-header {
+  margin: var(--space-5) 0 var(--space-4);
+}
+
+.post-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+/* @void/md's theme sets its own colours, families and weights on .void-md,
+   and its dark scheme does so at the weight of three classes. Three classes
+   here, loaded after the theme, win in both schemes, so the article takes the
+   site's tokens, which switch with the scheme on their own. */
+.blog .post-body.void-md {
+  --vmd-font-body: var(--font-blog);
+  --vmd-text: var(--foreground);
+  --vmd-text-muted: var(--muted-foreground);
+  --vmd-link: var(--foreground);
+  --vmd-link-hover: var(--muted-foreground);
+  --vmd-border: var(--border);
+  --vmd-bg-soft: var(--surface);
+  --vmd-line-height: 1.9;
+  font-weight: var(--font-weight-blog-body);
+}
+
+.blog .post-body.void-md :is(h1, h2, h3, h4, strong, th) {
+  font-weight: var(--font-weight-blog-heading);
+}
+
+/* A heading is set apart by space alone, without the theme's rule under it. */
+.blog .post-body.void-md h2 {
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 1.25rem;
+}
+
+/* A link in running text takes the text's colour, so the underline is what
+   marks it. */
+.blog .post-body.void-md a {
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* A tip, warning or other container is set apart by its tinted surface alone,
+   without the theme's thick rule down its left edge. */
+.blog .post-body.void-md .custom-block {
+  border-left: none;
 }

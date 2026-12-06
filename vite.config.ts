@@ -1,3 +1,4 @@
+import { voidMarkdown } from "@void/md/plugin";
 import { voidReact } from "@void/react/plugin";
 import { defineConfig } from "vite-plus";
 import { voidPlugin } from "void";
@@ -43,5 +44,10 @@ export default defineConfig({
     // repository, tests included, which this checkout must not run.
     exclude: ["**/node_modules/**", ".claude/worktrees/**"],
   },
-  plugins: [voidPlugin(), voidReact({ react: { compiler: true } })],
+  plugins: [
+    voidPlugin(),
+    voidReact({ react: { compiler: true } }),
+    // After the React adapter, as @void/md asks.
+    voidMarkdown({ copyLabel: "コードをコピー" }),
+  ],
 });

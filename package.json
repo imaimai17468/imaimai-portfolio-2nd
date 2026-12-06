@@ -27,6 +27,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.187.0",
+    "@void/md": "1.13.1",
     "@void/react": "1.13.1",
     "cf": "1.0.0-rc.7",
     "oxc-transform-react": ">=0.152.0 <0.157.0",
