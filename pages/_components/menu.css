@@ -822,3 +822,10 @@ html:has(.menu) {
     transition: none;
   }
 }
+
+/* A page item's icon and heading copy are carried into the page it opens by
+   the view transition (src/styles.css styles the class). */
+a.menu-sub-item .menu-sub-icon,
+a.menu-sub-item .menu-sub-heading {
+  view-transition-class: carried;
+}
