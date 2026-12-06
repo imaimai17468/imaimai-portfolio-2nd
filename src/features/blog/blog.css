@@ -451,3 +451,16 @@
     scroll-behavior: smooth;
   }
 }
+
+/* The feed's link sits at the foot of the search column, in the labels' tone. */
+.blog-feed {
+  align-self: start;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-feed:hover {
+    color: var(--foreground);
+  }
+}

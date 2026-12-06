@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { postTransitionName } from "@/shared/lib/view-transition-names";
+import { FEED_PATH } from "./feed";
 import {
   countTags,
   filterPosts,
@@ -110,6 +111,9 @@ export default function PostBrowser({ posts }: { posts: readonly Post[] }) {
             </ul>
           </nav>
         )}
+        <a className="blog-feed" href={FEED_PATH}>
+          RSS フィード
+        </a>
       </aside>
       <div className="blog-main">
         <p className="post-count" aria-live="polite">

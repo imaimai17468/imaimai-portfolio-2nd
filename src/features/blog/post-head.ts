@@ -8,7 +8,7 @@ export const BLOG_NAME = `${SITE_METADATA.title}のブログ`;
 
 // A post is prerendered at deploy, where Void leaves a relative og:image as
 // written, so a post's tags name the site's own origin.
-const SITE_ORIGIN = "https://imaim.ai";
+export const SITE_ORIGIN = "https://imaim.ai";
 
 /** The share card of the post `slug` in `posts`, or `undefined` for no such post. */
 export function findPostCard(
