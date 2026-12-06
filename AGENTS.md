@@ -23,24 +23,28 @@ Your training data goes stale. Before stating a specific version, flag, configur
 
 ## Verification
 
-Before reporting a change done:
+The Stop gate (`.claude/hooks/stop-gate/stop-gate.sh`) runs `pnpm exec tsc --noEmit`, `pnpm run lint` and `pnpm run format` where the turn left a code, stylesheet or JSON file changed, and blocks the turn once on a failure. Before reporting a change done:
 
-- Run `pnpm test` and confirm the tests pass.
-- Run `pnpm exec tsc --noEmit` and confirm the type check passes.
+- Run `pnpm run check` (lint, the format check, the type check and the tests) and confirm it passes.
 - Run `pnpm run build` and confirm it finishes without an error.
 - Run `pnpm run dev`, open the URL it prints, and look at the page in a browser at desktop and at phone width.
 - Report any step you could not run as "not run", never as "passed".
 
+`.claude/hooks/session-start-env-check/session-start-env-check.sh` names at session start each tool a hook or a check needs and the session lacks. A check that could not run because of it is "not run".
+
 ## Rules
 
-- `.claude/hooks/guidance/prose.md`: writing standards for comments, docs, commit messages and replies. Read it before writing any of them.
-- `.claude/hooks/guidance/replies.md`: the shape of replies to the user. `.claude/hooks/reply-open-gate/reply-open-gate.sh` enforces its opening line.
-- `.claude/hooks/guidance/react.md`: effects, hooks, component props and splitting, module placement under `pages/` and `src/`, and browser-only code. Read it before editing a `.ts` or `.tsx` file.
-- `.claude/hooks/guidance/functions.md`: the shape a function takes so each branch can be reached, what a comment may say, and how a file is formatted. Read it before writing a function.
-- `.claude/hooks/guidance/design.md`: the design system. Read it before deciding a UI question or editing a stylesheet or a component.
-- `.claude/hooks/guidance/commits.md`: how work is split into commits and how a commit message and a pull request are written. Read it before the first `git add`, because the split is decided there.
-- The `motion-craft` skill holds the duration, easing and reduced-motion defaults. Use it for any animation or transition.
-- `.claude/skills/` also holds Emil Kowalski's design and animation skills (`animate`, `choreograph`, `gestures`, `review-animations` and others), copied from github.com/emilkowalski/skills under the MIT license in `.claude/skills/LICENSE.emilkowalski-skills`. Where one of them disagrees with `motion-craft` on a value this repository already settled, `motion-craft` wins.
+Rules live in `.claude/hooks/guidance/`, and nothing loads them at launch: `.claude/hooks/scoped-guidance/scoped-guidance.sh` tells a session to Read one when it touches what the rule's frontmatter `paths`, `commands` or `events` name, once per session and again after compaction, so a new rule needs only its frontmatter. Two scopes hide a rule from a session that needs it, so open these yourself: `design.md` (stylesheets and components under `pages/` and `src/`) when deciding a UI question before opening such a file, and `prose.md` (`.md` files and the commands that publish text) when drafting a code comment or a reply.
+
+- `prose.md`: how a sentence is built and what a document carries, in comments, docs, commit messages, PR bodies and replies.
+- `replies.md`: the shape of a reply to the user, brought in by every prompt. `.claude/hooks/reply-open-gate/reply-open-gate.sh` enforces its opening line.
+- `react.md`: effects, hooks, component props and splitting, module placement under `pages/` and `src/`, and browser-only code.
+- `functions.md`: the shape a function takes so each branch can be reached, what a comment may say, and how a file is formatted.
+- `design.md`: the design system.
+- `commits.md`: how work is split into commits and how a commit message and a pull request are written, brought in by `git add`. Read it before splitting work, because the split is decided before the first `git add`.
+- `bash-guards.md`: the Bash commands refused by their text, and what to run in their place.
+
+The `motion-craft` skill holds the duration, easing and reduced-motion defaults. Use it for any animation or transition. `.claude/skills/` also holds Emil Kowalski's design and animation skills (`animate`, `choreograph`, `gestures`, `review-animations` and others), copied from github.com/emilkowalski/skills under the MIT license in `.claude/skills/LICENSE.emilkowalski-skills`. Where one of them disagrees with `motion-craft` on a value this repository already settled, `motion-craft` wins.
 
 ## Commits
 

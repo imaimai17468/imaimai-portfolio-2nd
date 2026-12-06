@@ -152,9 +152,38 @@
     "ask": []
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/session-start-env-check/session-start-env-check.sh",
+            "timeout": 15,
+            "statusMessage": "Env check: gate dependencies..."
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/scoped-guidance/scoped-guidance.sh",
+            "timeout": 15,
+            "statusMessage": "Scoped guidance: forget which rules this session was pointed at, after compaction..."
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-gate/stop-gate.sh",
+            "timeout": 240,
+            "statusMessage": "Stop gate: type check / lint / format..."
+          },
           {
             "type": "command",
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/reply-open-gate/reply-open-gate.sh",
@@ -173,6 +202,42 @@
             "command": "jq -j '.tool_input.command // empty' | node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-bash-guard/pre-bash-guard.entry.ts\"",
             "timeout": 30,
             "statusMessage": "Bash guard: protected env files named outside git and gh prose..."
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|MultiEdit|Write|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/scoped-guidance/scoped-guidance.sh",
+            "timeout": 15,
+            "statusMessage": "Scoped guidance: point at the guidance the call reaches..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/scoped-guidance/scoped-guidance.sh",
+            "timeout": 15,
+            "statusMessage": "Scoped guidance: point at the guidance a changed file falls under..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/scoped-guidance/scoped-guidance.sh",
+            "timeout": 15,
+            "statusMessage": "Scoped guidance: point at the guidance a prompt brings in..."
           }
         ]
       }
