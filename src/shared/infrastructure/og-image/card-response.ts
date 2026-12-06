@@ -1,5 +1,5 @@
 import type { OgCardContent } from "./og-card";
-import { renderCard } from "./render-card";
+import { type ReadAsset, renderCard } from "./render-card";
 
 // Where a share card points when the card cannot be drawn, such as after
 // Browser Run's daily allowance runs out.
@@ -7,16 +7,18 @@ const FALLBACK_IMAGE = "/og.png";
 
 /**
  * Answers a request for a share card: the PNG of `content` drawn with the
- * files served from `origin`, or a redirect to `og.png` where drawing fails.
+ * files served from `origin` and read with `readAsset`, or a redirect to
+ * `og.png` where drawing fails.
  * The cache keeps only a 200, and `x-revalidate: 0` says so outright, so the
  * next request after a failure tries to draw again.
  */
 export async function respondWithCard(
   content: OgCardContent,
-  origin: string
+  origin: string,
+  readAsset: ReadAsset
 ): Promise<Response> {
   try {
-    const png = await renderCard(content, origin);
+    const png = await renderCard(content, origin, readAsset);
     return new Response(png, {
       headers: {
         "Cache-Control": "public, max-age=86400",
