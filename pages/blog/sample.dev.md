@@ -36,3 +36,21 @@ graph LR
   B --> C["記事"]
   C -->|戻る| B
 ```
+
+## グラフ
+
+```mermaid
+xychart-beta
+  title "月ごとの閲覧数"
+  x-axis ["1月", "2月", "3月", "4月"]
+  y-axis "閲覧数" 0 --> 500
+  bar [120, 340, 410, 280]
+  line [120, 340, 410, 280]
+```
+
+```mermaid
+pie title 書いた記事の内訳
+  "React" : 5
+  "Cloudflare" : 3
+  "そのほか" : 2
+```

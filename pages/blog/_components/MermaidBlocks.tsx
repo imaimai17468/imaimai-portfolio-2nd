@@ -93,6 +93,8 @@ export default function MermaidBlocks() {
         securityLevel: "strict",
         startOnLoad: false,
         theme: "base",
+        // A chart takes the column's width rather than Mermaid's 700 × 500.
+        xyChart: { height: 320, width: 640 },
         themeVariables: mermaidThemeVariables(
           readColors(host),
           getComputedStyle(host).fontFamily
