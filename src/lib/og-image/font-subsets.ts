@@ -32,8 +32,9 @@ const covers = (subset: FontSubset, codePoint: number): boolean =>
  * `FONT_SUBSETS` lists them, so a card loads only the files its words need.
  */
 export function pickFontSubsets(text: string): FontSubset[] {
+  // Code points rather than graphemes: a font file covers code points.
   const codePoints = new Set(
-    [...text].map((character) => character.codePointAt(0) ?? 0),
+    Array.from(text, (character) => character.codePointAt(0) ?? 0),
   );
   return FONT_SUBSETS.filter((subset) =>
     [...codePoints].some((codePoint) => covers(subset, codePoint)),

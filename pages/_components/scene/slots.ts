@@ -44,5 +44,5 @@ export function readSlotOrigins(
 }
 
 export function listModelUrls(): string[] {
-  return MENU.flatMap((item) => [modelUrlOf(item.id, null), ...item.subs.map((sub) => modelUrlOf(item.id, sub.id))]);
+  return MENU.flatMap((item) => [modelUrlOf(item.id, null)].concat(item.subs.map((sub) => modelUrlOf(item.id, sub.id))));
 }

@@ -173,6 +173,9 @@ export default function MenuScreen() {
     const rowsElement = stage?.querySelector<HTMLElement>(".menu-rows");
     if (!stage || !rowsElement) return;
     const stageElement = stage;
+    // The ref holds one object for the component's life, so the cleanup
+    // reaches the same one through this name.
+    const exitFollow = exitFollowRef.current;
     const readSize = (name: string) => Number.parseFloat(getComputedStyle(stage).getPropertyValue(name)) || 1;
     const canvas = stage.querySelector<HTMLCanvasElement>(".menu-scene");
     let sizes = { row: readSize("--row"), sub: readSize("--sub-width"), icon: readSize("--main-icon") };
@@ -302,8 +305,8 @@ export default function MenuScreen() {
       isDisposed = true;
       window.clearTimeout(loadingTimer);
       window.cancelAnimationFrame(sceneFrameId);
-      exitFollowRef.current.generation += 1;
-      exitFollowRef.current.isRunning = false;
+      exitFollow.generation += 1;
+      exitFollow.isRunning = false;
       window.removeEventListener("resize", handleResize);
       scroller.destroy();
       scrollerRef.current = null;
@@ -350,7 +353,7 @@ export default function MenuScreen() {
     const ids = [...stage.querySelectorAll<HTMLElement>("[data-row]")].flatMap((rowElement) => {
       const row = rowElement.dataset.row;
       const subIds = [...rowElement.querySelectorAll<HTMLElement>("[data-sub]")].map((sub) => `sub-${row}-${sub.dataset.sub}`);
-      return [`main-${row}`, ...subIds];
+      return [`main-${row}`].concat(subIds);
     });
     function step(now: number) {
       if (!stage || generation !== follow.generation) return;
@@ -378,8 +381,11 @@ export default function MenuScreen() {
     return () => stage.removeEventListener("touchstart", noop);
   }, []);
 
+  // Synchronizes the scroller with the rows this render moved: it measures
+  // the DOM, so it repaints after the commit that changed the selected row.
   useEffect(() => {
     scrollerRef.current?.repaint();
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- mainIndex is the trigger, not a value the effect reads
   }, [mainIndex]);
 
   useEffect(() => {
@@ -658,6 +664,9 @@ export default function MenuScreen() {
   const frogExit = findRowExit(-1, mainIndex) ?? { direction: "up", distance: 1 };
 
   return (
+    // The stage takes a click anywhere to close the open item; the keyboard
+    // reaches the same through Escape, which a window listener handles.
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- Escape covers the keyboard path
     <main
       className="menu"
       ref={stageRef}
@@ -717,6 +726,7 @@ export default function MenuScreen() {
                 </span>
                 <span className="menu-main-label">{item.label}</span>
               </button>
+              {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset would bring a border, padding and a legend this row of links has no use for */}
               <div className="menu-sub" role="group" aria-label={`${item.label}のサブメニュー`} inert={!isSelected}>
                 {item.subs.map((sub, position) => renderSub(sub, position, isSelected))}
               </div>

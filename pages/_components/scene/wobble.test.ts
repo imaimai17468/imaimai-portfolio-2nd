@@ -33,7 +33,7 @@ describe("measureWobble", () => {
   });
 
   test("each hop is shorter and lower than the one before, so the knocks come faster as it settles", () => {
-    expect(HOPS.map((hop) => hop.ms)).toEqual([...HOPS.map((hop) => hop.ms)].sort((a, b) => b - a));
+    expect(HOPS.map((hop) => hop.ms)).toEqual(HOPS.map((hop) => hop.ms).toSorted((a, b) => b - a));
     const first = measureWobble(wobble, firstEnd / 2) ?? 0;
     const second = measureWobble(wobble, firstEnd + (HOPS[1]?.ms ?? 0) / 2) ?? 0;
     expect(first).toBeCloseTo(0.1);

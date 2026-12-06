@@ -26,7 +26,7 @@ describe("modelUrlOf", () => {
   });
 
   test("every menu item has a model file", () => {
-    const urls = MENU.flatMap((item) => [modelUrlOf(item.id, null), ...item.subs.map((sub) => modelUrlOf(item.id, sub.id))]);
+    const urls = MENU.flatMap((item) => [modelUrlOf(item.id, null)].concat(item.subs.map((sub) => modelUrlOf(item.id, sub.id))));
     const files = new Set(Object.keys(import.meta.glob("/public/models/*.glb")).map((path) => path.replace(/^\/public/, "")));
     const missing = urls.filter((url) => !files.has(url));
     expect(missing).toEqual([]);

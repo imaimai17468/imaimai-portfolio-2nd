@@ -282,10 +282,6 @@ export async function createTabletopScene(
     }
   }
 
-  function tablePointAt(point: ScreenPoint): Vector3 | null {
-    return projectToTable(toNdc(point, viewport), camera);
-  }
-
   // The sun's shadow box covers the table the screen shows.
   function fitShadow(state: SceneState) {
     const corners = [
@@ -391,7 +387,7 @@ export async function createTabletopScene(
     const shown = pieces
       .filter((piece) => measureEmphasis(piece.slot, state.frame).visibility > 0)
       .map((piece) => ({ id: piece.slot.id, center: measureSlotCenter(piece.slot, state.frame, state.layout) }))
-      .sort((a, b) => a.center.y - b.center.y || a.center.x - b.center.x);
+      .toSorted((a, b) => a.center.y - b.center.y || a.center.x - b.center.x);
     introOrder = new Map(shown.map((entry, index) => [entry.id, index]));
     introEndsAt = now + INTRO_DELAY_MS + Math.max(shown.length - 1, 0) * STAGGER_MS + DROP_MS;
   }

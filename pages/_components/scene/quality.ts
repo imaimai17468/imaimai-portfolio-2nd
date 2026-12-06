@@ -15,7 +15,7 @@ const MIN_SAMPLES = 30;
 const SLOW_FRAME_MS = 20;
 
 function findMedian(values: readonly number[]): number {
-  const sorted = [...values].sort((a, b) => a - b);
+  const sorted = values.toSorted((a, b) => a - b);
   const middle = sorted.length / 2;
   return Number.isInteger(middle)
     ? ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
