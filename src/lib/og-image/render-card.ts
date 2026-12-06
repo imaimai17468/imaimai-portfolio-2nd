@@ -10,12 +10,15 @@ const readFile = async (url: string): Promise<Uint8Array> =>
  * avatar and the LINE Seed JP files it needs served from `origin`. Throws
  * where the renderer fails, such as Browser Run's daily allowance running out.
  */
-export async function renderCard(content: OgCardContent, origin: string): Promise<Uint8Array<ArrayBuffer>> {
+export async function renderCard(
+  content: OgCardContent,
+  origin: string
+): Promise<Uint8Array<ArrayBuffer>> {
   const { fonts, stack } = await loadCardFonts(
     `${content.title}${content.description}`,
     [700, 800],
     origin,
-    readFile,
+    readFile
   );
   return renderOgImage(ogCard(content, origin), {
     font: [...stack, "sans-serif"],

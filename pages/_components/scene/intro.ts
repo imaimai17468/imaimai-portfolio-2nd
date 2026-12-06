@@ -18,12 +18,20 @@ const SHOW_MS = DROP_MS * 0.6;
 
 // `order` is the piece's place in the sequence and `elapsedMs` the time since
 // the scene first drew. With reduced motion the piece fades in where it stands.
-export function measureDrop(order: number, elapsedMs: number, isMotionReduced: boolean): Drop {
+export function measureDrop(
+  order: number,
+  elapsedMs: number,
+  isMotionReduced: boolean
+): Drop {
   const local = elapsedMs - INTRO_DELAY_MS - order * STAGGER_MS;
   if (local < 0) return { lift: 1, opacity: 0, hasLanded: false };
   const shown = Math.min(local / SHOW_MS, 1);
   const opacity = 1 - (1 - shown) ** 3;
   if (local >= DROP_MS) return { lift: 0, opacity: 1, hasLanded: true };
   const progress = local / DROP_MS;
-  return { lift: isMotionReduced ? 0 : 1 - progress ** 2, opacity, hasLanded: false };
+  return {
+    lift: isMotionReduced ? 0 : 1 - progress ** 2,
+    opacity,
+    hasLanded: false,
+  };
 }

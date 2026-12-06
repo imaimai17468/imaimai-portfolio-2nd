@@ -59,7 +59,9 @@ html:has(.menu) {
    and scrolls with the list. */
 .menu-mark {
   position: absolute;
-  top: calc(var(--band-top) - var(--row) + var(--row-padding) + var(--title-height));
+  top: calc(
+    var(--band-top) - var(--row) + var(--row-padding) + var(--title-height)
+  );
   left: calc(var(--inset-left) - 6px);
   width: calc(var(--main-icon) * 1.4);
   height: auto;
@@ -386,9 +388,11 @@ html:has(.menu) {
 .menu[data-detail="open"] .menu-sub-item[data-hero] .menu-sub-heading,
 .menu[data-detail="open"] .menu-sub-item[data-hero] .menu-sub-label {
   translate: var(--label-dx, 0) var(--label-dy, 0);
-  transition-duration: var(--ease-spring-duration), var(--ease-pop-duration), 0ms;
+  transition-duration:
+    var(--ease-spring-duration), var(--ease-pop-duration), 0ms;
   transition-timing-function: var(--ease-spring), var(--ease-pop), linear;
-  transition-delay: var(--hero-travel-delay), var(--hero-grow-delay), var(--hero-grow-delay);
+  transition-delay:
+    var(--hero-travel-delay), var(--hero-grow-delay), var(--hero-grow-delay);
 }
 
 .menu[data-detail="open"] .menu-sub-item[data-hero] .menu-sub-heading {
@@ -753,22 +757,31 @@ html:has(.menu) {
     opacity 250ms var(--ease-out);
 }
 
-.menu[data-scene="ready"][data-detail="open"] .menu-sub-item[data-hero] .menu-sub-icon {
+.menu[data-scene="ready"][data-detail="open"]
+  .menu-sub-item[data-hero]
+  .menu-sub-icon {
   transition:
-    translate var(--ease-spring-duration) var(--ease-spring) var(--hero-travel-delay),
+    translate var(--ease-spring-duration) var(--ease-spring)
+      var(--hero-travel-delay),
     scale var(--ease-pop-duration) var(--ease-pop) var(--hero-grow-delay),
     opacity 250ms var(--ease-out);
 }
 
-.menu[data-scene="ready"][data-hero-landed] .menu-sub-item[data-hero] .menu-sub-icon,
-.menu[data-scene="ready"][data-scene-hero]:not([data-detail="open"]) .menu-sub-item[data-hero] .menu-sub-icon {
+.menu[data-scene="ready"][data-hero-landed]
+  .menu-sub-item[data-hero]
+  .menu-sub-icon,
+.menu[data-scene="ready"][data-scene-hero]:not([data-detail="open"])
+  .menu-sub-item[data-hero]
+  .menu-sub-icon {
   transition:
     translate 550ms var(--ease-in-out) 150ms,
     scale 550ms var(--ease-in-out) 150ms,
     opacity 0ms;
 }
 
-.menu[data-scene-hero]:not([data-hero-landed]) .menu-sub-item[data-hero] .menu-sub-icon {
+.menu[data-scene-hero]:not([data-hero-landed])
+  .menu-sub-item[data-hero]
+  .menu-sub-icon {
   opacity: 1;
 }
 

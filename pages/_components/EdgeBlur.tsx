@@ -26,7 +26,13 @@ export function EdgeBlur({ edge }: { edge: Edge }) {
     <div className="edge-blur" data-edge={edge} aria-hidden="true">
       {Array.from({ length: LAYER_COUNT }, (_, layer) => {
         const { blur, mask } = describeBlurLayer(edge, layer);
-        return <span key={layer} className="edge-blur-layer" style={{ "--blur": blur, "--mask": mask }} />;
+        return (
+          <span
+            key={layer}
+            className="edge-blur-layer"
+            style={{ "--blur": blur, "--mask": mask }}
+          />
+        );
       })}
       <span className="edge-blur-tint" />
     </div>

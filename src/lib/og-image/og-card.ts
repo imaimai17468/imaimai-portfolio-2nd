@@ -1,6 +1,6 @@
 import { html, raw } from "void/html";
-import siteStyles from "../../styles.css?inline";
 import { pinColorScheme, type ColorScheme } from "./color-scheme";
+import siteStyles from "../../styles.css?inline";
 
 // Browser Run draws in the light scheme and a local Chromium follows the
 // machine's, so the card names its scheme instead of inheriting one.
@@ -22,11 +22,12 @@ export function ogCard({ description, title }: OgCardContent, origin: string) {
   const avatar = new URL("/avatar.png", origin).href;
   const styles = pinColorScheme(siteStyles, CARD_SCHEME);
   if (styles === undefined) {
-    throw new Error("og-card: src/styles.css has no dark block for the card to pin");
+    throw new Error(
+      "og-card: src/styles.css has no dark block for the card to pin"
+    );
   }
   return html`<style>
-      ${raw(styles)}
-      .og-card {
+      ${raw(styles)} .og-card {
         display: flex;
         align-items: center;
         gap: 64px;

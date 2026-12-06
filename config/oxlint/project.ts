@@ -7,7 +7,16 @@ import { defineConfig } from "oxlint";
  */
 export default defineConfig({
   options: { typeAware: true },
-  plugins: ["typescript", "unicorn", "oxc", "react", "vitest", "import", "jsx-a11y", "promise"],
+  plugins: [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "vitest",
+    "import",
+    "jsx-a11y",
+    "promise",
+  ],
   categories: {
     correctness: "error",
     suspicious: "error",
@@ -36,5 +45,11 @@ export default defineConfig({
     // nothing reads what their last callback returns.
     "promise/always-return": "off",
   },
-  ignorePatterns: [".void/**", ".cloudflare/**", ".next/**", "dist/**", "next-env.d.ts"],
+  ignorePatterns: [
+    ".void/**",
+    ".cloudflare/**",
+    ".next/**",
+    "dist/**",
+    "next-env.d.ts",
+  ],
 });
