@@ -6,7 +6,7 @@
   --blog-bar-height: 48px;
   --blog-bar-offset: calc(var(--blog-bar-height) + env(safe-area-inset-top));
   min-height: 100svh;
-  max-width: 640px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 0 max(var(--space-4), env(safe-area-inset-right))
     calc(var(--space-5) + env(safe-area-inset-bottom))
@@ -133,6 +133,17 @@
   gap: 0 var(--space-2);
 }
 
+.post-tag {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-tag:hover {
+    color: var(--foreground);
+  }
+}
+
 .post-header {
   margin: var(--space-4) 0;
 }
@@ -198,4 +209,127 @@
   margin: var(--space-4) 0;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+/* The list's search box and tag list. A narrow screen stacks them above the
+   list; a wide one moves them to a column on the right, which stays in view
+   below the bar. */
+.blog-aside-label {
+  display: block;
+  margin: 0 0 var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.blog-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.post-finder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.post-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--foreground);
+  /* 16px keeps a phone from zooming in when the box takes focus. */
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.post-search-input:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 1px;
+}
+
+.post-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-tag-button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.post-tag-button[aria-pressed="true"] {
+  color: var(--foreground);
+  font-weight: var(--font-weight-blog-heading);
+}
+
+.post-tag-count {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-blog-body);
+  color: var(--muted-foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-tag-button:hover {
+    color: var(--foreground);
+  }
+}
+
+/* The count of a narrowed list, empty and out of the way otherwise. */
+.post-count {
+  margin: 0 0 var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.post-count:empty {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .blog-columns {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-areas: "main aside";
+    column-gap: var(--space-5);
+  }
+
+  .blog-main {
+    grid-area: main;
+  }
+
+  .blog-aside {
+    position: sticky;
+    top: calc(var(--blog-bar-offset) + var(--space-3));
+    grid-area: aside;
+    align-self: start;
+    max-height: calc(100svh - var(--blog-bar-offset) - var(--space-4));
+    overflow-y: auto;
+  }
+
+  /* A tag reads as one entry of a list down the column. */
+  .post-tag-list {
+    flex-direction: column;
+  }
+
+  .post-tag-button {
+    min-height: 0;
+    padding: var(--space-1) 0;
+  }
 }
