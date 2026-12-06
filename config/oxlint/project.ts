@@ -51,5 +51,6 @@ export default defineConfig({
     ".next/**",
     "dist/**",
     "next-env.d.ts",
+    ".claude/worktrees/**",
   ],
 });

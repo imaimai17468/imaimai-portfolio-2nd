@@ -25,6 +25,7 @@ export default defineConfig({
       "*.md",
       // Serena, the code-navigation tool, writes its own settings here.
       ".serena",
+      ".claude/worktrees",
     ],
   },
   // Check-only: a fix applied at commit time would make the committed bytes
@@ -36,6 +37,11 @@ export default defineConfig({
       "vp lint --no-error-on-unmatched-pattern",
     "*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,json,jsonc,yml,yaml,toml,css}":
       "vp fmt --check --no-error-on-unmatched-pattern",
+  },
+  test: {
+    // An agent's worktree under .claude/worktrees holds a whole copy of the
+    // repository, tests included, which this checkout must not run.
+    exclude: ["**/node_modules/**", ".claude/worktrees/**"],
   },
   plugins: [voidPlugin(), voidReact({ react: { compiler: true } })],
 });
