@@ -42,6 +42,11 @@
   --font-sans: "LINE Seed JP", system-ui, sans-serif;
   --font-weight-body: 700;
   --font-weight-heading: 800;
+  /* The blog alone reads in M PLUS 3, light enough for long text, which
+     src/fonts/mplus3/mplus3.css serves from weight 400 to 500. */
+  --font-blog: "M PLUS 3", system-ui, sans-serif;
+  --font-weight-blog-body: 400;
+  --font-weight-blog-heading: 500;
 
   --radius: 12px;
   --radius-sm: calc(var(--radius) / 2);
