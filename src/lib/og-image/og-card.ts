@@ -12,6 +12,25 @@ export interface OgCardContent {
   readonly title: string;
 }
 
+// The title's size steps down as it grows, so a post's long title still fits
+// in three lines beside the avatar. Counted in characters, the unit a
+// Japanese title is measured in.
+const TITLE_SIZES = [
+  { maxLength: 12, px: 88 },
+  { maxLength: 20, px: 72 },
+  { maxLength: 32, px: 60 },
+] as const;
+const SMALLEST_TITLE_PX = 52;
+
+/** The font size in pixels the card draws `title` at. */
+export function pickTitleSize(title: string): number {
+  const length = Array.from(title).length;
+  return (
+    TITLE_SIZES.find((size) => length <= size.maxLength)?.px ??
+    SMALLEST_TITLE_PX
+  );
+}
+
 /**
  * The card's markup, drawn with the site's own stylesheet so it takes the
  * tokens of `CARD_SCHEME`. Throws where the stylesheet no longer has the dark
@@ -44,8 +63,12 @@ export function ogCard({ description, title }: OgCardContent, origin: string) {
         background: var(--white);
       }
       .og-card h1 {
+        display: -webkit-box;
         margin: 0;
-        font-size: 88px;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        font-size: ${pickTitleSize(title)}px;
         font-weight: var(--font-weight-heading);
         line-height: 1.2;
       }
