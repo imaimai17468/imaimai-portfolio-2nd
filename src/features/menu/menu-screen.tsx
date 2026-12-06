@@ -23,6 +23,7 @@ import { readTranslate } from "@/features/menu/scene/translate";
 import { isPlainClick } from "@/shared/lib/link-click";
 import { pageTransitionName } from "@/shared/lib/view-transition-names";
 import { bgm } from "./bgm-player";
+import { readCssTime } from "./css-time";
 import { EdgeBlur } from "./edge-blur";
 import { MENU, type SubItem } from "./menu-content";
 import {
@@ -37,12 +38,12 @@ import {
   type MenuAxis,
 } from "./menu-motion";
 import { collectRowElements, paintRow } from "./menu-paint";
+import "./menu.css";
 import {
   createMenuScroller,
   type MenuFrame,
   type MenuScroller,
 } from "./menu-scroller";
-import "./menu.css";
 import { piano } from "./piano-player";
 import type { PianoSound } from "./piano-sprite";
 import { prerenderRules } from "./prerender";
@@ -656,7 +657,7 @@ export function MenuScreen() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     // menu.css holds when the icon starts to fly, and the link is followed then.
-    const travelDelay = Number.parseFloat(
+    const travelDelay = readCssTime(
       getComputedStyle(stage).getPropertyValue("--hero-travel-delay")
     );
     pageTimerRef.current = window.setTimeout(

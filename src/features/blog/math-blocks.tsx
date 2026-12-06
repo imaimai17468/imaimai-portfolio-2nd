@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { afterViewTransition } from "@/shared/lib/view-transition-settled";
 
 // KaTeX runs only in the browser, and its stylesheet and fonts load with it.
 // Behind this constant the server build drops both imports.
@@ -35,6 +36,7 @@ export default function MathBlocks() {
 
     async function draw() {
       if (!loadKatex) return;
+      await afterViewTransition();
       const katex = await loadKatex();
       if (!isCurrent) return;
       for (const [index, block] of blocks.entries()) {
