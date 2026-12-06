@@ -1,6 +1,6 @@
 import type { VoidMdPage } from "@void/md/pages";
 import { describe, expect, it } from "vite-plus/test";
-import { parsePost, sortPosts } from "./posts";
+import { findHeadings, parsePost, sortPosts } from "./posts";
 
 const page = (
   path: string,
@@ -86,5 +86,29 @@ describe(sortPosts, () => {
     ]);
 
     expect(posts.map((post) => post.slug)).toStrictEqual(["a", "b", "old"]);
+  });
+});
+
+describe(findHeadings, () => {
+  const post = {
+    ...page("/blog/hello", { date: "2026-12-06", title: "こんにちは" }),
+    headings: [
+      { depth: 1, slug: "title", text: "こんにちは" },
+      { depth: 2, slug: "first", text: "はじめに" },
+      { depth: 3, slug: "detail", text: "詳しく" },
+      { depth: 4, slug: "deeper", text: "さらに" },
+      { depth: 2, slug: "", text: "id のない見出し" },
+    ],
+  };
+
+  it("should list the level 2 and 3 headings of the post with that title", () => {
+    expect(findHeadings([post], "こんにちは")).toEqual([
+      { depth: 2, slug: "first", text: "はじめに" },
+      { depth: 3, slug: "detail", text: "詳しく" },
+    ]);
+  });
+
+  it("should list nothing for a title no post has", () => {
+    expect(findHeadings([post], "ほかの記事")).toEqual([]);
   });
 });

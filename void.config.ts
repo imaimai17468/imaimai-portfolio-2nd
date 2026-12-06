@@ -8,8 +8,9 @@ export default defineConfig({
   sourceDir: "src",
   routing: {
     typedRoutes: true,
-    // A share card is drawn once per deploy and served from the cache after.
-    revalidate: { "/og": 31536000, "/og/*": 31536000 },
+    // A share card and the feed are drawn once per deploy and served from the
+    // cache after.
+    revalidate: { "/og": 31536000, "/og/*": 31536000, "/feed.xml": 31536000 },
     // Browser Run loads the share card's fonts from a page with no origin of
     // its own, and a browser fetches a font only when CORS allows it.
     headers: { "/assets/line-seed-jp-*": ["Access-Control-Allow-Origin: *"] },
@@ -42,6 +43,15 @@ export default defineConfig({
       { property: "og:image:alt", content: SITE_DESCRIPTION },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    link: [{ rel: "icon", href: "/icon.png" }],
+    link: [
+      { rel: "icon", href: "/icon.png" },
+      // Lets a feed reader find the blog's feed from any page of the site.
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: `${SITE_TITLE}のブログ`,
+        href: "/feed.xml",
+      },
+    ],
   },
 });

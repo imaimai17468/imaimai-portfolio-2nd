@@ -1,4 +1,4 @@
-/** A post's tags as plain text after its date, or nothing for none. */
+/** A post's tags after its date, each opening the list narrowed to it. */
 export function PostTags({ tags }: { tags: readonly string[] }) {
   if (tags.length === 0) {
     return null;
@@ -6,7 +6,13 @@ export function PostTags({ tags }: { tags: readonly string[] }) {
   return (
     <span className="post-tags">
       {tags.map((tag) => (
-        <span key={tag}>#{tag}</span>
+        <a
+          key={tag}
+          className="post-tag"
+          href={`/blog?tag=${encodeURIComponent(tag)}`}
+        >
+          #{tag}
+        </a>
       ))}
     </span>
   );

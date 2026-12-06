@@ -1,12 +1,9 @@
 import { Keyboard } from "lucide-react";
-import {
-  pageTransitionName,
-  postTransitionName,
-} from "@/shared/lib/view-transition-names";
-import { PostTags } from "./post-tags";
-import { POSTS } from "./posts";
+import type { ReactNode } from "react";
+import { pageTransitionName } from "@/shared/lib/view-transition-names";
 
-export function PostListPage() {
+/** The blog list's heading, with the list and its finder as `children`. */
+export function PostListPage({ children }: { children: ReactNode }) {
   return (
     <>
       {/* The menu's blog icon and title arrive here through the view
@@ -25,35 +22,7 @@ export function PostListPage() {
           ブログ
         </span>
       </h1>
-      {POSTS.length === 0 ? (
-        <p className="blog-empty">まだ記事はありません。</p>
-      ) : (
-        <ol className="post-list">
-          {POSTS.map((post) => (
-            <li key={post.path}>
-              <a className="post-link" href={post.path}>
-                <span
-                  className="post-link-title"
-                  style={{ viewTransitionName: postTransitionName(post.title) }}
-                >
-                  {post.title}
-                </span>
-                {post.description && (
-                  <span className="post-link-description">
-                    {post.description}
-                  </span>
-                )}
-              </a>
-              <p className="post-meta">
-                <time dateTime={post.date}>
-                  {post.date.replaceAll("-", ".")}
-                </time>
-                <PostTags tags={post.tags} />
-              </p>
-            </li>
-          ))}
-        </ol>
-      )}
+      {children}
     </>
   );
 }

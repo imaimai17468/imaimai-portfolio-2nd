@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vite-plus/test";
+import { findStandaloneUrls, readLinkCard } from "./link-card";
+
+describe(findStandaloneUrls, () => {
+  it("should find each URL that stands alone on its line, once, in order", () => {
+    const markdown = [
+      "本文です。",
+      "",
+      "https://example.com/a",
+      "",
+      "  https://example.com/b  ",
+      "文中の https://example.com/c はカードにしない。",
+      "https://example.com/a",
+    ].join("\n");
+    expect(findStandaloneUrls(markdown)).toEqual([
+      "https://example.com/a",
+      "https://example.com/b",
+    ]);
+  });
+
+  it("should skip a URL inside a code block", () => {
+    const markdown = [
+      "```bash",
+      "https://example.com/in-code",
+      "```",
+      "https://example.com/out",
+    ].join("\n");
+    expect(findStandaloneUrls(markdown)).toEqual(["https://example.com/out"]);
+  });
+});
+
+describe(readLinkCard, () => {
+  const page = "https://example.com/articles/1";
+
+  it("should read the OGP title, description, image and site name", () => {
+    const html = `<head>
+      <meta property="og:title" content="記事の &amp; タイトル">
+      <meta property="og:description" content='説明です'>
+      <meta property="og:image" content="/images/card.png">
+      <meta property="og:site_name" content="Example">
+      <title>使われない</title>
+    </head>`;
+    expect(readLinkCard(html, page)).toEqual({
+      description: "説明です",
+      image: "https://example.com/images/card.png",
+      siteName: "Example",
+      title: "記事の & タイトル",
+    });
+  });
+
+  it("should fall back to the title tag, the description and the host", () => {
+    const html = `<title>ページ &#x2014; 名前</title><meta name="description" content="ふつうの説明">`;
+    expect(readLinkCard(html, page)).toEqual({
+      description: "ふつうの説明",
+      siteName: "example.com",
+      title: "ページ — 名前",
+    });
+  });
+
+  it("should drop an image that is not served over https", () => {
+    const html = `<meta property="og:title" content="t"><meta property="og:image" content="http://example.com/a.png">`;
+    expect(readLinkCard(html, page)?.image).toBeUndefined();
+  });
+
+  it("should give no card for a page without a title", () => {
+    expect(readLinkCard("<p>no head</p>", page)).toBeUndefined();
+  });
+});

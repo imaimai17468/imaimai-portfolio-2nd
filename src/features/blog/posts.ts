@@ -78,5 +78,36 @@ export function sortPosts(mdPages: readonly VoidMdPage[]): Post[] {
     );
 }
 
+/** A heading of a post's table of contents: its level, anchor and text. */
+export interface TocHeading {
+  readonly depth: number;
+  readonly slug: string;
+  readonly text: string;
+}
+
+// The table of contents lists the sections and their subsections; the title
+// is drawn above it and deeper levels would crowd it.
+const TOC_DEPTHS = new Set([2, 3]);
+
+/**
+ * The level 2 and 3 headings of the post in `mdPages` titled `title`, in the
+ * order they appear, or none where no post has that title.
+ */
+export function findHeadings(
+  mdPages: readonly VoidMdPage[],
+  title: string
+): TocHeading[] {
+  const page = mdPages.find(
+    (candidate) => parsePost(candidate)?.title === title
+  );
+  return (page?.headings ?? []).filter(
+    (heading) => TOC_DEPTHS.has(heading.depth) && heading.slug !== ""
+  );
+}
+
 /** The site's posts, newest first. */
 export const POSTS: readonly Post[] = sortPosts(pages);
+
+/** The table of contents of the site's post titled `title`. */
+export const postHeadings = (title: string): TocHeading[] =>
+  findHeadings(pages, title);
