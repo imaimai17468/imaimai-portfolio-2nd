@@ -90,6 +90,9 @@ export default function MermaidBlocks() {
         // The classic look draws flat boxes; the default casts a shadow under
         // each node, which this site keeps for dragging alone.
         look: "classic",
+        // Mermaid 12 lays diagrams out with ELK by default, which costs a
+        // 1.5MB download; dagre, the classic layout, draws these as well.
+        layout: "dagre",
         securityLevel: "strict",
         startOnLoad: false,
         theme: "base",
