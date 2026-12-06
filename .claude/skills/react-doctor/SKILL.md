@@ -18,7 +18,7 @@ Run `mise exec -- pnpm run doctor --no-score --verbose --scope changed` and chec
 
 Run `mise exec -- pnpm run doctor --no-score --verbose` to scan the whole site. Fix issues by severity, errors first and then warnings. Read the code a diagnostic points at before acting on it, and leave a change that needs a design decision (splitting `MenuScreen` is one) to the owner as a note.
 
-One warning stands on purpose: `react-doctor/no-giant-component` on `pages/_components/MenuScreen.tsx`. Splitting that component is a refactor of the menu prototype the owner decides, so the scan reports it until then.
+One warning stands on purpose: `react-doctor/no-giant-component` on `src/features/menu/menu-screen.tsx`. Splitting that component is a refactor of the menu prototype the owner decides, so the scan reports it until then.
 
 ## Full local triage workflow
 

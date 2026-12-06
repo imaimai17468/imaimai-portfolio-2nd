@@ -1,6 +1,6 @@
 ---
 description: What an effect is for, custom hooks, keeping input responsive, component props and splitting, testable shape, module organization, and code that runs only in the browser
-paths: pages/**, src/**
+paths: src/**
 ---
 
 # Synchronizing with External Systems

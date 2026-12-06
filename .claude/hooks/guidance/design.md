@@ -1,6 +1,6 @@
 ---
 description: Design system, covering color roles, typography, spacing, shapes, elevation, decoration, and composition
-paths: pages/**/*.css, pages/**/*.tsx, src/**/*.css, src/**/*.tsx
+paths: src/**/*.css, src/**/*.tsx
 ---
 
 # Design System
