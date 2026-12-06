@@ -4,6 +4,10 @@ This repository is the portfolio site, a React app built with [Void](https://voi
 
 `mise.toml` pins Node and pnpm. Void needs Node 24.22+ or 26.12+, so run commands through `mise exec --` where the shell's Node is older. Install with `pnpm install`, which runs `void prepare` to generate `.void/`.
 
+## Architecture
+
+**Code is placed by feature, depends by layer, and keeps its side effects in a shell.** This is FVSA, [Functional Vertical Slice Architecture](https://zenn.dev/imaimai17468/articles/c786a7991bc272), as imaimai-front-templete lays it out. A module starts in the one feature that uses it (`src/features/menu/`, `src/features/blog/`), beside its test, and leaves only when a second feature needs it, going by what it knows to `src/domain/` (the data's shape and the rules about it that run no input or output) or `src/shared/` (what knows no domain). The application layer, the directories Void reads by file name, composes features into pages; a feature reads only itself and the layers below it, and features never read each other. A decision is a function of what it is handed, and the code that reaches the browser, the network or Browser Run stays at the edge. `.claude/hooks/guidance/react.md` (Module Organization) defines each layer by path, and the `arch-rules` lint, copied unchanged from the template into `tools/oxlint-plugins/`, reports an import that runs against them. This site has no database, sign-in or storage, so `src/data/` and the template's auth rules have nothing to hold.
+
 ## Site Constraints
 
 - **The top page is a menu prototype.** `src/features/menu/menu-screen.tsx` draws a vertical main menu whose selection band stays fixed while the list scrolls, and a horizontal row of sub items to its right; tapping a sub item opens its content in place: its icon and label spring to the heading while everything else leaves away from it, farthest first, and the band opens to fill the screen, with the timing in `src/features/menu/menu.css`. The menu text lives in `src/features/menu/menu-content.ts`, partly carried over from the previous site and partly placeholder. `public/frog.svg` is the frog drawn one row above the first menu item, and `public/avatar.png`, `public/icon.png` and `public/og.png` are the profile image, the favicon and the 1200×630 share image, all carried over from the previous site.
@@ -40,7 +44,7 @@ Rules live in `.claude/hooks/guidance/`, and nothing loads them at launch: `.cla
 
 - `prose.md`: how a sentence is built and what a document carries, in comments, docs, commit messages, PR bodies and replies.
 - `replies.md`: the shape of a reply to the user, brought in by every prompt. `.claude/hooks/reply-open-gate/reply-open-gate.sh` enforces its opening line.
-- `react.md`: effects, hooks, component props and splitting, module placement under `src/`, and browser-only code.
+- `react.md`: effects, hooks, component props and splitting, module placement under `src/` by feature and layer, and browser-only code.
 - `functions.md`: the shape a function takes so each branch can be reached, what a comment may say, and how a file is formatted.
 - `design.md`: the design system.
 - `commits.md`: how work is split into commits and how a commit message and a pull request are written, brought in by `git add`. Read it before splitting work, because the split is decided before the first `git add`.
