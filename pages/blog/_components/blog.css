@@ -167,3 +167,11 @@
 .blog .post-body.void-md .custom-block {
   border-left: none;
 }
+
+/* A diagram sits centred in the column where its code block was. */
+.blog .mermaid {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-4) 0;
+  overflow-x: auto;
+}
