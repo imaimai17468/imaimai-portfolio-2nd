@@ -32,7 +32,7 @@ INPUT=$(cat)
 # that would not load, and it is the one block none of the three passes reaches,
 # because the judgment behind each of them is in that file too.
 HOOK_DIR=${0%/*}
-# shellcheck source=.claude/hooks/reply-open-gate-decision.sh
+# shellcheck source=.claude/hooks/reply-open-gate/reply-open-gate-decision.sh
 if ! source "$HOOK_DIR/reply-open-gate-decision.sh" 2>/dev/null; then
   printf '%s\n%s\n' \
     "⛔ Stop block: the reply-open gate could not load $HOOK_DIR/reply-open-gate-decision.sh, so nothing judged this reply's first line." \

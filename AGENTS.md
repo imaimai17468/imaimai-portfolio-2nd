@@ -34,7 +34,7 @@ Before reporting a change done:
 ## Rules
 
 - `.claude/hooks/guidance/prose.md`: writing standards for comments, docs, commit messages and replies. Read it before writing any of them.
-- `.claude/hooks/guidance/replies.md`: the shape of replies to the user. `.claude/hooks/reply-open-gate.sh` enforces its opening line.
+- `.claude/hooks/guidance/replies.md`: the shape of replies to the user. `.claude/hooks/reply-open-gate/reply-open-gate.sh` enforces its opening line.
 - `.claude/hooks/guidance/react.md`: effects, hooks, component props and splitting, module placement under `pages/` and `src/`, and browser-only code. Read it before editing a `.ts` or `.tsx` file.
 - `.claude/hooks/guidance/functions.md`: the shape a function takes so each branch can be reached, what a comment may say, and how a file is formatted. Read it before writing a function.
 - `.claude/hooks/guidance/design.md`: the design system. Read it before deciding a UI question or editing a stylesheet or a component.
