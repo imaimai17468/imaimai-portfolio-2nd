@@ -5,7 +5,7 @@ ships as one variable font of 1.7 MB. This script keeps only the weights the
 blog draws (400 to 500) and splits the font by the character ranges
 @fontsource/line-seed-jp already uses for Japanese, so a page loads only the
 files that hold its characters. It writes the WOFF2 files and the stylesheet
-that names them into src/fonts/mplus3/.
+that names them into src/shared/fonts/mplus3/.
 
 Run it from the repository root, with fonttools and brotli installed:
 
@@ -23,7 +23,7 @@ from fontTools.varLib import instancer
 
 WEIGHTS = (400, 500)
 RANGES = pathlib.Path("node_modules/@fontsource/line-seed-jp/unicode.json")
-OUT = pathlib.Path("src/fonts/mplus3")
+OUT = pathlib.Path("src/shared/fonts/mplus3")
 
 
 def code_points(ranges: str) -> set[int]:

@@ -6,6 +6,9 @@ import lint from "./config/oxlint/project.ts";
 
 export default defineConfig({
   lint,
+  resolve: {
+    tsconfigPaths: true,
+  },
   fmt: {
     tabWidth: 2,
     useTabs: false,

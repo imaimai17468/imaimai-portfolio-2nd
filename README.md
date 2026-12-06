@@ -8,8 +8,9 @@ imaimai17468 のポートフォリオサイト。React と [Void](https://void.c
 
 | パス | 役割 |
 |------|------|
-| `pages/` | ページ。ファイルが URL になり、サーバーで描画したあとブラウザで hydrate する |
-| `src/` | 複数のページが使うコード。`src/styles.css` が全ページの CSS、`src/lib/piano/` が UI サウンドの再生 |
+| `src/pages/`、`src/routes/`、`src/middleware/` | Void がファイル名で読むところ。ページ、API ルート、ミドルウェア |
+| `src/features/` | 機能ごとのコード。`menu/` がトップのメニュー、`blog/` がブログ |
+| `src/domain/`、`src/shared/` | 機能をまたいで使うコード。`src/styles.css` が全ページの CSS |
 | `public/` | そのまま配信する画像。`avatar.png`、`icon.png`、`og.png` は旧サイトから引き継いだもの |
 | `vite.config.ts` / `void.config.ts` | Vite と Void の設定 |
 

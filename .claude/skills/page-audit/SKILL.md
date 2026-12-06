@@ -30,8 +30,8 @@ which one the audit measured. Do not measure a page you have not seen render.
 
 ## 3. Pick the targets
 
-With `$path`, audit that page alone. Otherwise audit every page under `pages/`, which today
-is `/` alone (`pages/index.tsx`). `routes/og.ts` serves the share image, not a page, so it is
+With `$path`, audit that page alone. Otherwise audit every page under `src/pages/`, which today
+is `/` (`src/pages/index.tsx`), `/blog` and each post under `/blog/`. `src/routes/og.ts` serves the share image, not a page, so it is
 left out.
 
 ## 4. Measure each page
