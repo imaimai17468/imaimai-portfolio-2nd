@@ -441,3 +441,13 @@
     display: none;
   }
 }
+
+/* A jump from the table of contents, or to a heading's anchor, glides to its
+   heading, so the reader sees which way the page moved. Reduced motion jumps
+   straight there. Only the blog's pages take it, since the menu scrolls by
+   its own engine. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.blog) {
+    scroll-behavior: smooth;
+  }
+}
