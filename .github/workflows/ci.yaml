@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Each job pays the shared setup once and runs beside the others, so the run
+# takes as long as its slowest job. A new check goes into a job of its own
+# listed in the `needs` of `build` below, the check main's ruleset requires.
+jobs:
+  typecheck:
+    name: type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up the toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      - name: Check types
+        run: pnpm exec tsc --noEmit
+
+  test:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up the toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      - name: Run the tests
+        run: pnpm test
+
+  bundle:
+    name: production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up the toolchain and dependencies
+        uses: ./.github/actions/setup
+
+      - name: Build the Worker and the assets
+        run: pnpm run build
+
+  # Reports every job above as one check, which fails when any of them did not
+  # succeed. `!cancelled()` runs it after a failed job too, where a plain
+  # `needs` would skip it and leave the check with neither a pass nor a fail.
+  build:
+    name: build
+    if: ${{ !cancelled() }}
+    needs: [typecheck, test, bundle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail unless every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then
+              echo "::error::a job this check waits on ended as $result"
+              exit 1
+            fi
+          done

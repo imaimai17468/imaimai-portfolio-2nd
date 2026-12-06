@@ -1,0 +1,15 @@
+name: Set up the toolchain and dependencies
+description: Installs Node and pnpm from mise.toml and the locked dependencies, whose postinstall runs `void prepare` to generate the Void types every check reads.
+
+runs:
+  using: composite
+  steps:
+    # mise.toml is the one place the Node and pnpm versions are written.
+    - name: Install the toolchain from mise.toml
+      uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+
+    # tsconfig.json extends .void/tsconfig.json, which `void prepare` writes
+    # from the postinstall script, so the type check reads it after this step.
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
