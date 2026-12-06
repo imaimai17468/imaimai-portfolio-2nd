@@ -27,3 +27,12 @@ export function greet(name: string): string {
 ::: tip
 補足のコンテナです。
 :::
+
+## 図
+
+```mermaid
+graph LR
+  A["メニュー"] --> B["ブログ"]
+  B --> C["記事"]
+  C -->|戻る| B
+```
