@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { afterViewTransition } from "@/shared/lib/view-transition-settled";
 import { type DiagramColors, mermaidThemeVariables } from "./mermaid-theme";
 
 const TOKENS: Record<keyof DiagramColors, string> = {
@@ -83,6 +84,7 @@ export default function MermaidBlocks() {
 
     async function draw() {
       if (!loadMermaid) return;
+      await afterViewTransition();
       const mermaid = await loadMermaid();
       const host = diagrams[0]?.figure;
       if (!host) return;
