@@ -24,6 +24,10 @@ import { bloom } from "three/addons/tsl/display/BloomNode.js";
 import { pass, vec4 } from "three/tsl";
 import { RenderPipeline, WebGPURenderer } from "three/webgpu";
 import type { MenuFrame } from "../menu-scroller";
+import { createMotes, measureMote, type Mote } from "./dust";
+import { measureFade, type Fade } from "./fade";
+import { DROP_MS, INTRO_DELAY_MS, measureDrop, STAGGER_MS } from "./intro";
+import { measureLever, type LeverSwing } from "./lever";
 import {
   measureEmphasis,
   measureSlotCenter,
@@ -35,13 +39,14 @@ import {
   type ScreenPoint,
   type SlotOrigin,
 } from "./placement";
-import { createMotes, measureMote, type Mote } from "./dust";
-import { measureFade, type Fade } from "./fade";
-import { DROP_MS, INTRO_DELAY_MS, measureDrop, STAGGER_MS } from "./intro";
 import { chooseQualityLevel, QUALITY_LEVELS } from "./quality";
 import { readTokenColor, readTokenNumber } from "./tokens";
-import { measureLever, type LeverSwing } from "./lever";
-import { createWobble, measureRimOffset, measureWobble, type Wobble } from "./wobble";
+import {
+  createWobble,
+  measureRimOffset,
+  measureWobble,
+  type Wobble,
+} from "./wobble";
 
 export interface SceneLayout {
   readonly row: number;
@@ -74,7 +79,10 @@ interface Piece {
   readonly root: Object3D;
   readonly lever: Object3D | null;
   readonly meshes: readonly Mesh[];
-  readonly materials: readonly { readonly material: MeshStandardMaterial; readonly token: string }[];
+  readonly materials: readonly {
+    readonly material: MeshStandardMaterial;
+    readonly token: string;
+  }[];
 }
 
 interface Motion<T> {
@@ -132,7 +140,7 @@ export async function createTabletopScene(
   readToken: (name: string) => string,
   modelUrls: readonly string[],
   onLost: () => void,
-  isMotionReduced: boolean,
+  isMotionReduced: boolean
 ): Promise<TabletopScene | null> {
   // Transparent: the table and the printed labels are the DOM under the canvas,
   // so a piece in front hides the print behind it.
@@ -159,7 +167,7 @@ export async function createTabletopScene(
       } catch {
         // Counted below.
       }
-    }),
+    })
   );
   // The 2D icons hide once the scene is ready, so a scene missing any model
   // would leave that item with a label and nothing above it.
@@ -189,7 +197,10 @@ export async function createTabletopScene(
   // pieces' shadows, tinted warm rather than grey. It is measured in px, so it
   // reaches far past any screen.
   const shadowMaterial = new ShadowMaterial({ opacity: 0.13, color: 0x6b4d2e });
-  const shadowCatcher = new Mesh(new PlaneGeometry(40000, 40000), shadowMaterial);
+  const shadowCatcher = new Mesh(
+    new PlaneGeometry(40000, 40000),
+    shadowMaterial
+  );
   shadowCatcher.rotation.x = -Math.PI / 2;
   shadowCatcher.position.y = 0;
   shadowCatcher.receiveShadow = true;
@@ -200,11 +211,14 @@ export async function createTabletopScene(
   scene.fog = fog;
 
   // Dust hanging in the light, bright enough for the bloom to catch.
-  const dustMaterial = new MeshBasicMaterial({ color: new Color(1, 0.92, 0.78).multiplyScalar(4), fog: false });
+  const dustMaterial = new MeshBasicMaterial({
+    color: new Color(1, 0.92, 0.78).multiplyScalar(4),
+    fog: false,
+  });
   const dust = new InstancedMesh(
     new SphereGeometry(1, 8, 6),
     dustMaterial,
-    DUST_COUNT,
+    DUST_COUNT
   );
   dust.frustumCulled = false;
   scene.add(dust);
@@ -262,8 +276,11 @@ export async function createTabletopScene(
     sun.color.setHex(readColor("--scene-sun", 0xffe9cf));
     shadowMaterial.color.setHex(readColor("--scene-shadow", 0x6b4d2e));
     dustSize = readTokenNumber(readToken, "--scene-dust-size") ?? 1;
-    shadowMaterial.opacity = readTokenNumber(readToken, "--scene-shadow-strength") ?? 0.13;
-    dustMaterial.color.setHex(readColor("--scene-dust", 0xfff6e5)).multiplyScalar(readTokenNumber(readToken, "--scene-dust-strength") ?? 4);
+    shadowMaterial.opacity =
+      readTokenNumber(readToken, "--scene-shadow-strength") ?? 0.13;
+    dustMaterial.color
+      .setHex(readColor("--scene-dust", 0xfff6e5))
+      .multiplyScalar(readTokenNumber(readToken, "--scene-dust-strength") ?? 4);
     for (const piece of pieces) {
       for (const { material, token } of piece.materials) {
         material.userData.base = new Color(readColor(token, 0xffffff));
@@ -282,10 +299,6 @@ export async function createTabletopScene(
     }
   }
 
-  function tablePointAt(point: ScreenPoint): Vector3 | null {
-    return projectToTable(toNdc(point, viewport), camera);
-  }
-
   // The sun's shadow box covers the table the screen shows.
   function fitShadow(state: SceneState) {
     const corners = [
@@ -297,11 +310,19 @@ export async function createTabletopScene(
       .map((point) => projectToTable(toNdc(point, viewport), camera))
       .filter((point): point is Vector3 => point !== null);
     if (corners.length === 0) return;
-    const center = corners.reduce((sum, point) => sum.add(point), new Vector3()).divideScalar(corners.length);
-    const radius = Math.max(...corners.map((point) => point.distanceTo(center))) + state.layout.iconSize * 2;
+    const center = corners
+      .reduce((sum, point) => sum.add(point), new Vector3())
+      .divideScalar(corners.length);
+    const radius =
+      Math.max(...corners.map((point) => point.distanceTo(center))) +
+      state.layout.iconSize * 2;
     const distance = state.layout.board.perspective * 2;
     sun.target.position.copy(center);
-    sun.position.copy(center).add(new Vector3(-0.62, 0.42, -0.66).normalize().multiplyScalar(distance));
+    sun.position
+      .copy(center)
+      .add(
+        new Vector3(-0.62, 0.42, -0.66).normalize().multiplyScalar(distance)
+      );
     const shadowCamera = sun.shadow.camera;
     shadowCamera.left = -radius;
     shadowCamera.right = radius;
@@ -314,7 +335,12 @@ export async function createTabletopScene(
     fog.near = perspective * 0.95;
     fog.far = perspective * 2.8;
     dustSeed = 0x2f6e2b1;
-    motes = createMotes(nextRandom, DUST_COUNT, { centerX: center.x, centerZ: center.z, radius: radius * 0.8, height: state.layout.iconSize * 4 });
+    motes = createMotes(nextRandom, DUST_COUNT, {
+      centerX: center.x,
+      centerZ: center.z,
+      radius: radius * 0.8,
+      height: state.layout.iconSize * 4,
+    });
   }
 
   // Fades and wobbles play on time rather than on the scroll, so while one
@@ -322,7 +348,11 @@ export async function createTabletopScene(
   // The dust alone keeps it drawing at about 30fps; reduced motion holds the
   // dust still and stops that loop.
   function keepAnimating() {
-    const isAmbientOnly = fades.size === 0 && wobbles.size === 0 && leverSwing === null && performance.now() >= introEndsAt;
+    const isAmbientOnly =
+      fades.size === 0 &&
+      wobbles.size === 0 &&
+      leverSwing === null &&
+      performance.now() >= introEndsAt;
     if (animationId || (isAmbientOnly && isMotionReduced)) return;
     animationId = window.requestAnimationFrame(function tick(now) {
       animationId = 0;
@@ -351,8 +381,16 @@ export async function createTabletopScene(
 
   function startHeroFades(next: string | null) {
     const now = performance.now();
-    if (heroId) fades.set(heroId, { value: { from: 0, to: 1, durationMs: HERO_FADE_MS }, startedAt: now });
-    if (next) fades.set(next, { value: { from: 1, to: 0, durationMs: HERO_FADE_MS }, startedAt: now });
+    if (heroId)
+      fades.set(heroId, {
+        value: { from: 0, to: 1, durationMs: HERO_FADE_MS },
+        startedAt: now,
+      });
+    if (next)
+      fades.set(next, {
+        value: { from: 1, to: 0, durationMs: HERO_FADE_MS },
+        startedAt: now,
+      });
     heroId = next;
   }
 
@@ -364,7 +402,10 @@ export async function createTabletopScene(
     return measureFade(motion.value, elapsed);
   }
 
-  function readTip(id: string, now: number): { angle: number; direction: number } {
+  function readTip(
+    id: string,
+    now: number
+  ): { angle: number; direction: number } {
     const motion = wobbles.get(id);
     if (!motion) return { angle: 0, direction: 0 };
     const angle = measureWobble(motion.value, now - motion.startedAt);
@@ -389,19 +430,33 @@ export async function createTabletopScene(
   function startIntro(state: SceneState, now: number) {
     introStartedAt = now;
     const shown = pieces
-      .filter((piece) => measureEmphasis(piece.slot, state.frame).visibility > 0)
-      .map((piece) => ({ id: piece.slot.id, center: measureSlotCenter(piece.slot, state.frame, state.layout) }))
-      .sort((a, b) => a.center.y - b.center.y || a.center.x - b.center.x);
+      .filter(
+        (piece) => measureEmphasis(piece.slot, state.frame).visibility > 0
+      )
+      .map((piece) => ({
+        id: piece.slot.id,
+        center: measureSlotCenter(piece.slot, state.frame, state.layout),
+      }))
+      .toSorted((a, b) => a.center.y - b.center.y || a.center.x - b.center.x);
     introOrder = new Map(shown.map((entry, index) => [entry.id, index]));
-    introEndsAt = now + INTRO_DELAY_MS + Math.max(shown.length - 1, 0) * STAGGER_MS + DROP_MS;
+    introEndsAt =
+      now +
+      INTRO_DELAY_MS +
+      Math.max(shown.length - 1, 0) * STAGGER_MS +
+      DROP_MS;
   }
 
   function readDrop(id: string, now: number) {
-    const drop = measureDrop(introOrder.get(id) ?? 0, now - (introStartedAt ?? now), isMotionReduced);
+    const drop = measureDrop(
+      introOrder.get(id) ?? 0,
+      now - (introStartedAt ?? now),
+      isMotionReduced
+    );
     if (drop.hasLanded && !landedIds.has(id)) {
       landedIds.add(id);
       const isIntroLanding = now < introEndsAt + DROP_MS;
-      if (isIntroLanding && !isMotionReduced) wobbles.set(id, { value: createWobble(Math.random), startedAt: now });
+      if (isIntroLanding && !isMotionReduced)
+        wobbles.set(id, { value: createWobble(Math.random), startedAt: now });
     }
     return drop;
   }
@@ -414,7 +469,10 @@ export async function createTabletopScene(
       return target;
     }
     if (target !== leverTarget) {
-      const from = leverSwing ? (measureLever(leverSwing.value, now - leverSwing.startedAt) ?? leverTarget) : leverTarget;
+      const from = leverSwing
+        ? (measureLever(leverSwing.value, now - leverSwing.startedAt) ??
+          leverTarget)
+        : leverTarget;
       leverSwing = { value: { from, to: target }, startedAt: now };
       leverTarget = target;
     }
@@ -438,7 +496,10 @@ export async function createTabletopScene(
     for (const piece of pieces) {
       const center = measureSlotCenter(piece.slot, state.frame, state.layout);
       const offset = state.offsets.get(piece.slot.id) ?? { x: 0, y: 0 };
-      const point = toTablePoint({ x: center.x + offset.x, y: center.y + offset.y }, state.layout.board);
+      const point = toTablePoint(
+        { x: center.x + offset.x, y: center.y + offset.y },
+        state.layout.board
+      );
       const { visibility, focus } = measureEmphasis(piece.slot, state.frame);
       const fade = readFade(piece.slot.id, now);
       const drop = readDrop(piece.slot.id, now);
@@ -447,26 +508,45 @@ export async function createTabletopScene(
       if (!piece.root.visible) continue;
       setOpacity(piece, opacity);
       // A fading hero piece shrinks a little as it gives way to its icon.
-      const pieceScale = scale * (1 + FOCUSED_SCALE_GAIN * focus) * (0.92 + 0.08 * fade);
+      const pieceScale =
+        scale * (1 + FOCUSED_SCALE_GAIN * focus) * (0.92 + 0.08 * fade);
       const tip = readTip(piece.slot.id, now);
-      const rim = measureRimOffset(tip.angle, tip.direction, RIM_RADIUS * pieceScale);
+      const rim = measureRimOffset(
+        tip.angle,
+        tip.direction,
+        RIM_RADIUS * pieceScale
+      );
       const fall = drop.lift * DROP_HEIGHT * state.layout.iconSize;
-      piece.root.position.set(point.x + rim.x, FOCUSED_LIFT * focus * scale + rim.y + fall, point.z + rim.z);
+      piece.root.position.set(
+        point.x + rim.x,
+        FOCUSED_LIFT * focus * scale + rim.y + fall,
+        point.z + rim.z
+      );
       // Tipping toward +x turns about -z, toward +z about +x.
-      piece.root.rotation.set(tip.angle * Math.sin(tip.direction), 0, -tip.angle * Math.cos(tip.direction));
+      piece.root.rotation.set(
+        tip.angle * Math.sin(tip.direction),
+        0,
+        -tip.angle * Math.cos(tip.direction)
+      );
       piece.root.scale.setScalar(pieceScale);
       const strength = DIMMED + (1 - DIMMED) * focus;
       for (const { material } of piece.materials) {
         const base = material.userData.base;
-        if (base instanceof Color) material.color.copy(tableColor).lerp(base, strength);
+        if (base instanceof Color)
+          material.color.copy(tableColor).lerp(base, strength);
       }
       // Tipped right when on and left when off, across the camera's view, so
       // both positions read at a glance.
-      if (piece.lever) piece.lever.rotation.z = readLever(state.isSoundOn ? -LEVER_ANGLE : LEVER_ANGLE, now);
+      if (piece.lever)
+        piece.lever.rotation.z = readLever(
+          state.isSoundOn ? -LEVER_ANGLE : LEVER_ANGLE,
+          now
+        );
     }
     placeDust(now);
     lastAmbientDraw = now;
-    if (qualityLevel >= QUALITY_LEVELS.length - 1) renderer.render(scene, camera);
+    if (qualityLevel >= QUALITY_LEVELS.length - 1)
+      renderer.render(scene, camera);
     else pipeline.render();
     keepAnimating();
   }
@@ -476,7 +556,10 @@ export async function createTabletopScene(
     setSlots(slots) {
       if (pieces.length > 0) {
         const byId = new Map(slots.map((slot) => [slot.id, slot]));
-        pieces = pieces.map((piece) => ({ ...piece, slot: byId.get(piece.slot.id) ?? piece.slot }));
+        pieces = pieces.map((piece) => ({
+          ...piece,
+          slot: byId.get(piece.slot.id) ?? piece.slot,
+        }));
         return;
       }
       pieces = slots.flatMap((slot) => {
@@ -489,7 +572,18 @@ export async function createTabletopScene(
           if (node instanceof Mesh) meshes.push(node);
         });
         scene.add(root);
-        return [{ slot, root, materials, meshes, lever: slot.modelUrl === SWITCH_MODEL ? (root.getObjectByName("lever") ?? null) : null }];
+        return [
+          {
+            slot,
+            root,
+            materials,
+            meshes,
+            lever:
+              slot.modelUrl === SWITCH_MODEL
+                ? (root.getObjectByName("lever") ?? null)
+                : null,
+          },
+        ];
       });
       applyColors();
     },
@@ -520,12 +614,16 @@ export async function createTabletopScene(
       applyQuality();
     },
     wobble(id, random) {
-      wobbles.set(id, { value: createWobble(random), startedAt: performance.now() });
+      wobbles.set(id, {
+        value: createWobble(random),
+        startedAt: performance.now(),
+      });
       if (lastState) draw(lastState);
     },
     dispose() {
       window.cancelAnimationFrame(animationId);
-      for (const piece of pieces) for (const { material } of piece.materials) material.dispose();
+      for (const piece of pieces)
+        for (const { material } of piece.materials) material.dispose();
       void renderer.dispose();
     },
   };

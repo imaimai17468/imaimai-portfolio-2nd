@@ -1,5 +1,11 @@
 import { describe, expect, test } from "vite-plus/test";
-import { createWobble, HOPS, measureRimOffset, measureWobble, WOBBLE_MS } from "./wobble";
+import {
+  createWobble,
+  HOPS,
+  measureRimOffset,
+  measureWobble,
+  WOBBLE_MS,
+} from "./wobble";
 
 describe("createWobble", () => {
   test("draws the direction and the strength from the random source", () => {
@@ -10,7 +16,9 @@ describe("createWobble", () => {
   });
 
   test("keeps the strongest tip under 12 degrees", () => {
-    expect(createWobble(() => 0.999).amplitude).toBeLessThan((12 * Math.PI) / 180);
+    expect(createWobble(() => 0.999).amplitude).toBeLessThan(
+      (12 * Math.PI) / 180
+    );
   });
 });
 
@@ -24,7 +32,8 @@ describe("measureWobble", () => {
   });
 
   test("tips to one side only, like a piece rocking on the rim of its base", () => {
-    for (let t = 0; t < WOBBLE_MS; t += 7) expect(measureWobble(wobble, t) ?? 0).toBeGreaterThanOrEqual(0);
+    for (let t = 0; t < WOBBLE_MS; t += 7)
+      expect(measureWobble(wobble, t) ?? 0).toBeGreaterThanOrEqual(0);
   });
 
   test("lands upright between hops", () => {
@@ -33,9 +42,12 @@ describe("measureWobble", () => {
   });
 
   test("each hop is shorter and lower than the one before, so the knocks come faster as it settles", () => {
-    expect(HOPS.map((hop) => hop.ms)).toEqual([...HOPS.map((hop) => hop.ms)].sort((a, b) => b - a));
+    expect(HOPS.map((hop) => hop.ms)).toEqual(
+      HOPS.map((hop) => hop.ms).toSorted((a, b) => b - a)
+    );
     const first = measureWobble(wobble, firstEnd / 2) ?? 0;
-    const second = measureWobble(wobble, firstEnd + (HOPS[1]?.ms ?? 0) / 2) ?? 0;
+    const second =
+      measureWobble(wobble, firstEnd + (HOPS[1]?.ms ?? 0) / 2) ?? 0;
     expect(first).toBeCloseTo(0.1);
     expect(second).toBeLessThan(first * 0.5);
   });

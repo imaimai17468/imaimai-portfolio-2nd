@@ -1,5 +1,5 @@
 overrides:
-  vite@*: npm:@voidzero-dev/vite-plus-core@^1.6.0
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8000
 peerDependencyRules:
   allowedVersions:
     vite: "*"
@@ -9,3 +9,9 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+
+# Counted in minutes. A version published less than a day ago is not
+# installed. pnpm defaults to the same 1440, and naming it here turns on
+# minimumReleaseAgeStrict, so pnpm fails rather than fall back to a younger
+# version. pnpm also re-checks the versions already in the lockfile.
+minimumReleaseAge: 1440

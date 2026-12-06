@@ -1,6 +1,12 @@
 import type { PianoSound } from "../../src/lib/piano/sprite";
 
-const TAP_SOUNDS = ["tap_01", "tap_02", "tap_03", "tap_04", "tap_05"] as const satisfies readonly PianoSound[];
+const TAP_SOUNDS = [
+  "tap_01",
+  "tap_02",
+  "tap_03",
+  "tap_04",
+  "tap_05",
+] as const satisfies readonly PianoSound[];
 
 export type MenuAxis = "main" | "sub";
 
@@ -22,7 +28,8 @@ export function clampIndex(position: number, count: number): number {
 export function applyRubberBand(position: number, count: number): number {
   const max = Math.max(count - 1, 0);
   if (position < 0) return -(1 - 1 / (1 - position * 0.55)) / 0.55;
-  if (position > max) return max + (1 - 1 / (1 + (position - max) * 0.55)) / 0.55;
+  if (position > max)
+    return max + (1 - 1 / (1 + (position - max) * 0.55)) / 0.55;
   return position;
 }
 
@@ -37,22 +44,34 @@ export function applyDetent(position: number, exponent: number): number {
 
 // Where a release lands: the position the current velocity would carry it to
 // over a short glide, rounded to an item.
-export function projectTarget(position: number, velocity: number, count: number): number {
+export function projectTarget(
+  position: number,
+  velocity: number,
+  count: number
+): number {
   return clampIndex(position + velocity * 0.18, count);
 }
 
 // One step of a critically damped spring, which reaches the target from any
 // starting velocity without overshooting it.
-export function stepSpring(state: SpringState, target: number, dt: number, period: number): SpringState {
-  const stiffness = (2 * Math.PI / period) ** 2;
+export function stepSpring(
+  state: SpringState,
+  target: number,
+  dt: number,
+  period: number
+): SpringState {
+  const stiffness = ((2 * Math.PI) / period) ** 2;
   const damping = 2 * Math.sqrt(stiffness);
-  const acceleration = -stiffness * (state.position - target) - damping * state.velocity;
+  const acceleration =
+    -stiffness * (state.position - target) - damping * state.velocity;
   const velocity = state.velocity + acceleration * dt;
   return { position: state.position + velocity * dt, velocity };
 }
 
 export function isSettled(state: SpringState, target: number): boolean {
-  return Math.abs(state.position - target) < 0.001 && Math.abs(state.velocity) < 0.01;
+  return (
+    Math.abs(state.position - target) < 0.001 && Math.abs(state.velocity) < 0.01
+  );
 }
 
 export function measureFocus(distance: number): number {
@@ -81,11 +100,17 @@ export function findRowExit(row: number, selectedRow: number): Exit | null {
 
 export function findSubExit(sub: number, selectedSub: number): Exit | null {
   if (sub === selectedSub) return null;
-  return { direction: sub < selectedSub ? "left" : "right", distance: Math.min(Math.abs(sub - selectedSub), FARTHEST_EXIT) };
+  return {
+    direction: sub < selectedSub ? "left" : "right",
+    distance: Math.min(Math.abs(sub - selectedSub), FARTHEST_EXIT),
+  };
 }
 
 export function findLeadExit(selectedSub: number): Exit {
-  return { direction: "left", distance: Math.min(selectedSub + 1, FARTHEST_EXIT) };
+  return {
+    direction: "left",
+    distance: Math.min(selectedSub + 1, FARTHEST_EXIT),
+  };
 }
 
 export interface Point {
@@ -97,7 +122,10 @@ export interface Point {
 // and whose final size is `size`, so its top-left corner lands on the target.
 // Scaling happens about the centre, so only the centre and the final size count.
 export function measureHeroMove(center: Point, size: number, target: Point) {
-  return { dx: target.x + size / 2 - center.x, dy: target.y + size / 2 - center.y };
+  return {
+    dx: target.x + size / 2 - center.x,
+    dy: target.y + size / 2 - center.y,
+  };
 }
 
 // How far the label's copy travels to become the heading. It rests scaled
@@ -106,7 +134,12 @@ export function measureHeroMove(center: Point, size: number, target: Point) {
 // from the origin by the inverse of `restScale`; the translation then carries
 // the text's top-left corner onto the heading's. `text` and `origin` are where
 // they will rest, in viewport coordinates.
-export function measureLabelMove(text: Point, origin: Point, heading: Point, restScale: number) {
+export function measureLabelMove(
+  text: Point,
+  origin: Point,
+  heading: Point,
+  restScale: number
+) {
   return {
     dx: heading.x - (origin.x + (text.x - origin.x) / restScale),
     dy: heading.y - (origin.y + (text.y - origin.y) / restScale),
@@ -118,7 +151,14 @@ export function measureLabelMove(text: Point, origin: Point, heading: Point, res
 // distance left to travel on each axis is added to where it is now.
 export function projectRestingCenter(
   current: Point,
-  motion: { readonly shift: number; readonly subIndex: number; readonly subWidth: number; readonly main: number; readonly mainIndex: number; readonly rowHeight: number },
+  motion: {
+    readonly shift: number;
+    readonly subIndex: number;
+    readonly subWidth: number;
+    readonly main: number;
+    readonly mainIndex: number;
+    readonly rowHeight: number;
+  }
 ): Point {
   return {
     x: current.x + (motion.shift - motion.subIndex) * motion.subWidth,

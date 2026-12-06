@@ -54,7 +54,9 @@ const LINE_HEIGHT_PX = 16;
 
 function estimateVelocity(samples: readonly Sample[]): number {
   const last = samples.at(-1);
-  const first = samples.find((sample) => last && last.time - sample.time <= VELOCITY_WINDOW_MS);
+  const first = samples.find(
+    (sample) => last && last.time - sample.time <= VELOCITY_WINDOW_MS
+  );
   if (!first || !last || last.time === first.time) return 0;
   return ((last.raw - first.raw) / (last.time - first.time)) * 1000;
 }
@@ -68,7 +70,10 @@ function startGesture(origin: Record<MenuAxis, number>): Gesture {
   return { raw: { ...origin }, samples: { main: [], sub: [] } };
 }
 
-export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOptions): MenuScroller {
+export function createMenuScroller(
+  stage: HTMLElement,
+  options: MenuScrollerOptions
+): MenuScroller {
   const axes: Record<MenuAxis, AxisState> = {
     main: { position: 0, velocity: 0, target: null, lastIndex: 0 },
     sub: { position: 0, velocity: 0, target: null, lastIndex: 0 },
@@ -100,7 +105,10 @@ export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOpti
       main: axes.main.position,
       sub: axes.sub.position,
       subOwner: axes.main.lastIndex,
-      leftover: leftover && { owner: leftover.owner, shift: leftover.spring.position },
+      leftover: leftover && {
+        owner: leftover.owner,
+        shift: leftover.spring.position,
+      },
     };
   }
 
@@ -114,7 +122,10 @@ export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOpti
   function handOverSubRow(previousMain: number) {
     const sub = axes.sub;
     if (Math.abs(sub.position) > 0.001) {
-      leftover = { owner: previousMain, spring: { position: sub.position, velocity: sub.velocity } };
+      leftover = {
+        owner: previousMain,
+        spring: { position: sub.position, velocity: sub.velocity },
+      };
     }
     sub.position = 0;
     sub.velocity = 0;
@@ -153,7 +164,8 @@ export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOpti
       const state = axes[axis];
       if (state.target === null) continue;
       let next: SpringState = state;
-      for (let step = 0; step < 4; step += 1) next = stepSpring(next, state.target, dt / 4, SPRING_PERIOD_S[axis]);
+      for (let step = 0; step < 4; step += 1)
+        next = stepSpring(next, state.target, dt / 4, SPRING_PERIOD_S[axis]);
       state.position = next.position;
       state.velocity = next.velocity;
       if (isSettled(state, state.target)) {
@@ -166,8 +178,11 @@ export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOpti
     }
     if (leftover) {
       let next = leftover.spring;
-      for (let step = 0; step < 4; step += 1) next = stepSpring(next, 0, dt / 4, SPRING_PERIOD_S.sub);
-      leftover = isSettled(next, 0) ? null : { owner: leftover.owner, spring: next };
+      for (let step = 0; step < 4; step += 1)
+        next = stepSpring(next, 0, dt / 4, SPRING_PERIOD_S.sub);
+      leftover = isSettled(next, 0)
+        ? null
+        : { owner: leftover.owner, spring: next };
       isMoving ||= leftover !== null;
     }
     emitSteps();
@@ -195,7 +210,9 @@ export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOpti
       const raw = gesture.raw[axis];
       state.target = null;
       const isInside = raw >= 0 && raw <= count - 1;
-      state.position = isInside ? applyDetent(raw, DETENT_EXPONENT[axis]) : applyRubberBand(raw, count);
+      state.position = isInside
+        ? applyDetent(raw, DETENT_EXPONENT[axis])
+        : applyRubberBand(raw, count);
       const samples = gesture.samples[axis];
       samples.push({ time, raw });
       if (samples.length > 20) samples.shift();
@@ -208,9 +225,15 @@ export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOpti
     for (const axis of AXES) {
       const state = axes[axis];
       const count = countOf(axis);
-      const velocity = shouldProject ? estimateVelocity(gesture.samples[axis]) : 0;
+      const velocity = shouldProject
+        ? estimateVelocity(gesture.samples[axis])
+        : 0;
       const isInside = state.position >= 0 && state.position <= count - 1;
-      settle(axis, projectTarget(state.position, velocity, count), isInside ? velocity : 0);
+      settle(
+        axis,
+        projectTarget(state.position, velocity, count),
+        isInside ? velocity : 0
+      );
     }
   }
 
@@ -279,9 +302,13 @@ export function createMenuScroller(stage: HTMLElement, options: MenuScrollerOpti
     if (!isInputEnabled) return;
     event.preventDefault();
     const scale = event.deltaMode === 0 ? 1 : LINE_HEIGHT_PX;
-    const deltaX = (event.deltaX || (event.shiftKey ? event.deltaY : 0)) * scale;
+    const deltaX =
+      (event.deltaX || (event.shiftKey ? event.deltaY : 0)) * scale;
     const deltaY = (event.shiftKey ? 0 : event.deltaY) * scale;
-    wheel ??= startGesture({ main: axes.main.position, sub: axes.sub.position });
+    wheel ??= startGesture({
+      main: axes.main.position,
+      sub: axes.sub.position,
+    });
     wheel.raw.main += deltaY / options.sizeOf("main");
     wheel.raw.sub += deltaX / options.sizeOf("sub");
     follow(wheel, event.timeStamp);

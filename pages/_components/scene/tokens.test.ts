@@ -26,8 +26,16 @@ describe("modelUrlOf", () => {
   });
 
   test("every menu item has a model file", () => {
-    const urls = MENU.flatMap((item) => [modelUrlOf(item.id, null), ...item.subs.map((sub) => modelUrlOf(item.id, sub.id))]);
-    const files = new Set(Object.keys(import.meta.glob("/public/models/*.glb")).map((path) => path.replace(/^\/public/, "")));
+    const urls = MENU.flatMap((item) =>
+      [modelUrlOf(item.id, null)].concat(
+        item.subs.map((sub) => modelUrlOf(item.id, sub.id))
+      )
+    );
+    const files = new Set(
+      Object.keys(import.meta.glob("/public/models/*.glb")).map((path) =>
+        path.replace(/^\/public/, "")
+      )
+    );
     const missing = urls.filter((url) => !files.has(url));
     expect(missing).toEqual([]);
   });
@@ -35,7 +43,9 @@ describe("modelUrlOf", () => {
 
 describe("readTokenNumber", () => {
   test("reads a plain number the stylesheet declares", () => {
-    expect(readTokenNumber(() => " 0.45", "--scene-shadow-strength")).toBe(0.45);
+    expect(readTokenNumber(() => " 0.45", "--scene-shadow-strength")).toBe(
+      0.45
+    );
   });
 
   test("gives null for a missing or non-numeric value, so the caller keeps its default", () => {

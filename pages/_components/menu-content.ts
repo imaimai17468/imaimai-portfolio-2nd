@@ -85,13 +85,27 @@ export const MENU: readonly MainItem[] = [
     id: "sound",
     label: "サウンド",
     icon: Volume2,
-    subs: [{ id: "switch", label: "サウンド", icon: Volume2, action: { kind: "soundSwitch" } }],
+    subs: [
+      {
+        id: "switch",
+        label: "サウンド",
+        icon: Volume2,
+        action: { kind: "soundSwitch" },
+      },
+    ],
   },
   {
     id: "features",
     label: "機能",
     icon: Toolbox,
-    subs: [{ id: "blog", label: "ブログ", icon: Keyboard, action: { kind: "page", href: "/blog" } }],
+    subs: [
+      {
+        id: "blog",
+        label: "ブログ",
+        icon: Keyboard,
+        action: { kind: "page", href: "/blog" },
+      },
+    ],
   },
   {
     id: "profile",
@@ -121,7 +135,10 @@ export const MENU: readonly MainItem[] = [
             "今はフロントエンドとハードウェアに熱が入っています。",
           ],
           sections: [
-            { heading: "プライベート", entries: entries(["HIPHOP", "Cyberpunk 2077"]) },
+            {
+              heading: "プライベート",
+              entries: entries(["HIPHOP", "Cyberpunk 2077"]),
+            },
           ],
         },
       },
@@ -149,21 +166,71 @@ export const MENU: readonly MainItem[] = [
                 "所属：プログラミング研究同好会",
               ]),
             },
-            { heading: "つくったもの", entries: entries(["文化祭での自作ゲーム展示", "研究室の鍵のカードキーシステム化", "学校の単位数計算サイト"]) },
+            {
+              heading: "つくったもの",
+              entries: entries([
+                "文化祭での自作ゲーム展示",
+                "研究室の鍵のカードキーシステム化",
+                "学校の単位数計算サイト",
+              ]),
+            },
             { heading: "成果", entries: entries(["Paiza S", "AtCoder 緑"]) },
-            { heading: "業務委託", entries: [{ label: "競技プログラミング問題集の作問", meta: "paiza Inc." }] },
+            {
+              heading: "業務委託",
+              entries: [
+                { label: "競技プログラミング問題集の作問", meta: "paiza Inc." },
+              ],
+            },
             {
               heading: "記事",
               entries: [
-                { label: "高専の単位を数えるためのWebページを作る", meta: "Qiita 2021.12", href: "https://qiita.com/imaimai17468/items/0b43c9c9e1f8f16ccea3" },
-                { label: "友達の研究室にArduinoで動くカードキーを設置した話", meta: "Qiita 2021.12", href: "https://qiita.com/imaimai17468/items/8d982b91f99a698a8b6c" },
-                { label: "筋電センサMyoWareを使って腕とサーボモーターを連携させる", meta: "Qiita 2021.08", href: "https://qiita.com/imaimai17468/items/c85319e61eb26c40b1bb" },
-                { label: "Arduinoと筋電センサMyoWareで始める筋電計測", meta: "Qiita 2020.12", href: "https://qiita.com/imaimai17468/items/3f0048cd1c80311c0921" },
-                { label: "新型コロナの感染者数を表示するBOTを作る", meta: "Qiita 2020.03", href: "https://qiita.com/imaimai17468/items/88b6fedf3a0ab8a36783" },
-                { label: "googletransを使ってDiscordで動く翻訳BOTを作ってみた", meta: "Qiita 2019.12", href: "https://qiita.com/imaimai17468/items/a8dea1b188c626f77da0" },
-                { label: "初心者がサイコロを振るDiscord Botを作った", meta: "Qiita 2019.09", href: "https://qiita.com/imaimai17468/items/18541e8734eee403936c" },
-                { label: "3年間働いたpaizaのアルバイトを退職しました", meta: "note 2023.03", href: "https://note.com/imaimai17468/n/n8dfdac9e6edc" },
-                { label: "非情報系がAtCoderを始めてから１年ちょいが経ってどうなったか", meta: "note 2020.06", href: "https://note.com/imaimai17468/n/n200b90181ab0" },
+                {
+                  label: "高専の単位を数えるためのWebページを作る",
+                  meta: "Qiita 2021.12",
+                  href: "https://qiita.com/imaimai17468/items/0b43c9c9e1f8f16ccea3",
+                },
+                {
+                  label: "友達の研究室にArduinoで動くカードキーを設置した話",
+                  meta: "Qiita 2021.12",
+                  href: "https://qiita.com/imaimai17468/items/8d982b91f99a698a8b6c",
+                },
+                {
+                  label:
+                    "筋電センサMyoWareを使って腕とサーボモーターを連携させる",
+                  meta: "Qiita 2021.08",
+                  href: "https://qiita.com/imaimai17468/items/c85319e61eb26c40b1bb",
+                },
+                {
+                  label: "Arduinoと筋電センサMyoWareで始める筋電計測",
+                  meta: "Qiita 2020.12",
+                  href: "https://qiita.com/imaimai17468/items/3f0048cd1c80311c0921",
+                },
+                {
+                  label: "新型コロナの感染者数を表示するBOTを作る",
+                  meta: "Qiita 2020.03",
+                  href: "https://qiita.com/imaimai17468/items/88b6fedf3a0ab8a36783",
+                },
+                {
+                  label: "googletransを使ってDiscordで動く翻訳BOTを作ってみた",
+                  meta: "Qiita 2019.12",
+                  href: "https://qiita.com/imaimai17468/items/a8dea1b188c626f77da0",
+                },
+                {
+                  label: "初心者がサイコロを振るDiscord Botを作った",
+                  meta: "Qiita 2019.09",
+                  href: "https://qiita.com/imaimai17468/items/18541e8734eee403936c",
+                },
+                {
+                  label: "3年間働いたpaizaのアルバイトを退職しました",
+                  meta: "note 2023.03",
+                  href: "https://note.com/imaimai17468/n/n8dfdac9e6edc",
+                },
+                {
+                  label:
+                    "非情報系がAtCoderを始めてから１年ちょいが経ってどうなったか",
+                  meta: "note 2020.06",
+                  href: "https://note.com/imaimai17468/n/n200b90181ab0",
+                },
               ],
             },
           ],
@@ -195,20 +262,42 @@ export const MENU: readonly MainItem[] = [
                 "駐車場空き情報のリアルタイム監視アプリ",
               ]),
             },
-            { heading: "成果", entries: entries(["第一回技育博に NUTMEG の代表として参加", "技育展 2023 企業賞"]) },
+            {
+              heading: "成果",
+              entries: entries([
+                "第一回技育博に NUTMEG の代表として参加",
+                "技育展 2023 企業賞",
+              ]),
+            },
             {
               heading: "業務委託",
               entries: [
-                { label: "修理の受注・発注ができる LINE アプリの開発", meta: "スタートアップ A 社" },
-                { label: "建築関係のマッチングプラットフォーム", meta: "スタートアップ B 社" },
-                { label: "学会の抄録冊子の自動作成サービス", meta: "スタートアップ B 社" },
-                { label: "履歴書の自動 PDF 化・管理サービス", meta: "スタートアップ B 社" },
+                {
+                  label: "修理の受注・発注ができる LINE アプリの開発",
+                  meta: "スタートアップ A 社",
+                },
+                {
+                  label: "建築関係のマッチングプラットフォーム",
+                  meta: "スタートアップ B 社",
+                },
+                {
+                  label: "学会の抄録冊子の自動作成サービス",
+                  meta: "スタートアップ B 社",
+                },
+                {
+                  label: "履歴書の自動 PDF 化・管理サービス",
+                  meta: "スタートアップ B 社",
+                },
               ],
             },
             {
               heading: "記事",
               entries: [
-                { label: "学生団体(非IT)で資金管理アプリのPMをやった時の苦労話", meta: "Qiita 2023.12", href: "https://qiita.com/imaimai17468/items/518d8ab5d76f70f750ce" },
+                {
+                  label: "学生団体(非IT)で資金管理アプリのPMをやった時の苦労話",
+                  meta: "Qiita 2023.12",
+                  href: "https://qiita.com/imaimai17468/items/518d8ab5d76f70f750ce",
+                },
                 {
                   label: "学生団体の開発チームは常に不完全でいい",
                   meta: "しずかなインターネット 2023.11",
@@ -229,7 +318,11 @@ export const MENU: readonly MainItem[] = [
           sections: [
             {
               heading: "概要",
-              entries: entries(["2024.04 - 2024.12", "株式会社ゆめみ", "Product Engineer / Recruiter / 技育プロジェクト担当"]),
+              entries: entries([
+                "2024.04 - 2024.12",
+                "株式会社ゆめみ",
+                "Product Engineer / Recruiter / 技育プロジェクト担当",
+              ]),
             },
             {
               heading: "担当したこと",
@@ -243,17 +336,41 @@ export const MENU: readonly MainItem[] = [
             {
               heading: "スライド",
               entries: [
-                { label: "フロントエンド設計の所感 １年目", meta: "Speaker Deck 2025.01", href: "https://speakerdeck.com/imaimai17468/hurontoendoshe-ji-nosuo-gan-1nian-mu" },
-                { label: "Silk Weave -未来研究大会発表資料-", meta: "Speaker Deck 2024.10", href: "https://speakerdeck.com/imaimai17468/silk-weave-wei-lai-yan-jiu-da-hui-fa-biao-zi-liao" },
+                {
+                  label: "フロントエンド設計の所感 １年目",
+                  meta: "Speaker Deck 2025.01",
+                  href: "https://speakerdeck.com/imaimai17468/hurontoendoshe-ji-nosuo-gan-1nian-mu",
+                },
+                {
+                  label: "Silk Weave -未来研究大会発表資料-",
+                  meta: "Speaker Deck 2024.10",
+                  href: "https://speakerdeck.com/imaimai17468/silk-weave-wei-lai-yan-jiu-da-hui-fa-biao-zi-liao",
+                },
               ],
             },
             {
               heading: "記事",
               entries: [
-                { label: "新卒1年目、意識して良かったこと集", meta: "note 2024.12", href: "https://note.com/imaimai17468/n/n595ad009b531" },
-                { label: "新卒がゆめみの実情をぶっちゃける 【入社エントリ】", meta: "note 2024.08", href: "https://note.com/imaimai17468/n/n4e86315e080d" },
-                { label: "入社前に昇給申請をした【ゆめみの給与自己決定制度】", meta: "note 2024.03", href: "https://note.com/imaimai17468/n/n37fd434069ae" },
-                { label: "26卒が24卒になった【ゆめみ就活体験記】", meta: "note 2023.01", href: "https://note.com/imaimai17468/n/n64c9e1ad60f3" },
+                {
+                  label: "新卒1年目、意識して良かったこと集",
+                  meta: "note 2024.12",
+                  href: "https://note.com/imaimai17468/n/n595ad009b531",
+                },
+                {
+                  label: "新卒がゆめみの実情をぶっちゃける 【入社エントリ】",
+                  meta: "note 2024.08",
+                  href: "https://note.com/imaimai17468/n/n4e86315e080d",
+                },
+                {
+                  label: "入社前に昇給申請をした【ゆめみの給与自己決定制度】",
+                  meta: "note 2024.03",
+                  href: "https://note.com/imaimai17468/n/n37fd434069ae",
+                },
+                {
+                  label: "26卒が24卒になった【ゆめみ就活体験記】",
+                  meta: "note 2023.01",
+                  href: "https://note.com/imaimai17468/n/n64c9e1ad60f3",
+                },
               ],
             },
           ],
@@ -301,13 +418,16 @@ export const MENU: readonly MainItem[] = [
         icon: Layers,
         action: {
           kind: "detail",
-          paragraphs: ["ページもブラウザの動きもサーバーも Rust で書き、シグナル名や URL の誤りをコンパイルエラーにする Web フレームワーク。"],
+          paragraphs: [
+            "ページもブラウザの動きもサーバーも Rust で書き、シグナル名や URL の誤りをコンパイルエラーにする Web フレームワーク。",
+          ],
           sections: [
             {
               heading: "記事",
               entries: [
                 {
-                  label: "Rust だけで画面もブラウザの動きも書くWebフレームワーク「hypersig」を作った",
+                  label:
+                    "Rust だけで画面もブラウザの動きも書くWebフレームワーク「hypersig」を作った",
                   meta: "Zenn 2026.10",
                   href: "https://zenn.dev/imaimai17468/articles/4ef759d08862ae",
                 },
@@ -323,7 +443,9 @@ export const MENU: readonly MainItem[] = [
         icon: Code,
         action: {
           kind: "detail",
-          paragraphs: ["TanStack Start + Tailwind CSS + shadcn/ui を Cloudflare Workers で動かすフロントエンド開発テンプレート。"],
+          paragraphs: [
+            "TanStack Start + Tailwind CSS + shadcn/ui を Cloudflare Workers で動かすフロントエンド開発テンプレート。",
+          ],
           href: "https://github.com/imaimai17468/imaimai-front-templete",
         },
       },
@@ -333,7 +455,9 @@ export const MENU: readonly MainItem[] = [
         icon: Map,
         action: {
           kind: "detail",
-          paragraphs: ["標高グラデーションマップでお散歩ルートを探索・記録できるアプリ。"],
+          paragraphs: [
+            "標高グラデーションマップでお散歩ルートを探索・記録できるアプリ。",
+          ],
           href: "https://osampo.vercel.app",
         },
       },
@@ -361,7 +485,8 @@ export const MENU: readonly MainItem[] = [
               heading: "記事",
               entries: [
                 {
-                  label: "OKLCHで高コントラストなカラーパレットを生成するサイトを作った【ダークテーマ対応】",
+                  label:
+                    "OKLCHで高コントラストなカラーパレットを生成するサイトを作った【ダークテーマ対応】",
                   meta: "Zenn 2024.10",
                   href: "https://zenn.dev/yumemi_inc/articles/4f530d30ef395b",
                 },
@@ -378,7 +503,9 @@ export const MENU: readonly MainItem[] = [
         icon: Shapes,
         action: {
           kind: "detail",
-          paragraphs: ["デジタル庁アイコンを React・Vue・Svelte で使える非公式コンポーネントライブラリ。"],
+          paragraphs: [
+            "デジタル庁アイコンを React・Vue・Svelte で使える非公式コンポーネントライブラリ。",
+          ],
           href: "https://digital-agency-icons-docs.vercel.app",
         },
       },
@@ -388,7 +515,9 @@ export const MENU: readonly MainItem[] = [
         icon: Component,
         action: {
           kind: "detail",
-          paragraphs: ["他のライブラリには無い、実装が面倒なコンポーネント集。"],
+          paragraphs: [
+            "他のライブラリには無い、実装が面倒なコンポーネント集。",
+          ],
           href: "https://imaimai-ui.vercel.app",
         },
       },
@@ -404,7 +533,11 @@ export const MENU: readonly MainItem[] = [
             {
               heading: "記事",
               entries: [
-                { label: "高専の単位を数えるためのWebページを作る", meta: "Qiita 2021.12", href: "https://qiita.com/imaimai17468/items/0b43c9c9e1f8f16ccea3" },
+                {
+                  label: "高専の単位を数えるためのWebページを作る",
+                  meta: "Qiita 2021.12",
+                  href: "https://qiita.com/imaimai17468/items/0b43c9c9e1f8f16ccea3",
+                },
               ],
             },
           ],
@@ -424,11 +557,19 @@ export const MENU: readonly MainItem[] = [
         icon: Megaphone,
         action: {
           kind: "detail",
-          paragraphs: ["サポーターズ主催の技育祭で、スポンサー登壇を務めています。"],
+          paragraphs: [
+            "サポーターズ主催の技育祭で、スポンサー登壇を務めています。",
+          ],
           sections: [
             {
               heading: "2026",
-              entries: entries(["技育祭 2026 春", "技育祭 2026 東海", "技育祭 2026 九州", "技育祭 2026 関西", "技育祭 2026 秋"]),
+              entries: entries([
+                "技育祭 2026 春",
+                "技育祭 2026 東海",
+                "技育祭 2026 九州",
+                "技育祭 2026 関西",
+                "技育祭 2026 秋",
+              ]),
             },
             {
               heading: "記事",
@@ -474,18 +615,68 @@ export const MENU: readonly MainItem[] = [
             {
               heading: "スライド",
               entries: [
-                { label: "オートメーション・バカにならないために", meta: "2026.03", href: "https://speakerdeck.com/imaimai17468/otomesiyonbakaninaranaitameni" },
-                { label: "MVP先行の探索型DocDD", meta: "2025.12", href: "https://speakerdeck.com/imaimai17468/mvpxian-xing-notan-suo-xing-docdd" },
-                { label: "コーディングチェックの自動化がしたい！", meta: "2025.06", href: "https://speakerdeck.com/imaimai17468/kodeingutietukunozi-dong-hua-gasitai" },
-                { label: "型パズルを好きになるために、競プロを型システムだけで解いてみることにした", meta: "2025.05", href: "https://speakerdeck.com/imaimai17468/xing-pazuruwohao-kininarutameni-jing-purowoxing-sisutemudakedejie-itemirukotonisita" },
-                { label: "フロントエンド設計の所感 １年目", meta: "2025.01", href: "https://speakerdeck.com/imaimai17468/hurontoendoshe-ji-nosuo-gan-1nian-mu" },
-                { label: "Silk Weave -未来研究大会発表資料-", meta: "2024.10", href: "https://speakerdeck.com/imaimai17468/silk-weave-wei-lai-yan-jiu-da-hui-fa-biao-zi-liao" },
-                { label: "Next.jsでクエリパラメータを楽に扱おう nuqsを紹介！", meta: "2024.09", href: "https://speakerdeck.com/imaimai17468/next-dot-jsdekueriparametawole-nixi-ou-nuqswoshao-jie" },
-                { label: "TailwindCSSで学ぶ技術批判の気をつけ方", meta: "2024.09", href: "https://speakerdeck.com/imaimai17468/tailwindcssdexue-buji-shu-pi-pan-noqi-wotukefang" },
-                { label: "Next.js+yjs+BlockNoteでNotionライクな最高の共同編集エディタを作ろう", meta: "2024.08", href: "https://speakerdeck.com/imaimai17468/next-dot-js-plus-yjs-plus-blocknotedenotionraikunazui-gao-nogong-tong-bian-ji-edeitawozuo-rou" },
-                { label: "BlockNoteを布教するぜ", meta: "2024.08", href: "https://speakerdeck.com/imaimai17468/blocknotewobu-jiao-suruze" },
-                { label: "Marp + Cursorによるスライド生成", meta: "2024.07", href: "https://speakerdeck.com/imaimai17468/marp-plus-cursorniyorusuraidosheng-cheng" },
-                { label: "Next.jsにおけるLazy Loading", meta: "2024.07", href: "https://speakerdeck.com/imaimai17468/next-dot-jsniokerulazy-loading" },
+                {
+                  label: "オートメーション・バカにならないために",
+                  meta: "2026.03",
+                  href: "https://speakerdeck.com/imaimai17468/otomesiyonbakaninaranaitameni",
+                },
+                {
+                  label: "MVP先行の探索型DocDD",
+                  meta: "2025.12",
+                  href: "https://speakerdeck.com/imaimai17468/mvpxian-xing-notan-suo-xing-docdd",
+                },
+                {
+                  label: "コーディングチェックの自動化がしたい！",
+                  meta: "2025.06",
+                  href: "https://speakerdeck.com/imaimai17468/kodeingutietukunozi-dong-hua-gasitai",
+                },
+                {
+                  label:
+                    "型パズルを好きになるために、競プロを型システムだけで解いてみることにした",
+                  meta: "2025.05",
+                  href: "https://speakerdeck.com/imaimai17468/xing-pazuruwohao-kininarutameni-jing-purowoxing-sisutemudakedejie-itemirukotonisita",
+                },
+                {
+                  label: "フロントエンド設計の所感 １年目",
+                  meta: "2025.01",
+                  href: "https://speakerdeck.com/imaimai17468/hurontoendoshe-ji-nosuo-gan-1nian-mu",
+                },
+                {
+                  label: "Silk Weave -未来研究大会発表資料-",
+                  meta: "2024.10",
+                  href: "https://speakerdeck.com/imaimai17468/silk-weave-wei-lai-yan-jiu-da-hui-fa-biao-zi-liao",
+                },
+                {
+                  label: "Next.jsでクエリパラメータを楽に扱おう nuqsを紹介！",
+                  meta: "2024.09",
+                  href: "https://speakerdeck.com/imaimai17468/next-dot-jsdekueriparametawole-nixi-ou-nuqswoshao-jie",
+                },
+                {
+                  label: "TailwindCSSで学ぶ技術批判の気をつけ方",
+                  meta: "2024.09",
+                  href: "https://speakerdeck.com/imaimai17468/tailwindcssdexue-buji-shu-pi-pan-noqi-wotukefang",
+                },
+                {
+                  label:
+                    "Next.js+yjs+BlockNoteでNotionライクな最高の共同編集エディタを作ろう",
+                  meta: "2024.08",
+                  href: "https://speakerdeck.com/imaimai17468/next-dot-js-plus-yjs-plus-blocknotedenotionraikunazui-gao-nogong-tong-bian-ji-edeitawozuo-rou",
+                },
+                {
+                  label: "BlockNoteを布教するぜ",
+                  meta: "2024.08",
+                  href: "https://speakerdeck.com/imaimai17468/blocknotewobu-jiao-suruze",
+                },
+                {
+                  label: "Marp + Cursorによるスライド生成",
+                  meta: "2024.07",
+                  href: "https://speakerdeck.com/imaimai17468/marp-plus-cursorniyorusuraidosheng-cheng",
+                },
+                {
+                  label: "Next.jsにおけるLazy Loading",
+                  meta: "2024.07",
+                  href: "https://speakerdeck.com/imaimai17468/next-dot-jsniokerulazy-loading",
+                },
               ],
             },
             {
@@ -513,19 +704,37 @@ export const MENU: readonly MainItem[] = [
         icon: Gavel,
         action: {
           kind: "detail",
-          paragraphs: ["複数のハッカソンで審査員を務め、学生の制作物に対してフィードバックを行っています。"],
+          paragraphs: [
+            "複数のハッカソンで審査員を務め、学生の制作物に対してフィードバックを行っています。",
+          ],
           sections: [
-            { heading: "2026", entries: entries(["技育博 2025 Vol.6", "Gemini 3 ハッカソン 東京（予選審査）", "技育博 2026 Vol.1", "DevFest GDGoC Japan Hackathon 2026 東京（予選審査）"]) },
-            { heading: "2025", entries: entries(["技育博 2025 Vol.1", "技育博 2025 Vol.2"]) },
+            {
+              heading: "2026",
+              entries: entries([
+                "技育博 2025 Vol.6",
+                "Gemini 3 ハッカソン 東京（予選審査）",
+                "技育博 2026 Vol.1",
+                "DevFest GDGoC Japan Hackathon 2026 東京（予選審査）",
+              ]),
+            },
+            {
+              heading: "2025",
+              entries: entries(["技育博 2025 Vol.1", "技育博 2025 Vol.2"]),
+            },
             {
               heading: "記事",
               entries: [
                 {
-                  label: "技術力に優劣はない（技育などに参加している学生に向けて）",
+                  label:
+                    "技術力に優劣はない（技育などに参加している学生に向けて）",
                   meta: "しずかなインターネット 2025.10",
                   href: "https://sizu.me/imaimai17468/posts/th1ffhnz89sh",
                 },
-                { label: "技育博 2026 vol.1 フィードバック集", meta: "note 2026.06", href: "https://note.com/imaimai17468/n/n7b6986816c42" },
+                {
+                  label: "技育博 2026 vol.1 フィードバック集",
+                  meta: "note 2026.06",
+                  href: "https://note.com/imaimai17468/n/n7b6986816c42",
+                },
               ],
             },
           ],
@@ -538,7 +747,12 @@ export const MENU: readonly MainItem[] = [
     label: "記事",
     icon: PenLine,
     subs: [
-      { id: "zenn", label: "Zenn", icon: BookOpen, action: { kind: "link", href: "https://zenn.dev/imaimai17468" } },
+      {
+        id: "zenn",
+        label: "Zenn",
+        icon: BookOpen,
+        action: { kind: "link", href: "https://zenn.dev/imaimai17468" },
+      },
       {
         id: "sizu",
         label: "しずかなインターネット",
@@ -546,8 +760,18 @@ export const MENU: readonly MainItem[] = [
         icon: Notebook,
         action: { kind: "link", href: "https://sizu.me/imaimai17468" },
       },
-      { id: "qiita", label: "Qiita", icon: Newspaper, action: { kind: "link", href: "https://qiita.com/imaimai17468" } },
-      { id: "note", label: "note", icon: FileText, action: { kind: "link", href: "https://note.com/imaimai17468" } },
+      {
+        id: "qiita",
+        label: "Qiita",
+        icon: Newspaper,
+        action: { kind: "link", href: "https://qiita.com/imaimai17468" },
+      },
+      {
+        id: "note",
+        label: "note",
+        icon: FileText,
+        action: { kind: "link", href: "https://note.com/imaimai17468" },
+      },
     ],
   },
   {
@@ -561,15 +785,40 @@ export const MENU: readonly MainItem[] = [
         icon: Scale,
         action: {
           kind: "detail",
-          paragraphs: ["このサイトで使っているフォント、効果音、ライブラリの作者とライセンスです。ライセンス文の全文は「開く」から読めます。"],
+          paragraphs: [
+            "このサイトで使っているフォント、効果音、ライブラリの作者とライセンスです。ライセンス文の全文は「開く」から読めます。",
+          ],
           sections: [
-            { heading: "フォント", entries: [{ label: "LINE Seed JP", meta: "LY Corporation / SIL Open Font License 1.1" }] },
-            { heading: "効果音", entries: [{ label: "SND02 \"piano\"", meta: "Ayako Taniguchi / SND", href: "https://snd.dev" }] },
+            {
+              heading: "フォント",
+              entries: [
+                {
+                  label: "LINE Seed JP",
+                  meta: "LY Corporation / SIL Open Font License 1.1",
+                },
+              ],
+            },
+            {
+              heading: "効果音",
+              entries: [
+                {
+                  label: 'SND02 "piano"',
+                  meta: "Ayako Taniguchi / SND",
+                  href: "https://snd.dev",
+                },
+              ],
+            },
             {
               heading: "ライブラリ",
               entries: [
-                { label: "React / React DOM / Scheduler", meta: "Meta Platforms, Inc. and affiliates / MIT" },
-                { label: "Lucide", meta: "Lucide Icons and Contributors / ISC" },
+                {
+                  label: "React / React DOM / Scheduler",
+                  meta: "Meta Platforms, Inc. and affiliates / MIT",
+                },
+                {
+                  label: "Lucide",
+                  meta: "Lucide Icons and Contributors / ISC",
+                },
                 { label: "Void / @void/react", meta: "Cloudflare, Inc. / MIT" },
               ],
             },
@@ -577,12 +826,48 @@ export const MENU: readonly MainItem[] = [
           href: "/licenses.txt",
         },
       },
-      { id: "github", label: "GitHub", icon: Code, action: { kind: "link", href: "https://github.com/imaimai17468" } },
-      { id: "x", label: "X", icon: AtSign, action: { kind: "link", href: "https://x.com/imaimai17468" } },
-      { id: "speakerdeck", label: "Speaker Deck", icon: Presentation, action: { kind: "link", href: "https://speakerdeck.com/imaimai17468" } },
-      { id: "lapras", label: "LAPRAS", icon: Award, action: { kind: "link", href: "https://lapras.com/public/imaimai17468" } },
-      { id: "sponsors", label: "Sponsors", icon: HandHeart, action: { kind: "link", href: "https://github.com/sponsors/imaimai17468" } },
-      { id: "mail", label: "メール", icon: Mail, action: { kind: "link", href: "mailto:contact@imaim.ai" } },
+      {
+        id: "github",
+        label: "GitHub",
+        icon: Code,
+        action: { kind: "link", href: "https://github.com/imaimai17468" },
+      },
+      {
+        id: "x",
+        label: "X",
+        icon: AtSign,
+        action: { kind: "link", href: "https://x.com/imaimai17468" },
+      },
+      {
+        id: "speakerdeck",
+        label: "Speaker Deck",
+        icon: Presentation,
+        action: { kind: "link", href: "https://speakerdeck.com/imaimai17468" },
+      },
+      {
+        id: "lapras",
+        label: "LAPRAS",
+        icon: Award,
+        action: {
+          kind: "link",
+          href: "https://lapras.com/public/imaimai17468",
+        },
+      },
+      {
+        id: "sponsors",
+        label: "Sponsors",
+        icon: HandHeart,
+        action: {
+          kind: "link",
+          href: "https://github.com/sponsors/imaimai17468",
+        },
+      },
+      {
+        id: "mail",
+        label: "メール",
+        icon: Mail,
+        action: { kind: "link", href: "mailto:contact@imaim.ai" },
+      },
     ],
   },
 ];

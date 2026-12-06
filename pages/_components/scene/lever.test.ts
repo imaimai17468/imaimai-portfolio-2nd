@@ -9,7 +9,10 @@ describe("measureLever", () => {
   });
 
   test("swings past the far side a little before it settles, like a snapping toggle", () => {
-    const angles = Array.from({ length: LEVER_MS }, (_, ms) => measureLever(flip, ms) ?? -0.4);
+    const angles = Array.from(
+      { length: LEVER_MS },
+      (_, ms) => measureLever(flip, ms) ?? -0.4
+    );
     expect(Math.min(...angles)).toBeLessThan(-0.4);
     expect(Math.min(...angles)).toBeGreaterThan(-0.5);
   });

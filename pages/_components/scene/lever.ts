@@ -13,7 +13,10 @@ const OVERSHOOT = 1.2;
 
 // The lever's angle `elapsedMs` after the swing started, or null once it has
 // settled on `to`.
-export function measureLever(swing: LeverSwing, elapsedMs: number): number | null {
+export function measureLever(
+  swing: LeverSwing,
+  elapsedMs: number
+): number | null {
   if (elapsedMs >= LEVER_MS) return null;
   const rest = Math.max(elapsedMs, 0) / LEVER_MS - 1;
   const eased = 1 + (OVERSHOOT + 1) * rest ** 3 + OVERSHOOT * rest ** 2;
