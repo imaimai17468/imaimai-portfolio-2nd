@@ -12,9 +12,9 @@
 
 ## Global Constraints
 
-- All 3D code runs in the browser only, loaded with a dynamic `import()` from an effect; the server render never imports `three` (`.claude/rules/react.md`, Browser-only Code).
+- All 3D code runs in the browser only, loaded with a dynamic `import()` from an effect; the server render never imports `three` (`.claude/hooks/guidance/react.md`, Browser-only Code).
 - Text stays DOM text in LINE Seed JP 700/800; nothing is drawn as text in the canvas.
-- Every colour the scene uses comes from a CSS token in `src/styles.css`, with a light and a dark value (`.claude/rules/design.md`).
+- Every colour the scene uses comes from a CSS token in `src/styles.css`, with a light and a dark value (`.claude/hooks/guidance/design.md`).
 - No textures. Flat-colour materials only.
 - The scene renders only on a scroller paint, a resize, a theme change, a sound switch change, or during the open/close transition window; never in an idle loop.
 - Where `WebGPURenderer` cannot initialise at all, the canvas stays empty and the 2D menu stays exactly as it is today.

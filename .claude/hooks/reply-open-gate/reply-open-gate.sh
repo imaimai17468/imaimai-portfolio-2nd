@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stop entry: read the line this turn's reply opens with, and stop the turn
 # where that line is prose instead of the command, the path or the snippet
-# .claude/rules/replies.md puts there. The reply arrives in the payload's
+# .claude/hooks/guidance/replies.md puts there. The reply arrives in the payload's
 # `last_assistant_message`, which carries the turn's final assistant text; the
 # transcript file is written asynchronously and can still be short of it.
 #
@@ -32,7 +32,7 @@ INPUT=$(cat)
 # that would not load, and it is the one block none of the three passes reaches,
 # because the judgment behind each of them is in that file too.
 HOOK_DIR=${0%/*}
-# shellcheck source=.claude/hooks/reply-open-gate-decision.sh
+# shellcheck source=.claude/hooks/reply-open-gate/reply-open-gate-decision.sh
 if ! source "$HOOK_DIR/reply-open-gate-decision.sh" 2>/dev/null; then
   printf '%s\n%s\n' \
     "⛔ Stop block: the reply-open gate could not load $HOOK_DIR/reply-open-gate-decision.sh, so nothing judged this reply's first line." \

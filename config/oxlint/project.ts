@@ -23,7 +23,7 @@ export default defineConfig({
     perf: "error",
   },
   rules: {
-    // .claude/rules/react.md leans on these two to keep effects honest.
+    // .claude/hooks/guidance/react.md leans on these two to keep effects honest.
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",
     "react/react-in-jsx-scope": "off",
@@ -51,5 +51,6 @@ export default defineConfig({
     ".next/**",
     "dist/**",
     "next-env.d.ts",
+    ".claude/worktrees/**",
   ],
 });

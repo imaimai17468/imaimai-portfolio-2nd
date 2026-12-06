@@ -31,9 +31,9 @@ These would make the work a failure even if it renders:
 
 ## Constraints
 
-- Void renders pages on the server inside a Worker, which has no `window`, WebGL or WebGPU. All 3D code runs in the browser only, as `.claude/rules/react.md` (Browser-only Code) says.
+- Void renders pages on the server inside a Worker, which has no `window`, WebGL or WebGPU. All 3D code runs in the browser only, as `.claude/hooks/guidance/react.md` (Browser-only Code) says.
 - Type is LINE Seed JP 700 and 800 alone (`AGENTS.md`). Text stays in the DOM so it uses this font and stays selectable and accessible.
-- Colours reach the scene through the CSS tokens in `src/styles.css`, read with `getComputedStyle` (`.claude/rules/design.md`), so light and dark mode both reach the scene.
+- Colours reach the scene through the CSS tokens in `src/styles.css`, read with `getComputedStyle` (`.claude/hooks/guidance/design.md`), so light and dark mode both reach the scene.
 - Motion values follow the `motion-craft` skill, including reduced motion.
 - Static assets go in `public/` and are public. Cloudflare allows 25 MiB per static asset file and 64 MiB of uncompressed Worker bundle on both Free and Paid, with no compressed limit (developers.cloudflare.com/workers/platform/limits/, updated 2026-11-13, read 2026-11-18). The models and the library sit far below both.
 - `WebGPURenderer` in three 0.187.0 falls back to its WebGL 2 backend on its own when WebGPU is unavailable, and `forceWebGL: true` forces that backend (`node_modules/three/src/renderers/webgpu/WebGPURenderer.js`, constructor, read 2026-11-18).
@@ -118,8 +118,8 @@ The owner revised this on 2026-11-18, after the mock-up: every menu item gets it
 ### How it is built
 
 - `menu-motion.ts` and `menu-scroller.ts` are not changed. The scroller already calls `paint(frame)` once per animation frame with the main position, the sub position and the leftover shift. A new scene module receives the same `MenuFrame` and places the pieces from it, next to the existing DOM painting.
-- The scene lives in its own directory beside the menu (`pages/_components/scene/`), holding the renderer setup, the piece loader and the per-frame placement, because these parts call each other (`.claude/rules/react.md`, A web of functions is one box).
-- The placement is a pure function from `MenuFrame` and the item layout to each piece's position, scale and brightness, so each branch can be reached by passing values (`.claude/rules/functions.md`).
+- The scene lives in its own directory beside the menu (`pages/_components/scene/`), holding the renderer setup, the piece loader and the per-frame placement, because these parts call each other (`.claude/hooks/guidance/react.md`, A web of functions is one box).
+- The placement is a pure function from `MenuFrame` and the item layout to each piece's position, scale and brightness, so each branch can be reached by passing values (`.claude/hooks/guidance/functions.md`).
 - Three.js and the models load with a dynamic import after the page has hydrated. The server render draws the current 2D menu at its final size, so nothing shifts when the canvas mounts.
 - The scene renders only when a frame changes (on a scroller paint, a resize or a theme change), never in an idle loop.
 - Where neither WebGPU nor WebGL can start, the canvas is not mounted and the 2D menu stays as it is today.
