@@ -27,6 +27,7 @@ The Stop gate (`.claude/hooks/stop-gate/stop-gate.sh`) runs `pnpm exec tsc --noE
 
 - Run `pnpm run check` (lint, the format check, the type check and the tests) and confirm it passes.
 - Run `pnpm run build` and confirm it finishes without an error.
+- Run `pnpm run doctor --no-score` after changing React code, and confirm it reports nothing beyond the known `no-giant-component` warning on `pages/_components/MenuScreen.tsx`.
 - Run `pnpm run dev`, open the URL it prints, and look at the page in a browser at desktop and at phone width.
 - Report any step you could not run as "not run", never as "passed".
 
@@ -43,6 +44,8 @@ Rules live in `.claude/hooks/guidance/`, and nothing loads them at launch: `.cla
 - `design.md`: the design system.
 - `commits.md`: how work is split into commits and how a commit message and a pull request are written, brought in by `git add`. Read it before splitting work, because the split is decided before the first `git add`.
 - `bash-guards.md`: the Bash commands refused by their text, and what to run in their place.
+
+The `react-doctor`, `webapp-security-review`, `page-audit`, `launch-checklist` and `empirical-prompt-tuning` skills in `.claude/skills/` hold the React diagnostics, the security checks for this site, the Lighthouse audit, the pre-launch checklist, and the way to test an agent-facing instruction.
 
 The `motion-craft` skill holds the duration, easing and reduced-motion defaults. Use it for any animation or transition. `.claude/skills/` also holds Emil Kowalski's design and animation skills (`animate`, `choreograph`, `gestures`, `review-animations` and others), copied from github.com/emilkowalski/skills under the MIT license in `.claude/skills/LICENSE.emilkowalski-skills`. Where one of them disagrees with `motion-craft` on a value this repository already settled, `motion-craft` wins.
 
