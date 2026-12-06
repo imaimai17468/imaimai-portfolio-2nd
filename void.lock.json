@@ -24,7 +24,13 @@
     "compatibility_date": "2026-02-24",
     "compatibility_flags": [
       "nodejs_als"
+    ],
+    "kv_namespaces": [
+      {
+        "binding": "ISR_CACHE",
+        "id": "0ab77ba14aaa4fa0bc628f17e62981d8"
+      }
     ]
   },
-  "text": "{\n  \"account_id\": \"71dd5ac6d6f667426e2026f8c43dcef0\",\n  \"name\": \"imaimai-portfolio\",\n  \"routes\": [\n    {\n      \"pattern\": \"imaim.ai\",\n      \"custom_domain\": true\n    }\n  ],\n  \"keep_vars\": true,\n  \"version_metadata\": {\n    \"binding\": \"__VOID_VERSION_METADATA\"\n  },\n  \"compatibility_date\": \"2026-02-24\",\n  \"compatibility_flags\": [\n    \"nodejs_als\"\n  ]\n}\n"
+  "text": "{\n  \"account_id\": \"71dd5ac6d6f667426e2026f8c43dcef0\",\n  \"name\": \"imaimai-portfolio\",\n  \"routes\": [\n    {\n      \"pattern\": \"imaim.ai\",\n      \"custom_domain\": true\n    }\n  ],\n  \"keep_vars\": true,\n  \"version_metadata\": {\n    \"binding\": \"__VOID_VERSION_METADATA\"\n  },\n  \"compatibility_date\": \"2026-02-24\",\n  \"compatibility_flags\": [\n    \"nodejs_als\"\n  ],\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"ISR_CACHE\",\n      \"id\": \"0ab77ba14aaa4fa0bc628f17e62981d8\"\n    }\n  ]\n}\n"
 }
