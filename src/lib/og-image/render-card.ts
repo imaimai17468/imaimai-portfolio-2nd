@@ -2,8 +2,15 @@ import { renderOgImage } from "void/image";
 import { loadCardFonts } from "./card-fonts";
 import { ogCard, type OgCardContent } from "./og-card";
 
-const readFile = async (url: string): Promise<Uint8Array> =>
-  new Uint8Array(await (await fetch(url)).arrayBuffer());
+// A 404 page read as font or image bytes would draw a broken card that the
+// cache keeps for a year, so a failed fetch throws and /og falls back.
+const readFile = async (url: string): Promise<Uint8Array> => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${url} answered ${response.status}`);
+  }
+  return new Uint8Array(await response.arrayBuffer());
+};
 
 /**
  * Renders the 1200 × 630 share card for `content` as PNG bytes, with the

@@ -146,7 +146,7 @@ For each category in scope, inspect the codebase, configuration, and running app
 |---|------|---------------|
 | 59 | Unnecessary modules are not included in the bundle | Check with a `bundle-analyzer` or similar |
 | 60 | Static files are cached by the CDN | Check `Cache-Control` headers and CDN settings |
-| 61 | Layout shift is prevented | Check that `<img>` has `aspect-ratio` or `width` / `height` set |
+| 61 | Layout shift is prevented | Check that `<img>` has `aspect-ratio` or `width` / `height` set, and that an element filled after load, such as the 3D menu scene, is drawn at its final size by the server render |
 | 62 | Image sizes are optimized | Check there are no images far larger than their display size |
 | 63 | The DB has appropriate indexes | Check the indexes in the schema definition |
 
@@ -160,7 +160,7 @@ measurement. For real LCP / CLS / INP traces run the `page-audit` skill.
 | 64 | The UI does not break at phone / tablet sizes | Check phone and tablet widths with Chrome DevTools MCP `emulate` |
 | 65 | Verified in browsers other than Chrome (Safari, Firefox) | Manual check (note in the report) |
 | 66 | No layout jitter from the scrollbar on Windows | Check the `scrollbar-gutter` setting |
-| 67 | The UI does not break when user input is long | Check that long text wraps inside its container at phone width instead of overflowing it |
+| 67 | The UI does not break when user input is long | Fill each text container with a single character, a long unbroken string, and enough text to wrap several lines, and check at phone width that nothing overflows its container |
 
 ### Other
 
@@ -212,7 +212,7 @@ section says so in one line.
 | Performance | x | x | x | x/x |
 | Multi-Environment | x | x | x | x/x |
 | Other | x | x | x | x/x |
-| **Total** | **x** | **x** | **x** | **x/75** |
+| **Total** | **x** | **x** | **x** | **x/{the number of items in scope}** |
 
 ## Details
 
