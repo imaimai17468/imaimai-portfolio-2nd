@@ -54,3 +54,15 @@ pie title 書いた記事の内訳
   "Cloudflare" : 3
   "そのほか" : 2
 ```
+
+## 数式
+
+文中の数式は使わず、式はブロックで書きます。
+
+```math
+e^{i\pi} + 1 = 0
+```
+
+```math
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
+```
