@@ -333,3 +333,111 @@
     padding: var(--space-1) 0;
   }
 }
+
+/* A post's table of contents. A narrow screen folds it under the title; a
+   wide one keeps it in a column on the right, in view below the bar. */
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.post-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.post-toc-list li {
+  padding: var(--space-1) 0;
+}
+
+.post-toc-list li[data-depth="3"] {
+  padding-left: var(--space-3);
+}
+
+.post-toc-link {
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.post-toc-link[aria-current="true"] {
+  color: var(--foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-toc-link:hover {
+    color: var(--foreground);
+  }
+}
+
+.post-toc-aside {
+  display: none;
+}
+
+.post-toc-details {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+/* The summary keeps the browser's open and closed marker, and its padding
+   makes a tap target of at least 44px. */
+.post-toc-summary {
+  padding: var(--space-2) 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.post-toc-details[open] .post-toc-summary {
+  margin-bottom: var(--space-1);
+}
+
+/* A heading reached from the table of contents lands below the bar. */
+.post-body :is(h2, h3) {
+  scroll-margin-top: calc(var(--blog-bar-offset) + var(--space-3));
+}
+
+/* A heading takes focus when the table of contents jumps to it, through the
+   tabindex @void/md gives it, but it is no control, so it draws no ring. */
+.post-body [tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (min-width: 960px) {
+  .post {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-areas:
+      "header toc"
+      "body toc";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-5);
+  }
+
+  .post-header {
+    grid-area: header;
+  }
+
+  .post-body {
+    grid-area: body;
+    min-width: 0;
+  }
+
+  .post-toc-aside {
+    position: sticky;
+    top: calc(var(--blog-bar-offset) + var(--space-3));
+    display: block;
+    grid-area: toc;
+    align-self: start;
+    max-height: calc(100svh - var(--blog-bar-offset) - var(--space-4));
+    margin-top: var(--space-4);
+    overflow-y: auto;
+  }
+
+  .post-toc-details {
+    display: none;
+  }
+}
