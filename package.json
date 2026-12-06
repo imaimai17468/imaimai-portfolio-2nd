@@ -7,7 +7,9 @@
     "build": "vp build",
     "preview": "vp preview",
     "postinstall": "void prepare",
-    "test": "vp test run"
+    "test": "vp test run",
+    "lint": "vp lint",
+    "format": "vp fmt --check ."
   },
   "dependencies": {
     "@fontsource/line-seed-jp": "5.3.2",
@@ -25,9 +27,11 @@
     "@void/react": "1.13.1",
     "cf": "1.0.0-rc.7",
     "oxc-transform-react": ">=0.152.0 <0.157.0",
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^1.6.0",
-    "vite-plus": "^1.6.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
+    "vite-plus": "1.7.0",
     "void": "1.13.1"
   }
 }

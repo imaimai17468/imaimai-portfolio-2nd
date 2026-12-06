@@ -11,7 +11,10 @@ export const GET = defineHandler(async (c) => {
   try {
     const png = await renderCard(SITE_METADATA, origin);
     return new Response(png, {
-      headers: { "Cache-Control": "public, max-age=86400", "Content-Type": "image/png" },
+      headers: {
+        "Cache-Control": "public, max-age=86400",
+        "Content-Type": "image/png",
+      },
     });
   } catch (error) {
     console.error("/og: the share card could not be drawn", error);

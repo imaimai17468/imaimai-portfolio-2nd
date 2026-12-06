@@ -20,7 +20,11 @@ export interface DustBox {
 const DRIFT_PX = 18;
 const RISE_PX = 10;
 
-export function createMotes(random: () => number, count: number, box: DustBox): Mote[] {
+export function createMotes(
+  random: () => number,
+  count: number,
+  box: DustBox
+): Mote[] {
   return Array.from({ length: count }, () => ({
     x: box.centerX + (random() * 2 - 1) * box.radius,
     z: box.centerZ + (random() * 2 - 1) * box.radius,
@@ -33,11 +37,18 @@ export function createMotes(random: () => number, count: number, box: DustBox): 
 
 // Where a mote is `elapsedMs` after the scene started: a loop of about 12 to
 // 25 seconds per mote, sideways more than up and down.
-export function measureMote(mote: Mote, elapsedMs: number): { x: number; y: number; z: number } {
+export function measureMote(
+  mote: Mote,
+  elapsedMs: number
+): { x: number; y: number; z: number } {
   const t = (elapsedMs / 1000) * mote.speed * 0.35;
   return {
     x: mote.x + DRIFT_PX * (Math.sin(t + mote.phase) - Math.sin(mote.phase)),
-    y: mote.y + RISE_PX * (Math.sin(t * 1.3 + mote.phase * 2) - Math.sin(mote.phase * 2)),
-    z: mote.z + DRIFT_PX * (Math.cos(t * 0.8 + mote.phase) - Math.cos(mote.phase)),
+    y:
+      mote.y +
+      RISE_PX * (Math.sin(t * 1.3 + mote.phase * 2) - Math.sin(mote.phase * 2)),
+    z:
+      mote.z +
+      DRIFT_PX * (Math.cos(t * 0.8 + mote.phase) - Math.cos(mote.phase)),
   };
 }

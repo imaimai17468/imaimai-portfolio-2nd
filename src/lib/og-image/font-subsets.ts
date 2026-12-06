@@ -15,14 +15,16 @@ const parseRange = (token: string): readonly [number, number] => {
 };
 
 /** Parses a CSS `unicode-range` value such as `U+0-ff,U+4e00-4e10` into inclusive pairs. */
-export function parseUnicodeRange(value: string): (readonly [number, number])[] {
+export function parseUnicodeRange(
+  value: string
+): (readonly [number, number])[] {
   return value.split(",").map(parseRange);
 }
 
 /** Every file the family ships, keyed as `unicode.json` keys them (`[12]`, `latin`). */
-export const FONT_SUBSETS: readonly FontSubset[] = Object.entries(unicodeRanges).map(
-  ([key, value]) => ({ key, ranges: parseUnicodeRange(value) }),
-);
+export const FONT_SUBSETS: readonly FontSubset[] = Object.entries(
+  unicodeRanges
+).map(([key, value]) => ({ key, ranges: parseUnicodeRange(value) }));
 
 const covers = (subset: FontSubset, codePoint: number): boolean =>
   subset.ranges.some(([start, end]) => codePoint >= start && codePoint <= end);
@@ -32,11 +34,12 @@ const covers = (subset: FontSubset, codePoint: number): boolean =>
  * `FONT_SUBSETS` lists them, so a card loads only the files its words need.
  */
 export function pickFontSubsets(text: string): FontSubset[] {
+  // Code points rather than graphemes: a font file covers code points.
   const codePoints = new Set(
-    [...text].map((character) => character.codePointAt(0) ?? 0),
+    Array.from(text, (character) => character.codePointAt(0) ?? 0)
   );
   return FONT_SUBSETS.filter((subset) =>
-    [...codePoints].some((codePoint) => covers(subset, codePoint)),
+    [...codePoints].some((codePoint) => covers(subset, codePoint))
   );
 }
 

@@ -19,30 +19,51 @@ function readBase(element: Element): { x: number; y: number } {
 export function readSlotOrigins(
   stage: HTMLElement,
   frame: MenuFrame,
-  layout: { readonly row: number; readonly subWidth: number },
+  layout: { readonly row: number; readonly subWidth: number }
 ): SlotOrigin[] {
-  return [...stage.querySelectorAll<HTMLElement>("[data-row]")].flatMap((rowElement) => {
-    const row = Number(rowElement.dataset.row);
-    const item = MENU[row];
-    if (!item) return [];
-    const undo = (point: { x: number; y: number }) => ({
-      x: point.x + measureRowShift(row, frame) * layout.subWidth,
-      y: point.y + frame.main * layout.row,
-    });
-    const slots: SlotOrigin[] = [];
-    const mainIcon = rowElement.querySelector(".menu-main-icon");
-    if (mainIcon) slots.push({ id: `main-${row}`, modelUrl: modelUrlOf(item.id, null), row, sub: null, ...undo(readBase(mainIcon)) });
-    for (const subElement of rowElement.querySelectorAll<HTMLElement>("[data-sub]")) {
-      const sub = Number(subElement.dataset.sub);
-      const subItem = item.subs[sub];
-      const mark = subElement.querySelector(MARK_SELECTOR);
-      if (!subItem || !mark) continue;
-      slots.push({ id: `sub-${row}-${sub}`, modelUrl: modelUrlOf(item.id, subItem.id), row, sub, ...undo(readBase(mark)) });
+  return [...stage.querySelectorAll<HTMLElement>("[data-row]")].flatMap(
+    (rowElement) => {
+      const row = Number(rowElement.dataset.row);
+      const item = MENU[row];
+      if (!item) return [];
+      const undo = (point: { x: number; y: number }) => ({
+        x: point.x + measureRowShift(row, frame) * layout.subWidth,
+        y: point.y + frame.main * layout.row,
+      });
+      const slots: SlotOrigin[] = [];
+      const mainIcon = rowElement.querySelector(".menu-main-icon");
+      if (mainIcon)
+        slots.push({
+          id: `main-${row}`,
+          modelUrl: modelUrlOf(item.id, null),
+          row,
+          sub: null,
+          ...undo(readBase(mainIcon)),
+        });
+      for (const subElement of rowElement.querySelectorAll<HTMLElement>(
+        "[data-sub]"
+      )) {
+        const sub = Number(subElement.dataset.sub);
+        const subItem = item.subs[sub];
+        const mark = subElement.querySelector(MARK_SELECTOR);
+        if (!subItem || !mark) continue;
+        slots.push({
+          id: `sub-${row}-${sub}`,
+          modelUrl: modelUrlOf(item.id, subItem.id),
+          row,
+          sub,
+          ...undo(readBase(mark)),
+        });
+      }
+      return slots;
     }
-    return slots;
-  });
+  );
 }
 
 export function listModelUrls(): string[] {
-  return MENU.flatMap((item) => [modelUrlOf(item.id, null), ...item.subs.map((sub) => modelUrlOf(item.id, sub.id))]);
+  return MENU.flatMap((item) =>
+    [modelUrlOf(item.id, null)].concat(
+      item.subs.map((sub) => modelUrlOf(item.id, sub.id))
+    )
+  );
 }

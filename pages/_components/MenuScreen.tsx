@@ -28,15 +28,21 @@ import {
   type MenuAxis,
 } from "./menu-motion";
 import { collectRowElements, paintRow } from "./menu-paint";
-import { createMenuScroller, type MenuFrame, type MenuScroller } from "./menu-scroller";
+import {
+  createMenuScroller,
+  type MenuFrame,
+  type MenuScroller,
+} from "./menu-scroller";
+import { detectArrival, type ArrivalState } from "./scene/arrival";
 import type { BoardView } from "./scene/placement";
 import type { SceneState, TabletopScene } from "./scene/scene";
 import { listModelUrls, readSlotOrigins } from "./scene/slots";
-import { detectArrival, type ArrivalState } from "./scene/arrival";
 import { readTranslate } from "./scene/translate";
 import "./menu.css";
 
-type DetailSub = SubItem & { readonly action: Extract<SubItem["action"], { kind: "detail" }> };
+type DetailSub = SubItem & {
+  readonly action: Extract<SubItem["action"], { kind: "detail" }>;
+};
 
 const SOUND_VOLUME = 0.6;
 const HERO_SCALE = 1.25;
@@ -74,12 +80,25 @@ function readAngle(value: string): number {
   return (Number.parseFloat(value) * Math.PI) / 180 || 0;
 }
 
-function readExitOffset(stage: HTMLElement, id: string): { x: number; y: number } {
+function readExitOffset(
+  stage: HTMLElement,
+  id: string
+): { x: number; y: number } {
   const [kind, row, sub] = id.split("-");
   const rowElement = stage.querySelector<HTMLElement>(`[data-row="${row}"]`);
-  const item = kind === "main" ? rowElement?.querySelector(".menu-main-item") : rowElement?.querySelector(`[data-sub="${sub}"]`);
-  const parts = [rowElement, item].map((element) => (element ? readTranslate(getComputedStyle(element).translate) : { x: 0, y: 0 }));
-  return parts.reduce((sum, part) => ({ x: sum.x + part.x, y: sum.y + part.y }), { x: 0, y: 0 });
+  const item =
+    kind === "main"
+      ? rowElement?.querySelector(".menu-main-item")
+      : rowElement?.querySelector(`[data-sub="${sub}"]`);
+  const parts = [rowElement, item].map((element) =>
+    element
+      ? readTranslate(getComputedStyle(element).translate)
+      : { x: 0, y: 0 }
+  );
+  return parts.reduce(
+    (sum, part) => ({ x: sum.x + part.x, y: sum.y + part.y }),
+    { x: 0, y: 0 }
+  );
 }
 
 function countItems(axis: MenuAxis, mainIndex: number): number {
@@ -145,7 +164,11 @@ export default function MenuScreen() {
   const needsPlaceRef = useRef(false);
   // Each open or close starts a new follow; an older one stops at its next frame.
   const exitFollowRef = useRef({ generation: 0, isRunning: false });
-  const sceneInputRef = useRef<{ isSoundOn: boolean; heroId: string | null; offsets: ReadonlyMap<string, { x: number; y: number }> }>({
+  const sceneInputRef = useRef<{
+    isSoundOn: boolean;
+    heroId: string | null;
+    offsets: ReadonlyMap<string, { x: number; y: number }>;
+  }>({
     isSoundOn: false,
     heroId: null,
     offsets: new Map(),
@@ -173,9 +196,17 @@ export default function MenuScreen() {
     const rowsElement = stage?.querySelector<HTMLElement>(".menu-rows");
     if (!stage || !rowsElement) return;
     const stageElement = stage;
-    const readSize = (name: string) => Number.parseFloat(getComputedStyle(stage).getPropertyValue(name)) || 1;
+    // The ref holds one object for the component's life, so the cleanup
+    // reaches the same one through this name.
+    const exitFollow = exitFollowRef.current;
+    const readSize = (name: string) =>
+      Number.parseFloat(getComputedStyle(stage).getPropertyValue(name)) || 1;
     const canvas = stage.querySelector<HTMLCanvasElement>(".menu-scene");
-    let sizes = { row: readSize("--row"), sub: readSize("--sub-width"), icon: readSize("--main-icon") };
+    let sizes = {
+      row: readSize("--row"),
+      sub: readSize("--sub-width"),
+      icon: readSize("--main-icon"),
+    };
     const readBoard = (): BoardView => {
       const style = getComputedStyle(stageElement);
       return {
@@ -197,7 +228,12 @@ export default function MenuScreen() {
       const input = sceneInputRef.current;
       return {
         frame,
-        layout: { row: sizes.row, subWidth: sizes.sub, iconSize: sizes.icon, board },
+        layout: {
+          row: sizes.row,
+          subWidth: sizes.sub,
+          iconSize: sizes.icon,
+          board,
+        },
         offsets: input.offsets,
         heroId: input.heroId,
         isSoundOn: input.isSoundOn,
@@ -208,19 +244,35 @@ export default function MenuScreen() {
     // translate and the flying icon would land in the measurement.
     function placeScene(scene: TabletopScene) {
       const frame = scroller.readFrame();
-      if (stageElement.dataset.detail === "open" || exitFollowRef.current.isRunning) {
+      if (
+        stageElement.dataset.detail === "open" ||
+        exitFollowRef.current.isRunning
+      ) {
         needsPlaceRef.current = true;
       } else {
         needsPlaceRef.current = false;
         const restoreBoard = flattenBoard(stageElement);
-        scene.setSlots(readSlotOrigins(stageElement, frame, { row: sizes.row, subWidth: sizes.sub }));
+        scene.setSlots(
+          readSlotOrigins(stageElement, frame, {
+            row: sizes.row,
+            subWidth: sizes.sub,
+          })
+        );
         restoreBoard();
       }
-      scene.resize(stageElement.clientWidth, stageElement.clientHeight, window.devicePixelRatio);
+      scene.resize(
+        stageElement.clientWidth,
+        stageElement.clientHeight,
+        window.devicePixelRatio
+      );
       scene.render(buildSceneState(frame));
     }
     function handleResize() {
-      sizes = { row: readSize("--row"), sub: readSize("--sub-width"), icon: readSize("--main-icon") };
+      sizes = {
+        row: readSize("--row"),
+        sub: readSize("--sub-width"),
+        icon: readSize("--main-icon"),
+      };
       board = readBoard();
       // The DOM is moved by the old sizes until the scroller paints with the
       // new ones, and the slots undo that paint.
@@ -244,8 +296,14 @@ export default function MenuScreen() {
         // reduced motion keeps it still.
         const detected = detectArrival(arrival, frame);
         arrival = detected.state;
-        if (detected.arrivedSub !== null && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          sceneRef.current.wobble(`sub-${frame.subOwner}-${detected.arrivedSub}`, Math.random);
+        if (
+          detected.arrivedSub !== null &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          sceneRef.current.wobble(
+            `sub-${frame.subOwner}-${detected.arrivedSub}`,
+            Math.random
+          );
         }
         // Drag and wheel paint once per input event, which can come several
         // times a frame; the scene draws the latest once per frame, and its
@@ -256,54 +314,67 @@ export default function MenuScreen() {
           sceneFrameId = 0;
           const scene = sceneRef.current;
           if (!scene || !pendingFrame) return;
-          if (now - lastPaintTime < FRAME_GAP_MS) scene.recordFrameTime(now - lastPaintTime);
+          if (now - lastPaintTime < FRAME_GAP_MS)
+            scene.recordFrameTime(now - lastPaintTime);
           lastPaintTime = now;
           scene.render(buildSceneState(pendingFrame));
         });
       },
     });
     scrollerRef.current = scroller;
-    paintSceneRef.current = (frame) => sceneRef.current?.render(buildSceneState(frame ?? scroller.readFrame()));
+    paintSceneRef.current = (frame) =>
+      sceneRef.current?.render(buildSceneState(frame ?? scroller.readFrame()));
 
     // The 3D library loads only in the browser. Where it cannot start, or is
     // not ready within the wait, the 2D menu shows instead; a scene that is
     // ready later still takes over.
-    const loadingTimer = window.setTimeout(() => setIsSceneLoading(false), SCENE_WAIT_MS);
+    const loadingTimer = window.setTimeout(
+      () => setIsSceneLoading(false),
+      SCENE_WAIT_MS
+    );
     if (!canvas) setIsSceneLoading(false);
     if (canvas) {
-      void import("./scene/scene").then(async ({ createTabletopScene }) => {
-        const root = document.documentElement;
-        const scene = await createTabletopScene(canvas, (name) => getComputedStyle(root).getPropertyValue(name), listModelUrls(), () => {
-          // The GPU went away: drop the scene and show the 2D icons again.
-          sceneRef.current?.dispose();
-          sceneRef.current = null;
-          setIsSceneReady(false);
-        }, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        if (!scene) {
-          setIsSceneLoading(false);
-          return;
-        }
-        if (isDisposed) {
-          scene.dispose();
-          return;
-        }
-        sceneRef.current = scene;
-        // The ready state widens the main column's inset, so the slots are
-        // measured after it applies.
-        flushSync(() => setIsSceneReady(true));
-        handleResize();
-        // Measuring pauses the board's transitions, so the board fades in from
-        // the next frame, once they are back.
-        window.requestAnimationFrame(() => setIsSceneLoading(false));
-      }).catch(() => setIsSceneLoading(false));
+      void import("./scene/scene")
+        .then(async ({ createTabletopScene }) => {
+          const root = document.documentElement;
+          const scene = await createTabletopScene(
+            canvas,
+            (name) => getComputedStyle(root).getPropertyValue(name),
+            listModelUrls(),
+            () => {
+              // The GPU went away: drop the scene and show the 2D icons again.
+              sceneRef.current?.dispose();
+              sceneRef.current = null;
+              setIsSceneReady(false);
+            },
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+          if (!scene) {
+            setIsSceneLoading(false);
+            return;
+          }
+          if (isDisposed) {
+            scene.dispose();
+            return;
+          }
+          sceneRef.current = scene;
+          // The ready state widens the main column's inset, so the slots are
+          // measured after it applies.
+          flushSync(() => setIsSceneReady(true));
+          handleResize();
+          // Measuring pauses the board's transitions, so the board fades in from
+          // the next frame, once they are back.
+          window.requestAnimationFrame(() => setIsSceneLoading(false));
+        })
+        .catch(() => setIsSceneLoading(false));
     }
 
     return () => {
       isDisposed = true;
       window.clearTimeout(loadingTimer);
       window.cancelAnimationFrame(sceneFrameId);
-      exitFollowRef.current.generation += 1;
-      exitFollowRef.current.isRunning = false;
+      exitFollow.generation += 1;
+      exitFollow.isRunning = false;
       window.removeEventListener("resize", handleResize);
       scroller.destroy();
       scrollerRef.current = null;
@@ -347,14 +418,20 @@ export default function MenuScreen() {
     follow.generation += 1;
     follow.isRunning = true;
     const generation = follow.generation;
-    const ids = [...stage.querySelectorAll<HTMLElement>("[data-row]")].flatMap((rowElement) => {
-      const row = rowElement.dataset.row;
-      const subIds = [...rowElement.querySelectorAll<HTMLElement>("[data-sub]")].map((sub) => `sub-${row}-${sub.dataset.sub}`);
-      return [`main-${row}`, ...subIds];
-    });
+    const ids = [...stage.querySelectorAll<HTMLElement>("[data-row]")].flatMap(
+      (rowElement) => {
+        const row = rowElement.dataset.row;
+        const subIds = [
+          ...rowElement.querySelectorAll<HTMLElement>("[data-sub]"),
+        ].map((sub) => `sub-${row}-${sub.dataset.sub}`);
+        return [`main-${row}`].concat(subIds);
+      }
+    );
     function step(now: number) {
       if (!stage || generation !== follow.generation) return;
-      sceneInputRef.current.offsets = new Map(ids.map((id) => [id, readExitOffset(stage, id)]));
+      sceneInputRef.current.offsets = new Map(
+        ids.map((id) => [id, readExitOffset(stage, id)])
+      );
       paintSceneRef.current();
       if (now - startedAt < EXIT_FOLLOW_MS) {
         window.requestAnimationFrame(step);
@@ -363,7 +440,8 @@ export default function MenuScreen() {
       sceneInputRef.current.offsets = new Map();
       follow.isRunning = false;
       onDone?.();
-      if (needsPlaceRef.current && stage.dataset.detail !== "open") placeSceneRef.current();
+      if (needsPlaceRef.current && stage.dataset.detail !== "open")
+        placeSceneRef.current();
       paintSceneRef.current();
     }
     window.requestAnimationFrame(step);
@@ -378,8 +456,11 @@ export default function MenuScreen() {
     return () => stage.removeEventListener("touchstart", noop);
   }, []);
 
+  // Synchronizes the scroller with the rows this render moved: it measures
+  // the DOM, so it repaints after the commit that changed the selected row.
   useEffect(() => {
     scrollerRef.current?.repaint();
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- mainIndex is the trigger, not a value the effect reads
   }, [mainIndex]);
 
   useEffect(() => {
@@ -404,7 +485,8 @@ export default function MenuScreen() {
 
   function handleStageClick(event: MouseEvent<HTMLElement>) {
     if (isDetailOpen) return;
-    if (event.target instanceof Element && event.target.closest("button, a")) return;
+    if (event.target instanceof Element && event.target.closest("button, a"))
+      return;
     cue(pickTapSound(tapCount.current));
     tapCount.current += 1;
   }
@@ -412,7 +494,9 @@ export default function MenuScreen() {
   function openDetail(sub: DetailSub, index: number) {
     const stage = stageRef.current;
     const detail = detailRef.current;
-    const subElement = stage?.querySelector<HTMLElement>(`[data-row="${mainIndex}"] [data-sub="${index}"]`);
+    const subElement = stage?.querySelector<HTMLElement>(
+      `[data-row="${mainIndex}"] [data-sub="${index}"]`
+    );
     const icon = subElement?.querySelector<HTMLElement>(".menu-sub-icon");
     const label = subElement?.querySelector<HTMLElement>(".menu-sub-label");
     const copy = subElement?.querySelector<HTMLElement>(".menu-sub-heading");
@@ -420,7 +504,8 @@ export default function MenuScreen() {
     const frame = scrollerRef.current?.readFrame();
     if (!frame) return;
     const restoreBoard = flattenBoard(stage);
-    const readSize = (name: string) => Number.parseFloat(getComputedStyle(stage).getPropertyValue(name)) || 0;
+    const readSize = (name: string) =>
+      Number.parseFloat(getComputedStyle(stage).getPropertyValue(name)) || 0;
     const motion = {
       shift: frame.subOwner === mainIndex ? frame.sub : 0,
       subIndex: index,
@@ -430,14 +515,21 @@ export default function MenuScreen() {
       rowHeight: readSize("--row"),
     };
     const rect = icon.getBoundingClientRect();
-    const center = projectRestingCenter({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }, motion);
+    const center = projectRestingCenter(
+      { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
+      motion
+    );
     // The heading's left edge follows the detail's padding, which grows past the
     // notch in landscape, so the icon lands where the text starts.
     const textLeft = Number.parseFloat(getComputedStyle(detail).paddingLeft);
-    const { dx, dy } = measureHeroMove(center, icon.offsetWidth * SELECTED_ICON_SCALE * HERO_SCALE, {
-      x: textLeft,
-      y: readSize("--hero-top"),
-    });
+    const { dx, dy } = measureHeroMove(
+      center,
+      icon.offsetWidth * SELECTED_ICON_SCALE * HERO_SCALE,
+      {
+        x: textLeft,
+        y: readSize("--hero-top"),
+      }
+    );
     subElement.style.setProperty("--hero-dx", `${dx}px`);
     subElement.style.setProperty("--hero-dy", `${dy}px`);
     // The heading takes this item's label before it is measured, while the
@@ -449,15 +541,20 @@ export default function MenuScreen() {
       // The copy of the label set like the heading, scaled down to the label's
       // size, is what lands: it ends the flight at scale 1 as the same text the
       // heading is, rather than as small text blown up.
-      const restScale = Number.parseFloat(getComputedStyle(label).fontSize) / Number.parseFloat(getComputedStyle(heading).fontSize);
+      const restScale =
+        Number.parseFloat(getComputedStyle(label).fontSize) /
+        Number.parseFloat(getComputedStyle(heading).fontSize);
       const copyRect = copy.getBoundingClientRect();
       const copyText = readTextRect(copy);
       const headingText = readTextRect(heading);
       const move = measureLabelMove(
         projectRestingCenter({ x: copyText.left, y: copyText.top }, motion),
-        projectRestingCenter({ x: copyRect.left + copyRect.width / 2, y: copyRect.top }, motion),
+        projectRestingCenter(
+          { x: copyRect.left + copyRect.width / 2, y: copyRect.top },
+          motion
+        ),
         { x: headingText.left, y: headingText.top },
-        restScale,
+        restScale
       );
       subElement.style.setProperty("--label-dx", `${move.dx}px`);
       subElement.style.setProperty("--label-dy", `${move.dy}px`);
@@ -471,10 +568,15 @@ export default function MenuScreen() {
     subElement.style.removeProperty("transition");
     heroItemRef.current = subElement;
     const band = stage.querySelector<HTMLElement>(".menu-band");
-    stage.style.setProperty("--band-scale", String((stage.clientHeight / (band?.offsetHeight ?? 1)) * 1.05));
+    stage.style.setProperty(
+      "--band-scale",
+      String((stage.clientHeight / (band?.offsetHeight ?? 1)) * 1.05)
+    );
     // Without motion the icon jumps to the heading, so no transition end arrives
     // to report the landing.
-    const isMotionReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMotionReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     flushSync(() => {
       setHeroSubIndex(index);
       setIsDetailOpen(true);
@@ -491,7 +593,8 @@ export default function MenuScreen() {
   // its place and scrolls with the text, so the panel scrolls only from then on.
   function handleTransitionEnd(event: TransitionEvent<HTMLElement>) {
     if (!isDetailOpen || event.propertyName !== "translate") return;
-    if (event.target !== heroItemRef.current?.querySelector(".menu-sub-icon")) return;
+    if (event.target !== heroItemRef.current?.querySelector(".menu-sub-icon"))
+      return;
     setIsHeroLanded(true);
   }
 
@@ -524,12 +627,18 @@ export default function MenuScreen() {
       setIsHeroLanded(false);
     });
     scrollerRef.current?.setInputEnabled(true);
-    stageRef.current?.querySelector<HTMLElement>(`[data-row="${mainIndex}"] [data-sub="${subIndex}"]`)?.focus({
-      preventScroll: true,
-    });
+    stageRef.current
+      ?.querySelector<HTMLElement>(
+        `[data-row="${mainIndex}"] [data-sub="${subIndex}"]`
+      )
+      ?.focus({
+        preventScroll: true,
+      });
     followExit();
     // The piece takes the icon's place again once the icon is back over it.
-    closeTimers.current.push(window.setTimeout(() => setSceneHeroId(null), HERO_RETURN_MS));
+    closeTimers.current.push(
+      window.setTimeout(() => setSceneHeroId(null), HERO_RETURN_MS)
+    );
     cue("transition_down");
   }
 
@@ -561,9 +670,12 @@ export default function MenuScreen() {
   function moveFocusWithSelection(axis: MenuAxis, index: number) {
     const active = document.activeElement;
     const stage = stageRef.current;
-    if (!stage || !(active instanceof HTMLElement) || !stage.contains(active)) return;
+    if (!stage || !(active instanceof HTMLElement) || !stage.contains(active))
+      return;
     const selector =
-      axis === "main" ? `[data-row="${index}"] .menu-main-item` : `[data-row="${mainIndex}"] [data-sub="${index}"]`;
+      axis === "main"
+        ? `[data-row="${index}"] .menu-main-item`
+        : `[data-row="${mainIndex}"] [data-sub="${index}"]`;
     stage.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
   }
 
@@ -589,9 +701,15 @@ export default function MenuScreen() {
     // Enter on the page, or on the selected row's own main item, opens the sub
     // item that row has selected; on a sub item the button's own click does it.
     const isOnSelectedMain =
-      event.target instanceof Element && event.target.closest('.menu-main-item[aria-current="true"]') !== null;
+      event.target instanceof Element &&
+      event.target.closest('.menu-main-item[aria-current="true"]') !== null;
     const isOnPage = event.target === document.body || isOnSelectedMain;
-    if (event.key === "Enter" && sub && sub.action.kind !== "link" && isOnPage) {
+    if (
+      event.key === "Enter" &&
+      sub &&
+      sub.action.kind !== "link" &&
+      isOnPage
+    ) {
       event.preventDefault();
       activateSub(sub, subIndex);
     }
@@ -620,16 +738,31 @@ export default function MenuScreen() {
     switch (sub.action.kind) {
       case "soundSwitch":
         return (
-          <button key={sub.id} type="button" role="switch" aria-checked={isSoundOn} aria-label="サウンド" {...shared}>
+          <button
+            key={sub.id}
+            type="button"
+            role="switch"
+            aria-checked={isSoundOn}
+            aria-label="サウンド"
+            {...shared}
+          >
             <span className="menu-switch" aria-hidden="true">
               <span className="menu-switch-thumb" />
             </span>
-            <span className="menu-sub-label">{isSoundOn ? "オン" : "オフ"}</span>
+            <span className="menu-sub-label">
+              {isSoundOn ? "オン" : "オフ"}
+            </span>
           </button>
         );
       case "link":
         return (
-          <a key={sub.id} href={sub.action.href} target="_blank" rel="noreferrer" {...shared}>
+          <a
+            key={sub.id}
+            href={sub.action.href}
+            target="_blank"
+            rel="noreferrer"
+            {...shared}
+          >
             <span className="menu-sub-icon">
               <sub.icon aria-hidden="true" />
             </span>
@@ -655,9 +788,15 @@ export default function MenuScreen() {
   }
 
   const leadExit = findLeadExit(anchorSubIndex);
-  const frogExit = findRowExit(-1, mainIndex) ?? { direction: "up", distance: 1 };
+  const frogExit = findRowExit(-1, mainIndex) ?? {
+    direction: "up",
+    distance: 1,
+  };
 
   return (
+    // The stage takes a click anywhere to close the open item; the keyboard
+    // reaches the same through Escape, which a window listener handles.
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- Escape covers the keyboard path
     <main
       className="menu"
       ref={stageRef}
@@ -670,60 +809,73 @@ export default function MenuScreen() {
       data-scene-hero={sceneHeroId ? "" : undefined}
     >
       <div className="menu-board">
-      <div className="menu-band" aria-hidden="true" />
-      <nav className="menu-rows" aria-label="メインメニュー" inert={isDetailOpen}>
-        <img
-          className="menu-mark"
-          src="/frog.svg"
-          alt="helloと挨拶しているいまいまいのカエルのイラスト"
-          width={70}
-          height={48}
-          data-exit="up"
-          style={exitStyle(frogExit)}
-          draggable={false}
-        />
-        {MENU.map((item, index) => {
-          const isSelected = index === mainIndex;
-          const rowExit = findRowExit(index, mainIndex);
-          const Icon = item.id === "sound" && !isSoundOn ? VolumeOff : item.icon;
-          return (
-            <div
-              key={item.id}
-              className="menu-row"
-              style={placeStyle(index, rowExit)}
-              data-row={index}
-              data-exit={rowExit?.direction}
-              data-selected={isSelected || undefined}
-            >
-              <span
-                className="menu-main-title"
-                aria-hidden="true"
-                data-exit={isSelected ? leadExit.direction : undefined}
-                style={isSelected ? exitStyle(leadExit) : undefined}
+        <div className="menu-band" aria-hidden="true" />
+        <nav
+          className="menu-rows"
+          aria-label="メインメニュー"
+          inert={isDetailOpen}
+        >
+          <img
+            className="menu-mark"
+            src="/frog.svg"
+            alt="helloと挨拶しているいまいまいのカエルのイラスト"
+            width={70}
+            height={48}
+            data-exit="up"
+            style={exitStyle(frogExit)}
+            draggable={false}
+          />
+          {MENU.map((item, index) => {
+            const isSelected = index === mainIndex;
+            const rowExit = findRowExit(index, mainIndex);
+            const Icon =
+              item.id === "sound" && !isSoundOn ? VolumeOff : item.icon;
+            return (
+              <div
+                key={item.id}
+                className="menu-row"
+                style={placeStyle(index, rowExit)}
+                data-row={index}
+                data-exit={rowExit?.direction}
+                data-selected={isSelected || undefined}
               >
-                {item.label}
-              </span>
-              <button
-                type="button"
-                className="menu-main-item"
-                aria-current={isSelected ? "true" : undefined}
-                data-exit={isSelected ? leadExit.direction : undefined}
-                style={isSelected ? exitStyle(leadExit) : undefined}
-                onClick={() => goTo("main", index)}
-                onFocus={() => goTo("main", index)}
-              >
-                <span className="menu-main-icon">
-                  <Icon aria-hidden="true" />
+                <span
+                  className="menu-main-title"
+                  aria-hidden="true"
+                  data-exit={isSelected ? leadExit.direction : undefined}
+                  style={isSelected ? exitStyle(leadExit) : undefined}
+                >
+                  {item.label}
                 </span>
-                <span className="menu-main-label">{item.label}</span>
-              </button>
-              <div className="menu-sub" role="group" aria-label={`${item.label}のサブメニュー`} inert={!isSelected}>
-                {item.subs.map((sub, position) => renderSub(sub, position, isSelected))}
+                <button
+                  type="button"
+                  className="menu-main-item"
+                  aria-current={isSelected ? "true" : undefined}
+                  data-exit={isSelected ? leadExit.direction : undefined}
+                  style={isSelected ? exitStyle(leadExit) : undefined}
+                  onClick={() => goTo("main", index)}
+                  onFocus={() => goTo("main", index)}
+                >
+                  <span className="menu-main-icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span className="menu-main-label">{item.label}</span>
+                </button>
+                <div
+                  className="menu-sub"
+                  // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset would bring a border, padding and a legend this row of links has no use for
+                  role="group"
+                  aria-label={`${item.label}のサブメニュー`}
+                  inert={!isSelected}
+                >
+                  {item.subs.map((sub, position) =>
+                    renderSub(sub, position, isSelected)
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </nav>
+            );
+          })}
+        </nav>
       </div>
       <canvas className="menu-scene" aria-hidden="true" />
 
@@ -739,9 +891,7 @@ export default function MenuScreen() {
             <detailSub.icon />
           </span>
         )}
-        <h2 id="menu-detail-title">
-          {detailSub?.label}
-        </h2>
+        <h2 id="menu-detail-title">{detailSub?.label}</h2>
         <div className="menu-detail-body" style={{ "--n": 1 }}>
           {detailSub?.action.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -759,7 +909,9 @@ export default function MenuScreen() {
                     ) : (
                       entry.label
                     )}
-                    {entry.meta && <span className="menu-detail-meta">{entry.meta}</span>}
+                    {entry.meta && (
+                      <span className="menu-detail-meta">{entry.meta}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -767,11 +919,22 @@ export default function MenuScreen() {
           ))}
         </div>
         <div className="menu-detail-actions" style={{ "--n": 2 }}>
-          <button type="button" className="menu-detail-back" ref={backButtonRef} onClick={closeDetail} aria-label="戻る">
+          <button
+            type="button"
+            className="menu-detail-back"
+            ref={backButtonRef}
+            onClick={closeDetail}
+            aria-label="戻る"
+          >
             <ArrowLeft aria-hidden="true" />
           </button>
           {detailSub?.action.href && (
-            <a className="menu-detail-link" href={detailSub.action.href} target="_blank" rel="noreferrer">
+            <a
+              className="menu-detail-link"
+              href={detailSub.action.href}
+              target="_blank"
+              rel="noreferrer"
+            >
               開く
               <ExternalLink aria-hidden="true" />
             </a>

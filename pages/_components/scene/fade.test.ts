@@ -14,6 +14,8 @@ describe("measureFade", () => {
   });
 
   test("eases out: past halfway at half the time", () => {
-    expect(measureFade({ from: 0, to: 1, durationMs: 250 }, 125)).toBeGreaterThan(0.75);
+    expect(
+      measureFade({ from: 0, to: 1, durationMs: 250 }, 125)
+    ).toBeGreaterThan(0.75);
   });
 });

@@ -25,7 +25,7 @@ export const DOCUMENT_HEADERS: Readonly<Record<string, string>> = {
  * `DOCUMENT_HEADERS` for an HTML document, and none for anything else.
  */
 export function pickDocumentHeaders(
-  contentType: string | null,
+  contentType: string | null
 ): Readonly<Record<string, string>> {
   return contentType?.startsWith("text/html") ? DOCUMENT_HEADERS : {};
 }

@@ -12,13 +12,19 @@ function armed(previous: number): ArrivalState {
 
 describe("detectArrival", () => {
   test("a row that comes onto the band with its first item does not count as an arrival", () => {
-    const result = detectArrival({ owner: 1, isArmed: false, previous: 0 }, frame(0));
+    const result = detectArrival(
+      { owner: 1, isArmed: false, previous: 0 },
+      frame(0)
+    );
     expect(result.arrivedSub).toBeNull();
     expect(result.state).toEqual({ owner: 2, isArmed: false, previous: 0 });
   });
 
   test("sliding away from an item arms the next arrival", () => {
-    expect(detectArrival({ owner: 2, isArmed: false, previous: 0.35 }, frame(0.4)).state.isArmed).toBe(true);
+    expect(
+      detectArrival({ owner: 2, isArmed: false, previous: 0.35 }, frame(0.4))
+        .state.isArmed
+    ).toBe(true);
   });
 
   test("passing an item mid-slide is not an arrival", () => {

@@ -19,16 +19,24 @@ const SLIDING = 0.35;
 const LANDING = 0.3;
 const SLOW = 0.1;
 
-export function detectArrival(state: ArrivalState, frame: MenuFrame): { state: ArrivalState; arrivedSub: number | null } {
+export function detectArrival(
+  state: ArrivalState,
+  frame: MenuFrame
+): { state: ArrivalState; arrivedSub: number | null } {
   if (frame.subOwner !== state.owner) {
-    return { state: { owner: frame.subOwner, isArmed: false, previous: frame.sub }, arrivedSub: null };
+    return {
+      state: { owner: frame.subOwner, isArmed: false, previous: frame.sub },
+      arrivedSub: null,
+    };
   }
   const nearest = Math.round(frame.sub);
   const distance = Math.abs(frame.sub - nearest);
   const speed = Math.abs(frame.sub - state.previous);
   const next = { ...state, previous: frame.sub };
-  if (distance > SLIDING) return { state: { ...next, isArmed: true }, arrivedSub: null };
+  if (distance > SLIDING)
+    return { state: { ...next, isArmed: true }, arrivedSub: null };
   const isClosing = distance < Math.abs(state.previous - nearest);
-  if (state.isArmed && isClosing && distance < LANDING && speed < SLOW) return { state: { ...next, isArmed: false }, arrivedSub: nearest };
+  if (state.isArmed && isClosing && distance < LANDING && speed < SLOW)
+    return { state: { ...next, isArmed: false }, arrivedSub: nearest };
   return { state: next, arrivedSub: null };
 }
