@@ -11,9 +11,6 @@ export default defineConfig({
     // A share card and the feed are drawn once per deploy and served from the
     // cache after.
     revalidate: { "/og": 31536000, "/og/*": 31536000, "/feed.xml": 31536000 },
-    // Browser Run loads the share card's fonts from a page with no origin of
-    // its own, and a browser fetches a font only when CORS allows it.
-    headers: { "/assets/line-seed-jp-*": ["Access-Control-Allow-Origin: *"] },
   },
   worker: {
     // Browser Run Quick Actions, which /og draws with, need 2026-03-24 or later.
