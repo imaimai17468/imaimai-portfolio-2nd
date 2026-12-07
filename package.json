@@ -34,7 +34,7 @@
     "@void/react": "1.13.1",
     "cf": "1.0.0-rc.7",
     "oxc-transform-react": ">=0.152.0 <0.157.0",
-    "oxfmt": "0.79.0",
+    "oxfmt": "0.81.0",
     "oxlint": "1.94.0",
     "react-doctor": "0.9.23",
     "typescript": "^7.0.2",
