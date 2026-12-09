@@ -53,7 +53,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
       </div>
       <article className="post">
         <PostHeader {...post} />
-        {headings.length > 0 && <PostToc headings={headings} />}
+        <PostToc headings={headings} />
         <div className="void-md post-body">{children}</div>
       </article>
       {headings.length > 0 && <TocHighlight />}
