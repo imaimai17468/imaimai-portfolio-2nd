@@ -407,6 +407,28 @@
   outline: none;
 }
 
+/* An image keeps the width and height a post writes for it, so the page holds
+   its space while it loads, and shrinks to the column on a narrow screen. */
+.post-body img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* A post captions an image by writing the caption on the line under it and
+   ending it with {.caption}, which puts both in one paragraph: the image sits
+   centred on its own line, with the caption under it in smaller, quieter type. */
+.post-body .caption {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.post-body .caption img {
+  display: block;
+  margin-inline: auto;
+  margin-block-end: var(--space-2);
+}
+
 @media (min-width: 960px) {
   .post {
     grid-template-columns: minmax(0, 1fr) 200px;
