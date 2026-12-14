@@ -4,13 +4,15 @@ date: 2026-12-10
 tags:
   - 雑記
 ---
+この記事にはアフィリエイト広告を含みます。Amazonのアソシエイトとして、imaimai17468は適格販売により収入を得ています。{.caption}
+
 買ってよかった森羅万象書きます。森羅万象なので、旅行やイベントなど形を持たないものを含みます。
 
 ## ガジェット・技術系
 
 ### Xiaomi Ultrathin Magnetic Power Bank 5000 15W
 
-[https://www.mi.com/jp/product/xiaomi-ultrathin-magnetic-power-bank-5000-15w/](https://www.mi.com/jp/product/xiaomi-ultrathin-magnetic-power-bank-5000-15w/)
+[https://www.amazon.co.jp/dp/B0FVMDN87B?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0FVMDN87B?tag=imaimai04-22)
 
 薄い。あまりにも。重いバッテリーを持ち運ぶのが好きではなく、ケーブルをぷらぷらさせるのも嫌なので、これだけ薄くてMagSafeで充電ができるのは最高。
 
@@ -18,9 +20,9 @@ tags:
 
 ### Xiaomi 電動ドライバー & Xiaomi Mijia 24in1 電動精密ドライバー
 
-[https://amzn.asia/d/07pVhDTe](https://amzn.asia/d/07pVhDTe)
+[https://www.amazon.co.jp/dp/B09JP9H1YW?tag=imaimai04-22](https://www.amazon.co.jp/dp/B09JP9H1YW?tag=imaimai04-22)
 
-[https://amzn.asia/d/02ermdwj](https://amzn.asia/d/02ermdwj)
+[https://www.amazon.co.jp/dp/B08WZGK5VH?tag=imaimai04-22](https://www.amazon.co.jp/dp/B08WZGK5VH?tag=imaimai04-22)
 
 い、いやいや、シャオミのドライバーて（笑）、マキタのでええやん（笑）
 
@@ -28,7 +30,7 @@ tags:
 
 ### Fanttik T1 Max はんだごて
 
-[https://amzn.asia/d/0aJmPFUI](https://amzn.asia/d/0aJmPFUI)
+[https://www.amazon.co.jp/dp/B0D41ZMDPD?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0D41ZMDPD?tag=imaimai04-22)
 
 コードレスのおしゃれなやつのがあるの知っていた。友人に電子工作系を渡してしまったかつハードウェアをやりたくなったので改めてはんだごてを購入。
 
@@ -36,7 +38,7 @@ tags:
 
 ### Bambu Lab P2S Combo
 
-[https://jp.store.bambulab.com/products/p2s](https://jp.store.bambulab.com/products/p2s)
+[https://www.amazon.co.jp/dp/B0FT818HCH?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0FT818HCH?tag=imaimai04-22)
 
 3Dプリンターも後輩に譲ってしまったのだが、ハードウェアをやりたくなったので、改めて友人から有償にて貰い受けた。最高。印刷ってこんなに早くなったんですか。AMS 2 proが最高すぎる、こんな簡単にフィラメント管理できるようになったんですね。ロボットの筐体をガンガン作っていきたい。
 
@@ -51,13 +53,13 @@ tags:
 
 ### マンチーニ スパゲッティ 2.2mm
 
-[https://amzn.asia/d/0fiVAjZs](https://amzn.asia/d/0fiVAjZs)
+[https://www.amazon.co.jp/dp/B0748J5FZR?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0748J5FZR?tag=imaimai04-22)
 
 タッケェパスタを食え。これで全てのパスタを作れ。
 
 ### 無印良品 あえるだけのパスタソース いかすみ
 
-[https://amzn.asia/d/09mxgixL](https://amzn.asia/d/09mxgixL)
+[https://www.amazon.co.jp/dp/B0DBQQM9TW?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0DBQQM9TW?tag=imaimai04-22)
 
 イカ墨のソースって買えるんですか。しかも個包装になっているので使いやすい。パスタに限らずイカ墨料理をしたい時にぜひ。
 
@@ -71,13 +73,13 @@ tags:
 
 ### 177 ぬいぐるみ Pokémon fit ネイティ
 
-[https://www.pokemoncenter-online.com/4521329370484.html?srsltid=AY6E962OcqsXxWSfhaKwx82X4jYIeWx0_nZ6AiximMk7rCJwtZJ9NqHM](https://www.pokemoncenter-online.com/4521329370484.html?srsltid=AY6E962OcqsXxWSfhaKwx82X4jYIeWx0_nZ6AiximMk7rCJwtZJ9NqHM)
+[https://www.amazon.co.jp/dp/B09VSP3TX3?tag=imaimai04-22](https://www.amazon.co.jp/dp/B09VSP3TX3?tag=imaimai04-22)
 
 ぬいぐるみってのは、意思疎通できなさそうな顔面してるやつが可愛いんだよ
 
 ### マインクラフトコレクションぬいぐるみカエル
 
-[https://amzn.asia/d/0gNspXRo](https://amzn.asia/d/0gNspXRo)
+[https://www.amazon.co.jp/dp/B0F89YMNVT?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F89YMNVT?tag=imaimai04-22)
 
 ぬいぐるみってのは、意思疎通できなさそうな顔面してるやつが可愛いんだよ2
 
@@ -85,19 +87,19 @@ tags:
 
 ### パーフェクトワンフォーカス PERFECT ONE FOCUS スムースクレンジングバーム
 
-[https://amzn.asia/d/0fAqIf66](https://amzn.asia/d/0fAqIf66)
+[https://www.amazon.co.jp/dp/B0GCDNCH21?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0GCDNCH21?tag=imaimai04-22)
 
 肌ってのはこんな綺麗になるもんだなと。最近なんかアプデあってより角栓を取り除きやすくなったらしい。
 
 ### ケノン KE-NON 光美容器
 
-[https://amzn.asia/d/04HAUt8t](https://amzn.asia/d/04HAUt8t)
+[https://www.amazon.co.jp/dp/B01GDKL3QU?tag=imaimai04-22](https://www.amazon.co.jp/dp/B01GDKL3QU?tag=imaimai04-22)
 
 こんな簡単に脱毛ってできていいのか？俺は思ったより効果が出ており、明らかにこの四角の領域からは毛が生えないなぁみたいなのが足に強く出ている。逆に産毛だったところは濃くなりだしたのですぐにやめた。なお最近できてない。金がもったいないので再開したい。
 
 ### デミコスメティクス UEVO(ウェーボ) スプリングパフ
 
-[https://amzn.asia/d/0cL2mKWP](https://amzn.asia/d/0cL2mKWP)
+[https://www.amazon.co.jp/dp/B001AGOFFY?tag=imaimai04-22](https://www.amazon.co.jp/dp/B001AGOFFY?tag=imaimai04-22)
 
 整髪料です。ショートでパーマだと、カールを出そうと思うと事前に濡らすなり、グリースを水と混ぜたりする必要があるんですが、これは髪を整えてドライした後、あわあわを髪にど〜んすると水分と保湿と整髪を同時にやってくれます！！くるくるだしすぐ乾いてぼやけたりしない！！最高です。
 
@@ -153,7 +155,7 @@ tags:
 
 ### HOKA ボンダイ9
 
-[https://www.hoka.com/jp/bondi-9/1162011.html](https://www.hoka.com/jp/bondi-9/1162011.html)
+[https://www.amazon.co.jp/dp/B0DT3M9T5P?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0DT3M9T5P?tag=imaimai04-22)
 
 散歩大好きだけど足がすぐ疲れてしまうので買った。ただ高いのでくびれるたびにこの値段を買うのは難しい😭
 
@@ -161,7 +163,7 @@ tags:
 
 ### Allbirds Tree Dasher Relay
 
-[https://amzn.asia/d/06f4jwCj](https://amzn.asia/d/06f4jwCj)
+[https://www.amazon.co.jp/dp/B0DQBH9C9K?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0DQBH9C9K?tag=imaimai04-22)
 
 公式サイトが閉じていたのでAmazonを。
 
