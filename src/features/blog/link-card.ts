@@ -10,12 +10,15 @@ export interface LinkCard {
 export type LinkCards = Readonly<Record<string, LinkCard>>;
 
 const STANDALONE_URL = /^https?:\/\/\S+$/u;
+const SELF_LINK = /^\[(https?:\/\/[^\s\]]+)\]\(\1\)$/u;
 const FENCE = /^\s*(?:```|~~~)/u;
 
 /**
  * The URLs that stand alone on a line of `markdown`, outside code blocks, in
  * the order they first appear. A post writes a link it wants as a card this
  * way, and @void/md renders such a line as a paragraph holding only the link.
+ * A link whose text is its own URL, which a rich editor writes in place of a
+ * bare one, renders the same paragraph, so it counts too.
  */
 export function findStandaloneUrls(markdown: string): string[] {
   const urls = new Set<string>();
@@ -26,7 +29,10 @@ export function findStandaloneUrls(markdown: string): string[] {
       continue;
     }
     const trimmed = line.trim();
-    if (!isInFence && STANDALONE_URL.test(trimmed)) urls.add(trimmed);
+    if (isInFence) continue;
+    if (STANDALONE_URL.test(trimmed)) urls.add(trimmed);
+    const selfLink = SELF_LINK.exec(trimmed)?.[1];
+    if (selfLink) urls.add(selfLink);
   }
   return [...urls];
 }

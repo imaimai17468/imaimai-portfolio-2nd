@@ -18,6 +18,16 @@ describe(findStandaloneUrls, () => {
     ]);
   });
 
+  it("should find a link whose text is its own URL, as an editor writes one", () => {
+    const markdown = [
+      "[https://example.com/a](https://example.com/a)",
+      "[商品](https://example.com/b)",
+      "[https://example.com/c](https://example.com/d)",
+      "### [https://example.com/e](https://example.com/e)",
+    ].join("\n");
+    expect(findStandaloneUrls(markdown)).toEqual(["https://example.com/a"]);
+  });
+
   it("should skip a URL inside a code block", () => {
     const markdown = [
       "```bash",
