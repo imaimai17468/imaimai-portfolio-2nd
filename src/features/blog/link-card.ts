@@ -37,6 +37,20 @@ export function findStandaloneUrls(markdown: string): string[] {
   return [...urls];
 }
 
+const CHARSET = /charset\s*=\s*["']?([\w-]+)/iu;
+
+/**
+ * The character set a page is written in: the one its `Content-Type` header
+ * names, else the one a meta tag near the top of `head` names, else UTF-8.
+ * Some shops still serve EUC-JP or Shift_JIS, which read as UTF-8 come out
+ * garbled.
+ */
+export function pageCharset(contentType: string | null, head: string): string {
+  const charset =
+    CHARSET.exec(contentType ?? "")?.[1] ?? CHARSET.exec(head)?.[1];
+  return (charset ?? "utf-8").toLowerCase();
+}
+
 const ENTITIES: Readonly<Record<string, string>> = {
   amp: "&",
   apos: "'",
