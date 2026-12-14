@@ -98,6 +98,10 @@ const TITLE_TAG = /<title[^>]*>([^<]*)<\/title>/iu;
  * against the page, and `og:site_name` (or the host). A page with no title at
  * all gives no card, so its link stays a plain link.
  */
+// Amazon's product pages carry no OGP image; the product photo is the
+// full-size image named on the page's main picture.
+const PRODUCT_IMAGE = /data-old-hires="(https:[^"]+)"/u;
+
 export function readLinkCard(
   html: string,
   pageUrl: string
@@ -108,7 +112,10 @@ export function readLinkCard(
     tags.get("twitter:title") ||
     decodeEntities(TITLE_TAG.exec(html)?.[1] ?? "").trim();
   if (!title) return undefined;
-  const imagePath = tags.get("og:image") || tags.get("twitter:image");
+  const imagePath =
+    tags.get("og:image") ||
+    tags.get("twitter:image") ||
+    PRODUCT_IMAGE.exec(html)?.[1];
   const image = imagePath ? new URL(imagePath, pageUrl).href : undefined;
   return {
     description: tags.get("og:description") || tags.get("description") || "",

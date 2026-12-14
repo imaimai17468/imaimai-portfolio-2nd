@@ -72,6 +72,14 @@ describe(readLinkCard, () => {
     expect(readLinkCard(html, page)?.image).toBeUndefined();
   });
 
+  it("should take a product page's main image where it has no OGP image", () => {
+    const html = `<title>商品</title>
+      <img id="landingImage" data-old-hires="https://m.media-amazon.com/images/I/a.jpg" src="https://m.media-amazon.com/images/I/a-small.jpg">`;
+    expect(readLinkCard(html, page)?.image).toBe(
+      "https://m.media-amazon.com/images/I/a.jpg"
+    );
+  });
+
   it("should give no card for a page without a title", () => {
     expect(readLinkCard("<p>no head</p>", page)).toBeUndefined();
   });
