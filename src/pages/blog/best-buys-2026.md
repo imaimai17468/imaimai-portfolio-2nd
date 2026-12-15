@@ -1,12 +1,16 @@
 ---
+
 title: 買ってよかった森羅万象2026
 date: 2026-12-10
 tags:
-  - 雑記
----
-この記事にはアフィリエイト広告を含みます。Amazonのアソシエイトとして、imaimai17468は適格販売により収入を得ています。{.caption}
 
-買ってよかった森羅万象書きます。森羅万象なので、旅行やイベントなど形を持たないものを含みます。
+- 雑記
+
+---
+
+買ってよかった森羅万象書きます。
+
+この記事にはアフィリエイト広告を含みます。キーボードやロボットを作る足しにしたくて、初めてやってみた。Amazonのアソシエイトとして、imaimai17468は適格販売により収入を得ています。
 
 ## ガジェット・技術系
 
@@ -18,7 +22,7 @@ tags:
 
 なお充電は全然進まない。首の皮を繋ぎ止めるぐらいしかパワーがないが、家に帰るまでに持てばいいので全く問題ない。最悪[情弱バッテリー](https://chargespot.jp/)を使うのを私は厭わない。重いバッテリーが特に気にならないならAnkerのでっかいのがいいと思うが、私はこれでいい。
 
-### Xiaomi 電動ドライバー & Xiaomi Mijia 24in1 電動精密ドライバー
+### Xiaomi 電動ドライバー & Xiaomi Mijia 24in1 電動精密ドライバー
 
 [https://www.amazon.co.jp/dp/B09JP9H1YW?tag=imaimai04-22](https://www.amazon.co.jp/dp/B09JP9H1YW?tag=imaimai04-22)
 
@@ -26,13 +30,13 @@ tags:
 
 い、いやいや、シャオミのドライバーて（笑）、マキタのでええやん（笑）
 
-私は冷笑していた。でも考えてみれば、別にDIYをするわけでもなく、とりあえずパッと出せてパッと使えて電動ならなんでもよく、見た目も整っていたので買ってみたら思った以上に故障などもなく使えている。見た目や置く場所を気にしないならマキタを買うと思うが、私はこれでいい2
+私は冷笑していた。でも考えてみれば、別にDIYをするわけでもなく、とりあえずパッと出せてパッと使えて電動ならなんでもよく、見た目も整っていたので買ってみたら思った以上にトルクもあり、故障などもなく使えている。見た目や置く場所を気にしないならマキタを買うと思うが、私はこれでいい2
 
 ### Fanttik T1 Max はんだごて
 
 [https://www.amazon.co.jp/dp/B0D41ZMDPD?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0D41ZMDPD?tag=imaimai04-22)
 
-コードレスのおしゃれなやつのがあるの知っていた。友人に電子工作系を渡してしまったかつハードウェアをやりたくなったので改めてはんだごてを購入。
+コードレスのおしゃれなやつがあるのは知っていた。友人に電子工作系を渡してしまったかつハードウェアをやりたくなったので改めてはんだごてを購入。
 
 あまりにも加熱が早すぎる。こんなに早く人類は熱を得ていいのか。素晴らしい。ハンダも問題なくやりやすい。
 
@@ -40,13 +44,21 @@ tags:
 
 [https://www.amazon.co.jp/dp/B000AQQFMG?tag=imaimai04-22](https://www.amazon.co.jp/dp/B000AQQFMG?tag=imaimai04-22)
 
-### ENGINEER 精密圧着ペンチ PA-24
+はんだごてについてきたスポンジがあまりにも貧弱だったので購入。こて先クリーナーはこの金属たわしみたいなやつに限る。ちゃんと拭ってくれるしこて先の温度も下がらない！！
+
+あとしゃこしゃこするの楽しい。でも間違って床に落としたりしたらハンダかすが床に撒き散らされて終わる。
+
+### ENGINEER 精密圧着ペンチ & ラジオペンチ & ニッパー
 
 [https://www.amazon.co.jp/dp/B0BG5755B8?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0BG5755B8?tag=imaimai04-22)
 
-### ENGINEER ラジオペンチ穴付 160mm PR-36
-
 [https://www.amazon.co.jp/dp/B001YHLPUC?tag=imaimai04-22](https://www.amazon.co.jp/dp/B001YHLPUC?tag=imaimai04-22)
+
+[https://www.amazon.co.jp/dp/B000TGJSWG?tag=imaimai04-22](https://www.amazon.co.jp/dp/B000TGJSWG?tag=imaimai04-22)
+
+高専で買わされる工具がENGINEERだったのだが、体験があまりにも良すぎてこれしか使ってない。握り心地とグリップがよい、そして性能もちゃんとある。ただちょっと高い。
+
+ただ圧着ペンチなんかは金かけた方がいい。変なの買うとかしめるの下手になってスカスカになってしまうことがあるので。
 
 ### Bambu Lab P2S Combo
 
@@ -58,12 +70,17 @@ tags:
 
 [https://www.amazon.co.jp/dp/B0CDH4H4WP?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0CDH4H4WP?tag=imaimai04-22)
 
+フィラメントってこんな綺麗に印刷できるようになったんか。マットだと積層痕も目立ちづらく、普通のプラ製品の雰囲気を出せる。個人山崎実業をやろう。
+
 ### 3Dプリンター フィラメント 真空収納袋
 
 [https://www.amazon.co.jp/dp/B0HG9QWFMY?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0HG9QWFMY?tag=imaimai04-22)
 
-### はくいきしろい様のステッカー  
+AMS2から溢れてしまったフィラメントをどうやって保存しよう…と思って買った。同時に使うわけではないので箱型である必要はないかなと思って。
 
+何にしてもちょっとずつ湿気ってくとは思うので、真空かつ遮光などもできて良い。逆におすすめの保管方法があれば知りたいので教えてください🙇
+
+### はくいきしろい様のステッカー
 
 [https://m-hz.net/?mode=cate&cbid=2576149&csid=0&sort=n](https://m-hz.net/?mode=cate&cbid=2576149&csid=0&sort=n)
 
@@ -73,25 +90,37 @@ tags:
 
 [https://www.amazon.co.jp/dp/B0GX5J97YV?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0GX5J97YV?tag=imaimai04-22)
 
+これが照明にもプロジェクターにもスピーカーにもなる。明るくてもめっちゃ綺麗に見える。ベッドルームに置いたので、ゴロゴロしながら良い音響で映画見れて良い。
+
 ### iFace BeBling Wave MagSafe対応 スマホリング
 
 [https://www.amazon.co.jp/dp/B0DM9MMBH1?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0DM9MMBH1?tag=imaimai04-22)
+
+可愛くて買った。まぁスマホリングだが、デザインが光沢かつ滑らかにうねっている感じで好みだった。
 
 ### UGREEN Nexode Pro 充電器 160W
 
 [https://www.amazon.co.jp/dp/B0CCVPB4PC?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0CCVPB4PC?tag=imaimai04-22)
 
+デカすぎず、かつ弱くないやつを探して買った。自分の中では一番ちょうど良い充電器。これより小さいと100Wくらいになってしまうし、これより強いと流石に重い。
+
 ### Anker PowerLine III Flow USB-C & USB-C ケーブル
 
 [https://www.amazon.co.jp/dp/B093L6298K?tag=imaimai04-22](https://www.amazon.co.jp/dp/B093L6298K?tag=imaimai04-22)
+
+充電ケーブルはこれ。
 
 ### にじさんじ × ふもコレ キーボード アンジュ・カトリーナ
 
 [https://www.fumo-collection.com/products/fumocollection-keyboard-92-njsj-angekatrina?variant=50562314273067](https://www.fumo-collection.com/products/fumocollection-keyboard-92-njsj-angekatrina?variant=50562314273067)
 
+推し活
+
 ### にじさんじ × ふもコレ ゲーミングマウスパッド アンジュ・カトリーナ 2XL
 
 [https://www.fumo-collection.com/products/fumocollection-mousepad-njsj-angekatrina-2xl](https://www.fumo-collection.com/products/fumocollection-mousepad-njsj-angekatrina-2xl)
+
+推し活2
 
 ## 食べ物
 
@@ -111,19 +140,29 @@ tags:
 
 [https://kiya-hamono.jp/products/3162503180?variant=45094505611442](https://kiya-hamono.jp/products/3162503180?variant=45094505611442)
 
-いい包丁を一本は持っておきたかったので購入。こいつがあれば大体なんでも切れる。砥石があれば自分で研ぎ直せるので切れ味に困ることはない。後持ち手かっこいい。
+いい包丁を一本は持っておきたかったので購入。こいつがあれば大体なんでも切れる。砥石があれば自分で研ぎ直せるので切れ味に困ることはない。あと持ち手かっこいい。
 
 ### フィスラー フライパン カターニャ 24cm
 
 [https://www.amazon.co.jp/dp/B00940JW9M?tag=imaimai04-22](https://www.amazon.co.jp/dp/B00940JW9M?tag=imaimai04-22)
 
+ステンレスフライパンが欲しくて！好きなイタリア料理動画の画角と同じ視点が見れる。熱伝導性が高く、ステンレスなのにとっても熱くなりづらくて料理が楽しい。
+
+これでパスタマスターになるんや！
+
 ### オークス レイエ 計量みそマドラー
 
 [https://www.amazon.co.jp/dp/B0086BGQEY?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0086BGQEY?tag=imaimai04-22)
 
+こいつを味噌にぶち込んで、鍋でガシャガシャしてたら簡単に味噌がとける。楽。
+
 ### Xiaomi ポータブルブレンダー
 
 [https://www.amazon.co.jp/dp/B0F741RXNH?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F741RXNH?tag=imaimai04-22)
+
+地味にダイエットで役に立った。これでプロテインを作るとスムージーみたいになってめっちゃ美味い。それにバナナとかストロベリーとか入れてもいい。
+
+パワーに対して小さく、蓋付きコップぐらいの洗う手間なので普通のミキサーより楽。
 
 ## ぬいぐるみ
 
@@ -163,13 +202,17 @@ tags:
 
 [https://www.amazon.co.jp/dp/B0F7WVH3Y3?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F7WVH3Y3?tag=imaimai04-22)
 
+パーマして髪も染めたので買った。匂いが好き。パッケージも好き。
+
 ### Maison Margiela レプリカ オードトワレ レイジーサンデー モーニング
 
 [https://www.amazon.co.jp/dp/B0814SJVCW?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0814SJVCW?tag=imaimai04-22)
 
+でかいのは高いのでこっちを買った。匂いはもう名前の通り。昼寝したくなる。いい匂い。
+
 ### 眉毛サロン
 
-いやいや（笑）、眉毛なんて噛み切る時に整えてもらってますて（笑）
+いやいや（笑）、眉毛なんて髪切る時に整えてもらってますて（笑）
 
 私は冷笑していた。眉毛の形って変えられるんだな。俺はへの字みたいな優しさ眉毛で一生を生きていくと思っていたが、いい感じに真っ直ぐのキリッとしたやつにしてくれた。すごい。
 
@@ -187,13 +230,19 @@ tags:
 
 [https://www.amazon.co.jp/dp/B088LHY318?tag=imaimai04-22](https://www.amazon.co.jp/dp/B088LHY318?tag=imaimai04-22)
 
+元気になれる謎の白い粉。筋肉のエネルギー源になるATPをすばやく再合成してくれるらしい。最近の研究で脳にも効くみたいなのを見た。こんな効果のくせにデメリットないらしい。なんだこいつ。プロテインとかと混ぜて飲んでる。
+
 ### グロング BCAA
 
 [https://www.amazon.co.jp/dp/B07VH32S99?tag=imaimai04-22](https://www.amazon.co.jp/dp/B07VH32S99?tag=imaimai04-22)
 
+筋トレ前に飲むやつ。筋肉へのエネルギー補給のため。
+
 ### BARWING 可変式ダンベル
 
 [https://www.amazon.co.jp/dp/B0FD9WTHVT?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0FD9WTHVT?tag=imaimai04-22)
+
+ガチャガチャ変えて荷重変えれるの楽しい！！家で筋トレできるようにしたくて買った。
 
 ## 身につけるもの
 
@@ -207,9 +256,9 @@ tags:
 
 [https://menu.starbucks.co.jp/4524785638303](https://menu.starbucks.co.jp/4524785638303)
 
-柄に一目惚れ。オーバーサイズみなのでショートパンツと合う。
+柄に一目惚れ。オーバーサイズ気味なのでショートパンツと合う。
 
-### UNIQLO U ブラッシュドジャージーワイドパンツ
+### UNIQLO U ブラッシュドジャージーワイドパンツ
 
 [https://www.uniqlo.com/jp/ja/products/E487257-000/00?colorDisplayCode=09&sizeDisplayCode=004](https://www.uniqlo.com/jp/ja/products/E487257-000/00?colorDisplayCode=09&sizeDisplayCode=004)
 
@@ -227,33 +276,37 @@ tags:
 
 [https://www.uniqlo.com/jp/ja/products/E482522-000/00?colorDisplayCode=07&sizeDisplayCode=004](https://www.uniqlo.com/jp/ja/products/E482522-000/00?colorDisplayCode=07&sizeDisplayCode=004)
 
+夏はこれしか着てない。エアリズムってペラペラの肌着の印象があるが、これはちゃんと厚みがあって、かつ通気性が抜群。乾きやすい。肌触りもいい。最強。
+
 ### UNIQLO ドレープシャツ
 
 [https://www.uniqlo.com/jp/ja/products/E488801-000/00?colorDisplayCode=39&sizeDisplayCode=004](https://www.uniqlo.com/jp/ja/products/E488801-000/00?colorDisplayCode=39&sizeDisplayCode=004)
+
+茶色が好き。光に当たるとテラテラ光って、肌触りもいい。感触が高級。ジャケットとかととても合う。
 
 ### UNIQLO ジャージーテーラードジャケット
 
 [https://www.uniqlo.com/jp/ja/products/E489108-000/00?colorDisplayCode=09&sizeDisplayCode=004](https://www.uniqlo.com/jp/ja/products/E489108-000/00?colorDisplayCode=09&sizeDisplayCode=004)
 
+☝️と同じ。質が良い。
+
 ### 金子眼鏡の金属フレームのやつ
 
 [https://www.kaneko-optical.co.jp/en/](https://www.kaneko-optical.co.jp/en/)
 
-高い。ただ一生物の眼鏡を持っておきたく。なお度は入っておらずおしゃれようの眼鏡。線が細くぼったりしない。
+高い。ただ一生物の眼鏡を持っておきたく。なお度は入っておらずおしゃれ用の眼鏡。線が細くぼってりしない。
 
 ### HOKA ボンダイ9
 
 [https://www.amazon.co.jp/dp/B0DT3M9T5P?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0DT3M9T5P?tag=imaimai04-22)
 
-散歩大好きだけど足がすぐ疲れてしまうので買った。ただ高いのでくびれるたびにこの値段を買うのは難しい😭
+散歩大好きだけど足がすぐ疲れてしまうので買った。ただ高いのでくたびれるたびにこの値段で買うのは難しい😭
 
-本当に疲れない。これ履いてたら一生歩ける。
+本当に疲れない。別にYouTubeのステマみたいに一生履けるとは言わないが、これまで履いた靴で一番疲れない。1時間くらいならゆうに歩ける。
 
 ### Allbirds Tree Dasher Relay
 
 [https://www.amazon.co.jp/dp/B0DQBH9C9K?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0DQBH9C9K?tag=imaimai04-22)
-
-公式サイトが閉じていたのでAmazonを。
 
 ボンダイ9が高いなとなってしまったので買ったのがこれ。ボンダイ9ほどソールは厚くないが簡単に履けて同様に疲れない。あと丸ごと水で洗えるのも良い。見た目は最初スリッパかな？笑と思っていたが、慣れてきたらシンプルでいいじゃんになった。
 
@@ -261,17 +314,25 @@ tags:
 
 [https://www.amazon.co.jp/dp/B01HD6R8KS?tag=imaimai04-22](https://www.amazon.co.jp/dp/B01HD6R8KS?tag=imaimai04-22)
 
+雨用のスニーカーが欲しくて。Salomon特有のライン？もカッコよくてゴツくて良い。
+
 ### ユナイテッドアスレ 4.1オンス ドライアスレチック Tシャツ 590001
 
 [https://www.amazon.co.jp/dp/B00E92EZM4?tag=imaimai04-22](https://www.amazon.co.jp/dp/B00E92EZM4?tag=imaimai04-22)
+
+コスパ最強部屋着。外に着てくにはルーズすぎるが、持ってる服で一番通気性が良い。適当に洗える。安い。
 
 ### ドッペルギャンガー バックパックメッシュサポーター
 
 [https://www.amazon.co.jp/dp/B0F6BTD7DM?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F6BTD7DM?tag=imaimai04-22)
 
+夏にリュック背負う時に背中が蒸れるので買った。正直肩のはいらない。
+
 ### ハミルトン ジャズマスター オープンハート オート H32705121
 
 [https://www.amazon.co.jp/dp/B07K2WFK1Q?tag=imaimai04-22](https://www.amazon.co.jp/dp/B07K2WFK1Q?tag=imaimai04-22)
+
+時計欲しくて！かっこいい！
 
 ## 車
 
@@ -279,15 +340,21 @@ tags:
 
 [https://toyota.jp/crownsport/](https://toyota.jp/crownsport/)
 
+田舎に移住したので車が必要になった。見た目に一目惚れしてこれにした。
+
 ## 日用品
 
 ### 激落ちくん 除菌ウェットシート
 
 [https://www.amazon.co.jp/dp/B00M6R5X52?tag=imaimai04-22](https://www.amazon.co.jp/dp/B00M6R5X52?tag=imaimai04-22)
 
+キッチンの掃除がめっちゃ楽になる。アルコールのウェットティッシュより圧倒的にこっちの方が落ちる。何が違うんだ。本当におすすめ。
+
 ### 山崎実業 フィルムフック マグネット マウスウォッシュタンブラー tower
 
 [https://www.amazon.co.jp/dp/B0F8Q9W8NZ?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F8Q9W8NZ?tag=imaimai04-22)
+
+コップのスペースを減らしたい、浮かしたくて買った。デザインもシンプルでいい。吸着も強いので一回も脱落とかはしてない。
 
 ## 音楽
 
@@ -295,6 +362,14 @@ tags:
 
 [https://www.amazon.co.jp/dp/B0FWCX4VSF?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0FWCX4VSF?tag=imaimai04-22)
 
+レコード出ると思わなくて見た瞬間買った。ジャケットが良い。
+
 ### ヤマハ デジタルサックス YDS-120
 
 [https://www.amazon.co.jp/dp/B0C3CSGQNB?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0C3CSGQNB?tag=imaimai04-22)
+
+音楽をやってみたくて。見た目めっちゃかっこいい。なおまだ全然吹けない。
+
+## おわりに
+
+いろんな分野に手を出した良い一年でした！来年もいっぱい買うぞ！
