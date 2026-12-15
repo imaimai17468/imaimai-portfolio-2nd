@@ -72,6 +72,13 @@ describe(readLinkCard, () => {
     expect(readLinkCard(html, page)?.image).toBeUndefined();
   });
 
+  it("should prefer the secure URL a page gives beside an http image", () => {
+    const html = `<meta property="og:title" content="t">
+      <meta property="og:image" content="http://shop.example/a.jpg">
+      <meta property="og:image:secure_url" content="https://shop.example/a.jpg">`;
+    expect(readLinkCard(html, page)?.image).toBe("https://shop.example/a.jpg");
+  });
+
   it("should take a product page's main image where it has no OGP image", () => {
     const html = `<title>商品</title>
       <img id="landingImage" data-old-hires="https://m.media-amazon.com/images/I/a.jpg" src="https://m.media-amazon.com/images/I/a-small.jpg">`;

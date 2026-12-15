@@ -113,6 +113,7 @@ export function readLinkCard(
     decodeEntities(TITLE_TAG.exec(html)?.[1] ?? "").trim();
   if (!title) return undefined;
   const imagePath =
+    tags.get("og:image:secure_url") ||
     tags.get("og:image") ||
     tags.get("twitter:image") ||
     PRODUCT_IMAGE.exec(html)?.[1];
