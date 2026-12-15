@@ -13,6 +13,7 @@ import path from "node:path";
 import {
   findStandaloneUrls,
   type LinkCard,
+  pageCharset,
   readLinkCard,
 } from "../src/features/blog/link-card.ts";
 
@@ -38,7 +39,11 @@ async function fetchCard(url: string): Promise<LinkCard | undefined> {
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return readLinkCard(await response.text(), response.url || url);
+  const bytes = await response.arrayBuffer();
+  const head = new TextDecoder("latin1").decode(bytes.slice(0, 4096));
+  const charset = pageCharset(response.headers.get("content-type"), head);
+  const html = new TextDecoder(charset).decode(bytes);
+  return readLinkCard(html, response.url || url);
 }
 
 const files = (await readdir(POSTS_DIR)).filter((file) => file.endsWith(".md"));
