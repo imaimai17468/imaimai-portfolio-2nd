@@ -36,11 +36,31 @@ tags:
 
 あまりにも加熱が早すぎる。こんなに早く人類は熱を得ていいのか。素晴らしい。ハンダも問題なくやりやすい。
 
+### 白光(HAKKO) こて先クリーナー 599B-01
+
+[https://www.amazon.co.jp/dp/B000AQQFMG?tag=imaimai04-22](https://www.amazon.co.jp/dp/B000AQQFMG?tag=imaimai04-22)
+
+### ENGINEER 精密圧着ペンチ PA-24
+
+[https://www.amazon.co.jp/dp/B0BG5755B8?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0BG5755B8?tag=imaimai04-22)
+
+### ENGINEER ラジオペンチ穴付 160mm PR-36
+
+[https://www.amazon.co.jp/dp/B001YHLPUC?tag=imaimai04-22](https://www.amazon.co.jp/dp/B001YHLPUC?tag=imaimai04-22)
+
 ### Bambu Lab P2S Combo
 
 [https://www.amazon.co.jp/dp/B0FT818HCH?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0FT818HCH?tag=imaimai04-22)
 
 3Dプリンターも後輩に譲ってしまったのだが、ハードウェアをやりたくなったので、改めて友人から有償にて貰い受けた。最高。印刷ってこんなに早くなったんですか。AMS 2 proが最高すぎる、こんな簡単にフィラメント管理できるようになったんですね。ロボットの筐体をガンガン作っていきたい。
+
+### Bambu Lab PLA マット フィラメント
+
+[https://www.amazon.co.jp/dp/B0CDH4H4WP?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0CDH4H4WP?tag=imaimai04-22)
+
+### 3Dプリンター フィラメント 真空収納袋
+
+[https://www.amazon.co.jp/dp/B0HG9QWFMY?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0HG9QWFMY?tag=imaimai04-22)
 
 ### はくいきしろい様のステッカー  
 
@@ -48,6 +68,30 @@ tags:
 [https://m-hz.net/?mode=cate&cbid=2576149&csid=0&sort=n](https://m-hz.net/?mode=cate&cbid=2576149&csid=0&sort=n)
 
 自分のPCに貼ってあるので一応ここに。PCに直接油絵の具を載せたような感じに見える。光沢もあって可愛い。
+
+### Aladdin X3 プロジェクター
+
+[https://www.amazon.co.jp/dp/B0GX5J97YV?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0GX5J97YV?tag=imaimai04-22)
+
+### iFace BeBling Wave MagSafe対応 スマホリング
+
+[https://www.amazon.co.jp/dp/B0DM9MMBH1?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0DM9MMBH1?tag=imaimai04-22)
+
+### UGREEN Nexode Pro 充電器 160W
+
+[https://www.amazon.co.jp/dp/B0CCVPB4PC?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0CCVPB4PC?tag=imaimai04-22)
+
+### Anker PowerLine III Flow USB-C & USB-C ケーブル
+
+[https://www.amazon.co.jp/dp/B093L6298K?tag=imaimai04-22](https://www.amazon.co.jp/dp/B093L6298K?tag=imaimai04-22)
+
+### にじさんじ × ふもコレ キーボード アンジュ・カトリーナ
+
+[https://www.fumo-collection.com/products/fumocollection-keyboard-92-njsj-angekatrina?variant=50562314273067](https://www.fumo-collection.com/products/fumocollection-keyboard-92-njsj-angekatrina?variant=50562314273067)
+
+### にじさんじ × ふもコレ ゲーミングマウスパッド アンジュ・カトリーナ 2XL
+
+[https://www.fumo-collection.com/products/fumocollection-mousepad-njsj-angekatrina-2xl](https://www.fumo-collection.com/products/fumocollection-mousepad-njsj-angekatrina-2xl)
 
 ## 食べ物
 
@@ -68,6 +112,18 @@ tags:
 [https://kiya-hamono.jp/products/3162503180?variant=45094505611442](https://kiya-hamono.jp/products/3162503180?variant=45094505611442)
 
 いい包丁を一本は持っておきたかったので購入。こいつがあれば大体なんでも切れる。砥石があれば自分で研ぎ直せるので切れ味に困ることはない。後持ち手かっこいい。
+
+### フィスラー フライパン カターニャ 24cm
+
+[https://www.amazon.co.jp/dp/B00940JW9M?tag=imaimai04-22](https://www.amazon.co.jp/dp/B00940JW9M?tag=imaimai04-22)
+
+### オークス レイエ 計量みそマドラー
+
+[https://www.amazon.co.jp/dp/B0086BGQEY?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0086BGQEY?tag=imaimai04-22)
+
+### Xiaomi ポータブルブレンダー
+
+[https://www.amazon.co.jp/dp/B0F741RXNH?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F741RXNH?tag=imaimai04-22)
 
 ## ぬいぐるみ
 
@@ -103,6 +159,14 @@ tags:
 
 整髪料です。ショートでパーマだと、カールを出そうと思うと事前に濡らすなり、グリースを水と混ぜたりする必要があるんですが、これは髪を整えてドライした後、あわあわを髪にど〜んすると水分と保湿と整髪を同時にやってくれます！！くるくるだしすぐ乾いてぼやけたりしない！！最高です。
 
+### NILE スタイリングオイル グラビティウェット
+
+[https://www.amazon.co.jp/dp/B0F7WVH3Y3?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F7WVH3Y3?tag=imaimai04-22)
+
+### Maison Margiela レプリカ オードトワレ レイジーサンデー モーニング
+
+[https://www.amazon.co.jp/dp/B0814SJVCW?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0814SJVCW?tag=imaimai04-22)
+
 ### 眉毛サロン
 
 いやいや（笑）、眉毛なんて噛み切る時に整えてもらってますて（笑）
@@ -118,6 +182,18 @@ tags:
 [https://sizu.me/imaimai17468/posts/7c58d71rk2w6](https://sizu.me/imaimai17468/posts/7c58d71rk2w6)
 
 詳しくはこの記事で。高かった。みんなは回数券系でいいと思う。でも20kg痩せたのはでかいし、ジムのフリーウェイトエリアに行きやすくなったのもでかい。本当におすすめ。そこまで太っておらず、ジムにもすでに行ってる人は、フリーウェイトのやりかただけ教えてもらいにいくとかでも良いと思う。
+
+### ハルクファクター クレアチン モノハイドレート
+
+[https://www.amazon.co.jp/dp/B088LHY318?tag=imaimai04-22](https://www.amazon.co.jp/dp/B088LHY318?tag=imaimai04-22)
+
+### グロング BCAA
+
+[https://www.amazon.co.jp/dp/B07VH32S99?tag=imaimai04-22](https://www.amazon.co.jp/dp/B07VH32S99?tag=imaimai04-22)
+
+### BARWING 可変式ダンベル
+
+[https://www.amazon.co.jp/dp/B0FD9WTHVT?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0FD9WTHVT?tag=imaimai04-22)
 
 ## 身につけるもの
 
@@ -147,6 +223,18 @@ tags:
 
 短い丈でシルエットが大きめ、なのに軽く簡単に羽織れる。色味もサイズ感も自分にぴったりだったため。
 
+### UNIQLO エアリズムコットンクルーネックT
+
+[https://www.uniqlo.com/jp/ja/products/E482522-000/00?colorDisplayCode=07&sizeDisplayCode=004](https://www.uniqlo.com/jp/ja/products/E482522-000/00?colorDisplayCode=07&sizeDisplayCode=004)
+
+### UNIQLO ドレープシャツ
+
+[https://www.uniqlo.com/jp/ja/products/E488801-000/00?colorDisplayCode=39&sizeDisplayCode=004](https://www.uniqlo.com/jp/ja/products/E488801-000/00?colorDisplayCode=39&sizeDisplayCode=004)
+
+### UNIQLO ジャージーテーラードジャケット
+
+[https://www.uniqlo.com/jp/ja/products/E489108-000/00?colorDisplayCode=09&sizeDisplayCode=004](https://www.uniqlo.com/jp/ja/products/E489108-000/00?colorDisplayCode=09&sizeDisplayCode=004)
+
 ### 金子眼鏡の金属フレームのやつ
 
 [https://www.kaneko-optical.co.jp/en/](https://www.kaneko-optical.co.jp/en/)
@@ -169,3 +257,44 @@ tags:
 
 ボンダイ9が高いなとなってしまったので買ったのがこれ。ボンダイ9ほどソールは厚くないが簡単に履けて同様に疲れない。あと丸ごと水で洗えるのも良い。見た目は最初スリッパかな？笑と思っていたが、慣れてきたらシンプルでいいじゃんになった。
 
+### サロモン XA PRO 3D GORE-TEX
+
+[https://www.amazon.co.jp/dp/B01HD6R8KS?tag=imaimai04-22](https://www.amazon.co.jp/dp/B01HD6R8KS?tag=imaimai04-22)
+
+### ユナイテッドアスレ 4.1オンス ドライアスレチック Tシャツ 590001
+
+[https://www.amazon.co.jp/dp/B00E92EZM4?tag=imaimai04-22](https://www.amazon.co.jp/dp/B00E92EZM4?tag=imaimai04-22)
+
+### ドッペルギャンガー バックパックメッシュサポーター
+
+[https://www.amazon.co.jp/dp/B0F6BTD7DM?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F6BTD7DM?tag=imaimai04-22)
+
+### ハミルトン ジャズマスター オープンハート オート H32705121
+
+[https://www.amazon.co.jp/dp/B07K2WFK1Q?tag=imaimai04-22](https://www.amazon.co.jp/dp/B07K2WFK1Q?tag=imaimai04-22)
+
+## 車
+
+### トヨタ クラウン（スポーツ）
+
+[https://toyota.jp/crownsport/](https://toyota.jp/crownsport/)
+
+## 日用品
+
+### 激落ちくん 除菌ウェットシート
+
+[https://www.amazon.co.jp/dp/B00M6R5X52?tag=imaimai04-22](https://www.amazon.co.jp/dp/B00M6R5X52?tag=imaimai04-22)
+
+### 山崎実業 フィルムフック マグネット マウスウォッシュタンブラー tower
+
+[https://www.amazon.co.jp/dp/B0F8Q9W8NZ?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0F8Q9W8NZ?tag=imaimai04-22)
+
+## 音楽
+
+### IRIS OUT / JANE DOE [Analog]
+
+[https://www.amazon.co.jp/dp/B0FWCX4VSF?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0FWCX4VSF?tag=imaimai04-22)
+
+### ヤマハ デジタルサックス YDS-120
+
+[https://www.amazon.co.jp/dp/B0C3CSGQNB?tag=imaimai04-22](https://www.amazon.co.jp/dp/B0C3CSGQNB?tag=imaimai04-22)
