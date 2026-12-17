@@ -28,7 +28,7 @@
     "three": "0.187.0"
   },
   "devDependencies": {
-    "@types/react": "^19.2.14",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.187.0",
     "@void/md": "1.13.1",
