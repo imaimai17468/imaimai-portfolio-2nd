@@ -6,7 +6,7 @@ runs:
   steps:
     # mise.toml is the one place the Node and pnpm versions are written.
     - name: Install the toolchain from mise.toml
-      uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
     # tsconfig.json extends .void/tsconfig.json, which `void prepare` writes
     # from the postinstall script, so the type check reads it after this step.
