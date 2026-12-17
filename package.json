@@ -13,6 +13,7 @@
     "format": "vp fmt --check .",
     "doctor": "react-doctor",
     "link-cards": "node scripts/link-cards.ts",
+    "analytics": "node scripts/analytics.entry.ts",
     "check": "pnpm run lint && pnpm run format && tsc --noEmit && pnpm test"
   },
   "dependencies": {
