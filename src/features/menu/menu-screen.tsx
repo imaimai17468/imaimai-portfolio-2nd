@@ -972,6 +972,8 @@ export function MenuScreen() {
                   type="button"
                   className="menu-main-item"
                   aria-current={isSelected ? "true" : undefined}
+                  aria-expanded={isSelected}
+                  aria-controls={`menu-sub-${item.id}`}
                   data-exit={isSelected ? leadExit.direction : undefined}
                   style={isSelected ? exitStyle(leadExit) : undefined}
                   onClick={() => goTo("main", index)}
@@ -983,6 +985,7 @@ export function MenuScreen() {
                   <span className="menu-main-label">{item.label}</span>
                 </button>
                 <div
+                  id={`menu-sub-${item.id}`}
                   className="menu-sub"
                   // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset would bring a border, padding and a legend this row of links has no use for
                   role="group"
