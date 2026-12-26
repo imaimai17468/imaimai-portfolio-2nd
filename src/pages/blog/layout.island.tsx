@@ -6,6 +6,9 @@ import { postHeadings, readPostMeta } from "@/features/blog/posts";
 // Void finds a page's islands by reading the specifier as written, and it
 // resolves a relative one but not the `@/` alias, so the islands are imported
 // by their relative path.
+import HeadingAnchors from "../../features/blog/heading-anchors" with {
+  island: "load",
+};
 import LinkCards from "../../features/blog/link-cards" with {
   island: "load",
 };
@@ -57,6 +60,7 @@ export default function BlogLayout({ children }: { children: ReactNode }) {
         <div className="void-md post-body">{children}</div>
       </article>
       {headings.length > 0 && <TocHighlight />}
+      <HeadingAnchors />
       <LinkCards />
       <MathBlocks />
       <MermaidBlocks />
