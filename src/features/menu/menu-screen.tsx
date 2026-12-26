@@ -12,6 +12,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import type { RouteUrl } from "void/routes";
+import { SITE_METADATA } from "@/domain/site-metadata";
 import {
   detectArrival,
   type ArrivalState,
@@ -929,6 +930,7 @@ export function MenuScreen() {
       data-scene-loading={isSceneLoading || undefined}
       data-scene-hero={sceneHeroId ? "" : undefined}
     >
+      <h1 className="visually-hidden">{SITE_METADATA.title}</h1>
       <div className="menu-board">
         <div className="menu-band" aria-hidden="true" />
         <nav
