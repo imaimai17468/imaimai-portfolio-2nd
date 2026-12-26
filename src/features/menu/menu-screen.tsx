@@ -12,6 +12,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import type { RouteUrl } from "void/routes";
+import { SITE_METADATA } from "@/domain/site-metadata";
 import {
   detectArrival,
   type ArrivalState,
@@ -929,6 +930,7 @@ export function MenuScreen() {
       data-scene-loading={isSceneLoading || undefined}
       data-scene-hero={sceneHeroId ? "" : undefined}
     >
+      <h1 className="visually-hidden">{SITE_METADATA.title}</h1>
       <div className="menu-board">
         <div className="menu-band" aria-hidden="true" />
         <nav
@@ -972,6 +974,8 @@ export function MenuScreen() {
                   type="button"
                   className="menu-main-item"
                   aria-current={isSelected ? "true" : undefined}
+                  aria-expanded={isSelected}
+                  aria-controls={`menu-sub-${item.id}`}
                   data-exit={isSelected ? leadExit.direction : undefined}
                   style={isSelected ? exitStyle(leadExit) : undefined}
                   onClick={() => goTo("main", index)}
@@ -983,6 +987,7 @@ export function MenuScreen() {
                   <span className="menu-main-label">{item.label}</span>
                 </button>
                 <div
+                  id={`menu-sub-${item.id}`}
                   className="menu-sub"
                   // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset would bring a border, padding and a legend this row of links has no use for
                   role="group"

@@ -79,6 +79,8 @@ React Compilerも有効にしています。
 
 ```mermaid
 flowchart TD
+    accTitle: サイト全体の構成
+    accDescr: React と TypeScript のコードを Vite+ と Void でビルドし、Cloudflare の Workers と静的アセットに載せる。Workers は SSR を行い、OGP 画像は Browser Run で生成する。ブラウザでは React の DOM、Three.js、Web Audio API が動く。
     Source["React / TypeScript"]
     Build["Vite+ / Void"]
 
@@ -126,6 +128,8 @@ Blender MCPを介してAIエージェントにPythonコードを実行させ、�
 
 ```mermaid
 flowchart TD
+    accTitle: Blender MCP による 3D モデル制作の流れ
+    accDescr: デザインと仕様を AI エージェントに渡し、エージェントが Blender MCP 経由で Python の bpy を実行して 3D モデルを作る。見た目を確かめ、直すところがあればエージェントに戻し、完成したら GLB に書き出す。
     Design["デザイン・仕様"]
     Agent["AIエージェント"]
     MCP["Blender MCP"]
@@ -182,6 +186,8 @@ Webアプリケーションに組み込むことを前提として、モデル�
 
 ```mermaid
 xychart-beta
+    accTitle: 主な 3D モデルのファイルサイズ
+    accDescr: 棒グラフ。製品 7.4 KB、GitHub 9.2 KB、プロフィール 13.2 KB、スイッチ 15.8 KB、電車 30.3 KB、パレット 37.8 KB、Sizu 58.7 KB、ブログ 86.5 KB。
     title "主な3Dモデルのファイルサイズ"
     x-axis ["製品", "GitHub", "プロフィール", "スイッチ", "電車", "パレット", "Sizu", "ブログ"]
     y-axis "ファイルサイズ（KB）" 0 --> 90
@@ -198,6 +204,8 @@ HTMLとCSSによるメニューを基盤とし、その上にThree.jsによる�
 
 ```mermaid
 flowchart TD
+    accTitle: DOM と Three.js の役割分担
+    accDescr: ユーザー入力でメニューの状態が変わり、その状態から HTML と CSS（レイアウト、ボタンとラベル、フォーカスとキーボード操作）と Three.js（3D モデル、ライティングと影、視覚効果）の両方を描く。3D モデルの座標はレイアウトに同期する。
     Input["ユーザー入力"]
     State["メニューの状態"]
 
@@ -247,6 +255,8 @@ camera.fov =
 
 ```mermaid
 flowchart LR
+    accTitle: DOM の座標から 3D モデルの位置への変換
+    accDescr: DOM 上の基準座標とスクロール位置からボード上の座標を求め、ワールド座標に変換して 3D モデルを置く。
     DOM["DOM上の基準座標"]
     Frame["スクロール位置"]
     Board["ボード上の座標"]
@@ -269,6 +279,8 @@ WebGPUが利用できない場合はWebGL 2バックエンドを利用し、そ�
 
 ```mermaid
 flowchart TD
+    accTitle: レンダラーの選び方
+    accDescr: WebGPU に対応していれば WebGPU で描く。対応していなければ WebGL 2 で描けるかを確かめ、描ければ WebGL 2、描けなければ HTML と CSS の 2D 表示にする。
     Start["レンダラー初期化"]
     GPU{"WebGPU対応"}
     GL{"WebGL 2で描画可能"}
@@ -293,6 +305,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: 色の受け渡し
+    accDescr: CSS の --piece-blue のトークンが HTML と CSS の色と Three.js のマテリアルの両方に使われ、GLB のマテリアル名 piece-blue がそのマテリアルに結び付く。
     GLB["GLB / piece-blue"]
     Token["CSS / --piece-blue"]
     DOM["HTML / CSS"]
@@ -368,6 +382,8 @@ f(d)=\frac{d}{1+0.55d}
 
 ```mermaid
 xychart-beta
+    accTitle: Rubber Banding による移動量の変化
+    accDescr: 折れ線グラフ。入力の移動量が 0 から 5 まで増えると、そのままなら実際の移動量も 0 から 5 まで増えるが、Rubber Banding では 0.65、0.95、1.13、1.25、1.33 と伸びが小さくなっていく。
     title "Rubber Bandingによる移動量の変化"
     x-axis "入力移動量" [0, 1, 2, 3, 4, 5]
     y-axis "実際の移動量" 0 --> 5
@@ -392,6 +408,8 @@ f(d)=\frac{1}{2}\operatorname{sgn}(d)
 
 ```mermaid
 xychart-beta
+    accTitle: Detent による移動量の変化
+    accDescr: 折れ線グラフ。中心からの距離が 0 から 0.5 まで増えるとき、変換後の距離は 0.028、0.096、0.199、0.335、0.5 と、中心の近くでは小さく、0.5 で元の距離に追いつく。
     title "Detentによる移動量の変化"
     x-axis "中心からの距離" [0, 0.1, 0.2, 0.3, 0.4, 0.5]
     y-axis "変換後の距離" 0 --> 0.5
@@ -409,6 +427,8 @@ Reactを利用しているからといって、すべての状態をReactのStat
 
 ```mermaid
 flowchart TD
+    accTitle: MenuScroller の状態の分け方
+    accDescr: ユーザー入力を MenuScroller が受け、連続的な状態と離散的な状態に分ける。連続的な状態は DOM への直接描画と Three.js の更新に、離散的な状態は React の state を通して React のレンダリングに使う。
     Input["ユーザー入力"]
     Scroller["MenuScroller"]
 
@@ -446,6 +466,8 @@ row.mainItem.style.transform = shiftTransform;
 
 ```mermaid
 xychart-beta
+    accTitle: シャドウマップの相対画素数
+    accDescr: 棒グラフ。High を 100 としたとき、Medium は 25、Low は 6.25。
     title "シャドウマップの相対画素数"
     x-axis ["High", "Medium", "Low"]
     y-axis "Highを100とした割合" 0 --> 100
@@ -508,6 +530,8 @@ source.loopEnd = range.end;
 
 ```mermaid
 flowchart LR
+    accTitle: ブログの記事が描かれる流れ
+    accDescr: Markdown をデプロイ時に HTML にする。ハイドレーションでメニューに戻るリンクが動き、ブラウザの待機中に Mermaid の図と KaTeX の数式を描く。
     MD["Markdown"]
     HTML["HTML（デプロイ時に生成）"]
     Back["メニューに戻るリンク"]
@@ -556,6 +580,8 @@ OGP画像の生成には `void/image` を利用しています。
 
 ```mermaid
 flowchart TD
+    accTitle: OGP 画像を返す流れ
+    accDescr: GET /og を受けて、キャッシュにあればキャッシュ済みの PNG を返す。なければ Browser Run で画像を生成し、成功すれば PNG を返してキャッシュし、失敗すれば静的な og.png へリダイレクトする。
     Request["GET /og"]
     Cache{"キャッシュに存在するか"}
     Return["キャッシュ済みPNG"]
@@ -584,6 +610,8 @@ flowchart TD
 
 ```mermaid
 flowchart LR
+    accTitle: OGP 画像に使うフォントの選び方
+    accDescr: タイトルと説明文の文字を Unicode Range と照らし合わせ、必要な WOFF2 だけを読み込んで OGP 画像を描く。
     Text["タイトル・説明文"]
     Unicode["Unicode Rangeとの照合"]
     Fonts["必要なWOFF2"]

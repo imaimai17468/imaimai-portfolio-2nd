@@ -170,6 +170,13 @@
   font-weight: var(--font-weight-blog-body);
 }
 
+/* A code block's language label sits on the code theme's own background,
+   which in the dark scheme is lighter than the page, so the muted text alone
+   falls short of a 4.5:1 contrast there. */
+.blog .post-body.void-md div[class*="language-"] .lang {
+  color: color-mix(in oklab, var(--foreground) 70%, var(--background));
+}
+
 .blog .post-body.void-md :is(h1, h2, h3, h4, strong, th) {
   font-weight: var(--font-weight-blog-heading);
 }
