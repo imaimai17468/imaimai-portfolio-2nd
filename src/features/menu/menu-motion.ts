@@ -68,6 +68,18 @@ export function stepSpring(
   return { position: state.position + velocity * dt, velocity };
 }
 
+// One frame of a value closing on its target by the same fraction of the
+// remaining distance per unit of time, so a target that jumps is reached
+// smoothly and one that moves in small steps is followed with a short lag.
+export function chase(
+  current: number,
+  target: number,
+  dt: number,
+  lag: number
+): number {
+  return target + (current - target) * Math.exp(-dt / lag);
+}
+
 export function isSettled(state: SpringState, target: number): boolean {
   return (
     Math.abs(state.position - target) < 0.001 && Math.abs(state.velocity) < 0.01

@@ -2,6 +2,7 @@ import { measureCross, pickLead } from "./drag-lead";
 import {
   applyDetent,
   applyRubberBand,
+  chase,
   clampIndex,
   isSettled,
   projectTarget,
@@ -48,6 +49,7 @@ const AXES = ["main", "sub"] as const;
 const SPRING_PERIOD_S: Record<MenuAxis, number> = { main: 0.32, sub: 0.42 };
 const DETENT_EXPONENT: Record<MenuAxis, number> = { main: 1.8, sub: 1 };
 const WHEEL_IDLE_MS = 140;
+const WHEEL_LAG_S = 0.05;
 const DRAG_START_PX = 8;
 const VELOCITY_WINDOW_MS = 100;
 const LINE_HEIGHT_PX = 16;
@@ -68,6 +70,14 @@ interface Gesture {
 
 function startGesture(origin: Record<MenuAxis, number>): Gesture {
   return { raw: { ...origin }, samples: { main: [], sub: [] } };
+}
+
+// A wheel moves the list in jumps of a whole notch, so `raw` is where the
+// wheel has asked the list to be and `shown` is where it is drawn, which
+// closes on `raw` once per frame.
+interface WheelGesture {
+  raw: Record<MenuAxis, number>;
+  shown: Record<MenuAxis, number>;
 }
 
 export function createMenuScroller(
@@ -91,7 +101,7 @@ export function createMenuScroller(
         crossTravel: number;
       })
     | null = null;
-  let wheel: Gesture | null = null;
+  let wheel: WheelGesture | null = null;
   let wheelTimer = 0;
   let shouldSuppressClick = false;
   let isInputEnabled = true;
@@ -131,10 +141,13 @@ export function createMenuScroller(
     sub.velocity = 0;
     sub.target = null;
     sub.lastIndex = 0;
-    for (const gesture of [drag, wheel]) {
-      if (!gesture) continue;
-      gesture.raw.sub = 0;
-      gesture.samples.sub = [];
+    if (drag) {
+      drag.raw.sub = 0;
+      drag.samples.sub = [];
+    }
+    if (wheel) {
+      wheel.raw.sub = 0;
+      wheel.shown.sub = 0;
     }
     animate();
   }
@@ -157,9 +170,27 @@ export function createMenuScroller(
   }
 
   function tick(time: number) {
-    const dt = Math.min((time - lastFrameTime) / 1000, 1 / 30);
+    // A frame's timestamp is when the frame began, which can come before the
+    // moment the loop was started, so the first step may be empty.
+    const dt = Math.min(Math.max((time - lastFrameTime) / 1000, 0), 1 / 30);
     lastFrameTime = time;
     let isMoving = false;
+    if (wheel) {
+      for (const axis of AXES) {
+        const state = axes[axis];
+        const shown = chase(
+          wheel.shown[axis],
+          wheel.raw[axis],
+          dt,
+          WHEEL_LAG_S
+        );
+        wheel.shown[axis] = shown;
+        const position = placeRaw(axis, shown);
+        state.velocity = dt > 0 ? (position - state.position) / dt : 0;
+        state.position = position;
+      }
+      isMoving = true;
+    }
     for (const axis of AXES) {
       const state = axes[axis];
       if (state.target === null) continue;
@@ -203,16 +234,20 @@ export function createMenuScroller(
     animate();
   }
 
+  function placeRaw(axis: MenuAxis, raw: number): number {
+    const count = countOf(axis);
+    const isInside = raw >= 0 && raw <= count - 1;
+    return isInside
+      ? applyDetent(raw, DETENT_EXPONENT[axis])
+      : applyRubberBand(raw, count);
+  }
+
   function follow(gesture: Gesture, time: number) {
     for (const axis of AXES) {
       const state = axes[axis];
-      const count = countOf(axis);
       const raw = gesture.raw[axis];
       state.target = null;
-      const isInside = raw >= 0 && raw <= count - 1;
-      state.position = isInside
-        ? applyDetent(raw, DETENT_EXPONENT[axis])
-        : applyRubberBand(raw, count);
+      state.position = placeRaw(axis, raw);
       const samples = gesture.samples[axis];
       samples.push({ time, raw });
       if (samples.length > 20) samples.shift();
@@ -237,11 +272,32 @@ export function createMenuScroller(
     }
   }
 
+  // The wheel lands on the item nearest where it aimed, carrying the speed
+  // the list was drawn at.
+  function releaseWheel() {
+    window.clearTimeout(wheelTimer);
+    if (!wheel) return;
+    const gesture = wheel;
+    wheel = null;
+    for (const axis of AXES) {
+      const state = axes[axis];
+      const count = countOf(axis);
+      const isInside = state.position >= 0 && state.position <= count - 1;
+      settle(
+        axis,
+        clampIndex(gesture.raw[axis], count),
+        isInside ? state.velocity : 0
+      );
+    }
+  }
+
   function handlePointerDown(event: PointerEvent) {
     // A touch drag ends without a click, so the flag a drag sets is cleared by
     // the next touch rather than left to swallow that touch's tap.
     shouldSuppressClick = false;
     if (!isInputEnabled || !event.isPrimary || event.button !== 0) return;
+    window.clearTimeout(wheelTimer);
+    wheel = null;
     for (const state of Object.values(axes)) {
       if (state.target === null) continue;
       state.target = null;
@@ -305,20 +361,19 @@ export function createMenuScroller(
     const deltaX =
       (event.deltaX || (event.shiftKey ? event.deltaY : 0)) * scale;
     const deltaY = (event.shiftKey ? 0 : event.deltaY) * scale;
-    wheel ??= startGesture({
-      main: axes.main.position,
-      sub: axes.sub.position,
-    });
+    if (!wheel) {
+      const origin = { main: axes.main.position, sub: axes.sub.position };
+      wheel = {
+        raw: { ...origin },
+        shown: { ...origin },
+      };
+      for (const state of Object.values(axes)) state.target = null;
+    }
     wheel.raw.main += deltaY / options.sizeOf("main");
     wheel.raw.sub += deltaX / options.sizeOf("sub");
-    follow(wheel, event.timeStamp);
+    animate();
     window.clearTimeout(wheelTimer);
-    wheelTimer = window.setTimeout(() => {
-      if (!wheel) return;
-      const gesture = wheel;
-      wheel = null;
-      release(gesture, false);
-    }, WHEEL_IDLE_MS);
+    wheelTimer = window.setTimeout(releaseWheel, WHEEL_IDLE_MS);
   }
 
   function handleResize() {
@@ -340,7 +395,9 @@ export function createMenuScroller(
     },
     setInputEnabled(isEnabled) {
       isInputEnabled = isEnabled;
-      if (!isEnabled) drag = null;
+      if (isEnabled) return;
+      drag = null;
+      releaseWheel();
     },
     readFrame,
     repaint: paint,
