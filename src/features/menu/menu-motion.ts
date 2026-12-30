@@ -68,6 +68,23 @@ export function stepSpring(
   return { position: state.position + velocity * dt, velocity };
 }
 
+const WHEEL_MIN_STEP = 0.25;
+
+// Where a wheel lands once it stops: the item nearest where it aimed, except
+// that a wheel which moved a quarter of a row or more from its starting item
+// and would land back on it goes one item on, because one notch is shorter
+// than a row and would otherwise leave the list where it was.
+export function pickWheelTarget(
+  start: number,
+  aimed: number,
+  count: number
+): number {
+  const nearest = clampIndex(aimed, count);
+  const travel = aimed - start;
+  if (nearest !== start || Math.abs(travel) < WHEEL_MIN_STEP) return nearest;
+  return clampIndex(start + Math.sign(travel), count);
+}
+
 // One frame of a value closing on its target by the same fraction of the
 // remaining distance per unit of time, so a target that jumps is reached
 // smoothly and one that moves in small steps is followed with a short lag.

@@ -1,5 +1,27 @@
 import { describe, expect, it } from "vite-plus/test";
-import { chase } from "./menu-motion";
+import { chase, pickWheelTarget } from "./menu-motion";
+
+describe(pickWheelTarget, () => {
+  it("should go one item on after a notch shorter than half a row", () => {
+    expect(pickWheelTarget(0, 0.48, 5)).toBe(1);
+  });
+
+  it("should go one item back after a notch the other way", () => {
+    expect(pickWheelTarget(2, 1.6, 5)).toBe(1);
+  });
+
+  it("should stay after a nudge shorter than a quarter of a row", () => {
+    expect(pickWheelTarget(2, 2.1, 5)).toBe(2);
+  });
+
+  it("should land on the nearest item after a long scroll", () => {
+    expect(pickWheelTarget(0, 2.7, 5)).toBe(3);
+  });
+
+  it("should stay on the last item when scrolled past it", () => {
+    expect(pickWheelTarget(4, 4.6, 5)).toBe(4);
+  });
+});
 
 describe(chase, () => {
   it("should close part of the distance in one frame", () => {

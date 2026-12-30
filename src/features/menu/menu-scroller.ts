@@ -5,6 +5,7 @@ import {
   chase,
   clampIndex,
   isSettled,
+  pickWheelTarget,
   projectTarget,
   stepSpring,
   type MenuAxis,
@@ -74,8 +75,9 @@ function startGesture(origin: Record<MenuAxis, number>): Gesture {
 
 // A wheel moves the list in jumps of a whole notch, so `raw` is where the
 // wheel has asked the list to be and `shown` is where it is drawn, which
-// closes on `raw` once per frame.
+// closes on `raw` once per frame. `start` is the item it began on.
 interface WheelGesture {
+  start: Record<MenuAxis, number>;
   raw: Record<MenuAxis, number>;
   shown: Record<MenuAxis, number>;
 }
@@ -146,6 +148,7 @@ export function createMenuScroller(
       drag.samples.sub = [];
     }
     if (wheel) {
+      wheel.start.sub = 0;
       wheel.raw.sub = 0;
       wheel.shown.sub = 0;
     }
@@ -272,8 +275,7 @@ export function createMenuScroller(
     }
   }
 
-  // The wheel lands on the item nearest where it aimed, carrying the speed
-  // the list was drawn at.
+  // The wheel lands on an item, carrying the speed the list was drawn at.
   function releaseWheel() {
     window.clearTimeout(wheelTimer);
     if (!wheel) return;
@@ -285,7 +287,7 @@ export function createMenuScroller(
       const isInside = state.position >= 0 && state.position <= count - 1;
       settle(
         axis,
-        clampIndex(gesture.raw[axis], count),
+        pickWheelTarget(gesture.start[axis], gesture.raw[axis], count),
         isInside ? state.velocity : 0
       );
     }
@@ -364,6 +366,7 @@ export function createMenuScroller(
     if (!wheel) {
       const origin = { main: axes.main.position, sub: axes.sub.position };
       wheel = {
+        start: { main: axes.main.lastIndex, sub: axes.sub.lastIndex },
         raw: { ...origin },
         shown: { ...origin },
       };
